@@ -270,6 +270,14 @@ app.post(
   middlewareTenant,
   async (req, res) => {
     try {
+      // Validar email obrigatório do indicador
+      if (!req.body.indicadorEmail || req.body.indicadorEmail.trim() === "") {
+        return res.status(400).json({
+          success: false,
+          error: "O e-mail do indicador é obrigatório"
+        });
+      }
+
       const id = req.indicacaoId;
       const timestamp = new Date().toISOString();
 
@@ -281,7 +289,7 @@ app.post(
         indicador: {
           nome: req.body.indicadorNome,
           telefone: req.body.indicadorTelefone,
-          email: req.body.indicadorEmail || "Não informado",
+          email: req.body.indicadorEmail,
         },
         cliente: {
           nome: req.body.clienteNome,
