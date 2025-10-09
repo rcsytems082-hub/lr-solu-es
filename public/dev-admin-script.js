@@ -1,6 +1,19 @@
 let tenants = [];
 let todasIndicacoes = [];
 
+// Função de segurança para escapar HTML e prevenir XSS
+function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return String(text).replace(/[&<>"']/g, m => map[m]);
+}
+
 // Função de Logout
 function fazerLogout() {
     if (confirm('Tem certeza que deseja sair do Painel Master?')) {
@@ -65,23 +78,23 @@ function renderizarTenants() {
             <div class="tenant-card">
                 <div class="tenant-header">
                     <div class="tenant-info">
-                        <h3>${tenant.nome}</h3>
-                        <p style="color: #64748b; font-size: 0.9rem;">${tenant.slug}</p>
+                        <h3>${escapeHtml(tenant.nome)}</h3>
+                        <p style="color: #64748b; font-size: 0.9rem;">${escapeHtml(tenant.slug)}</p>
                     </div>
                     <div class="tenant-badges">
-                        <span class="badge ${planoBadge}">${tenant.plano}</span>
-                        <span class="badge ${statusBadge}">${tenant.status.toUpperCase()}</span>
+                        <span class="badge ${planoBadge}">${escapeHtml(tenant.plano)}</span>
+                        <span class="badge ${statusBadge}">${escapeHtml(tenant.status.toUpperCase())}</span>
                     </div>
                 </div>
                 
                 <div class="tenant-details">
                     <div class="detail-item">
                         <label>WhatsApp</label>
-                        <strong>${tenant.whatsapp}</strong>
+                        <strong>${escapeHtml(tenant.whatsapp)}</strong>
                     </div>
                     <div class="detail-item">
                         <label>E-mail</label>
-                        <strong>${tenant.email}</strong>
+                        <strong>${escapeHtml(tenant.email)}</strong>
                     </div>
                     <div class="detail-item">
                         <label>Indicações</label>
@@ -110,21 +123,21 @@ function renderizarTenants() {
                     <a href="/?tenant=${tenant.slug}" target="_blank" class="btn btn-sm btn-secondary">
                         📝 Ver Formulário
                     </a>
-                    <button onclick="editarCobranca('${tenant.id}', '${tenant.dataVencimento || tenant.dataExpiracao}', ${tenant.valorMensal || 0})" class="btn btn-sm" style="background: linear-gradient(135deg, var(--dourado-rc), #f4d03f); color: white;">
+                    <button onclick="editarCobranca('${escapeHtml(tenant.id)}', '${escapeHtml(tenant.dataVencimento || tenant.dataExpiracao)}', ${tenant.valorMensal || 0})" class="btn btn-sm" style="background: linear-gradient(135deg, var(--dourado-rc), #f4d03f); color: white;">
                         💰 Editar Cobrança
                     </button>
                     ${tenant.status === 'ativo' ? `
-                        <button onclick="cobrarAgora('${tenant.id}', '${tenant.slug}', '${tenant.nome}')" class="btn btn-sm" style="background: linear-gradient(135deg, #dc2626, #ef4444); color: white; font-weight: 600;">
+                        <button onclick="cobrarAgora('${escapeHtml(tenant.id)}', '${escapeHtml(tenant.slug)}', '${escapeHtml(tenant.nome)}')" class="btn btn-sm" style="background: linear-gradient(135deg, #dc2626, #ef4444); color: white; font-weight: 600;">
                             💳 Cobrar Agora
                         </button>
-                        <button onclick="alterarStatus('${tenant.id}', 'bloqueado')" class="btn btn-sm btn-warning">
+                        <button onclick="alterarStatus('${escapeHtml(tenant.id)}', 'bloqueado')" class="btn btn-sm btn-warning">
                             🔒 Bloquear
                         </button>
-                        <button onclick="alterarStatus('${tenant.id}', 'inativo')" class="btn btn-sm btn-danger">
+                        <button onclick="alterarStatus('${escapeHtml(tenant.id)}', 'inativo')" class="btn btn-sm btn-danger">
                             ⏸️ Desativar
                         </button>
                     ` : `
-                        <button onclick="alterarStatus('${tenant.id}', 'ativo')" class="btn btn-sm btn-success">
+                        <button onclick="alterarStatus('${escapeHtml(tenant.id)}', 'ativo')" class="btn btn-sm btn-success">
                             ✅ Ativar
                         </button>
                     `}
@@ -300,7 +313,7 @@ function trocarAba(aba) {
 function popularFiltroLogs() {
     const select = document.getElementById('filtroLogs');
     const opcoesTenants = tenants.map(t => 
-        `<option value="${t.slug}">${t.nome}</option>`
+        `<option value="${escapeHtml(t.slug)}">${escapeHtml(t.nome)}</option>`
     ).join('');
     
     select.innerHTML = `
@@ -339,9 +352,9 @@ async function carregarLogs() {
             } else if (log.acao === 'PAGAMENTO_CRIADO') {
                 acaoTexto = '💳 Pagamento PIX Criado';
                 detalhesHTML = `
-                    ID: ${log.detalhes.paymentId}<br>
+                    ID: ${escapeHtml(log.detalhes.paymentId)}<br>
                     Valor: R$ ${log.detalhes.valor?.toFixed(2) || '0.00'}<br>
-                    Status: ${log.detalhes.status}
+                    Status: ${escapeHtml(log.detalhes.status)}
                 `;
             } else if (log.acao === 'PAGAMENTO_CONFIRMADO') {
                 acaoTexto = '✅ Pagamento Confirmado';
@@ -350,20 +363,20 @@ async function carregarLogs() {
                     Nova Validade: ${new Date(log.detalhes.novaDataVencimento).toLocaleDateString('pt-BR')}
                 `;
             } else {
-                acaoTexto = log.acao;
-                detalhesHTML = JSON.stringify(log.detalhes);
+                acaoTexto = escapeHtml(log.acao);
+                detalhesHTML = escapeHtml(JSON.stringify(log.detalhes));
             }
             
             const tenant = tenants.find(t => t.slug === log.tenantSlug);
             const nomeCliente = tenant ? tenant.nome : log.tenantSlug;
             
             return `
-                <div class="log-item ${log.acao}">
+                <div class="log-item ${escapeHtml(log.acao)}">
                     <div class="log-header">
                         <div class="log-acao">${acaoTexto}</div>
                         <div class="log-timestamp">${dataFormatada}</div>
                     </div>
-                    <div class="log-cliente">${nomeCliente}</div>
+                    <div class="log-cliente">${escapeHtml(nomeCliente)}</div>
                     <div class="log-detalhes">${detalhesHTML}</div>
                 </div>
             `;

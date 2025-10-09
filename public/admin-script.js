@@ -3,6 +3,19 @@ let todasIndicacoes = [];
 const urlParams = new URLSearchParams(window.location.search);
 const tenant = urlParams.get('tenant') || 'lr-solucoes';
 
+// Função de segurança para escapar HTML e prevenir XSS
+function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return String(text).replace(/[&<>"']/g, m => map[m]);
+}
+
 // Carregar indicações ao iniciar
 document.addEventListener('DOMContentLoaded', async () => {
     await carregarIndicacoes();
@@ -100,7 +113,7 @@ function renderizarIndicacoes(indicacoes) {
         <div class="indicacao-card">
             <div class="indicacao-header">
                 <div>
-                    <span class="indicacao-id">ID: ${ind.id}</span>
+                    <span class="indicacao-id">ID: ${escapeHtml(ind.id)}</span>
                     <span class="status-badge status-${status}">${statusLabels[status]}</span>
                 </div>
                 <span class="indicacao-data">📅 ${new Date(ind.timestamp).toLocaleString('pt-BR')}</span>
@@ -109,28 +122,28 @@ function renderizarIndicacoes(indicacoes) {
             <div class="indicacao-content">
                 <div class="dados-grupo">
                     <h4>👤 Indicador</h4>
-                    <p><strong>Nome:</strong> ${ind.indicador.nome}</p>
-                    <p><strong>Telefone:</strong> ${ind.indicador.telefone}</p>
-                    <p><strong>E-mail:</strong> ${ind.indicador.email}</p>
+                    <p><strong>Nome:</strong> ${escapeHtml(ind.indicador.nome)}</p>
+                    <p><strong>Telefone:</strong> ${escapeHtml(ind.indicador.telefone)}</p>
+                    <p><strong>E-mail:</strong> ${escapeHtml(ind.indicador.email)}</p>
                 </div>
                 
                 <div class="dados-grupo">
                     <h4>🏠 Cliente</h4>
-                    <p><strong>Nome:</strong> ${ind.cliente.nome}</p>
-                    <p><strong>Telefone:</strong> ${ind.cliente.telefone}</p>
-                    <p><strong>E-mail:</strong> ${ind.cliente.email}</p>
-                    <p><strong>CPF/CNPJ:</strong> ${ind.cliente.cpfCnpj}</p>
-                    <p><strong>Telhado:</strong> ${ind.cliente.tipoTelhado}</p>
-                    ${ind.cliente.observacoes !== 'Sem observações' ? `<p><strong>Obs:</strong> ${ind.cliente.observacoes}</p>` : ''}
+                    <p><strong>Nome:</strong> ${escapeHtml(ind.cliente.nome)}</p>
+                    <p><strong>Telefone:</strong> ${escapeHtml(ind.cliente.telefone)}</p>
+                    <p><strong>E-mail:</strong> ${escapeHtml(ind.cliente.email)}</p>
+                    <p><strong>CPF/CNPJ:</strong> ${escapeHtml(ind.cliente.cpfCnpj)}</p>
+                    <p><strong>Telhado:</strong> ${escapeHtml(ind.cliente.tipoTelhado)}</p>
+                    ${ind.cliente.observacoes !== 'Sem observações' ? `<p><strong>Obs:</strong> ${escapeHtml(ind.cliente.observacoes)}</p>` : ''}
                 </div>
             </div>
             
             ${ind.atendimento && ind.atendimento.status !== 'pendente' ? `
                 <div class="atendimento-info">
                     <h4>📋 Informações de Atendimento</h4>
-                    <p><strong>Responsável:</strong> ${ind.atendimento.responsavel}</p>
+                    <p><strong>Responsável:</strong> ${escapeHtml(ind.atendimento.responsavel)}</p>
                     <p><strong>Data:</strong> ${new Date(ind.atendimento.data).toLocaleString('pt-BR')}</p>
-                    <p><strong>Observações:</strong> ${ind.atendimento.observacoes}</p>
+                    <p><strong>Observações:</strong> ${escapeHtml(ind.atendimento.observacoes)}</p>
                 </div>
             ` : ''}
             

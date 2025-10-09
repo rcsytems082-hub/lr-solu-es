@@ -78,6 +78,12 @@
         "fotoMedidor": null,
         "fotoArea": null,
         "fatura": "/uploads/lr-solucoes/_MX8V-UE1h/1760042850433-476B172F_C929_4EE5_B663_12B55879DF07.jpeg"
+      },
+      "atendimento": {
+        "status": "atendido",
+        "responsavel": "Matheus ",
+        "observacoes": "agenda marcada pra o dia 25/10/2025",
+        "data": "2025-10-09T20:54:42.392Z"
       }
     }
   ]
