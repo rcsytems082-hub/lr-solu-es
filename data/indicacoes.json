@@ -456,6 +456,43 @@
         ],
         "fatura": "/uploads/lr-solucoes/PsN49r_jw7/1760018321341-IMG_0483.jpeg"
       }
+    },
+    {
+      "id": "P-3E20Gd_Y",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-09T15:22:33.472Z",
+      "indicador": {
+        "nome": "Rafael rocha de campos",
+        "telefone": "(82) 99919-3777",
+        "email": "rafaelsites13@gmail.com"
+      },
+      "cliente": {
+        "nome": "RC system",
+        "telefone": "(82) 99919-3777",
+        "email": "rafaelcamppos13@gmail.com",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Fibrocimento",
+        "observacoes": "Sem observações"
+      },
+      "localizacao": {
+        "latitude": "Não capturada",
+        "longitude": "Não capturada"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/P-3E20Gd_Y/1760023352254-Captura_de_tela_2025_07_10_133257.png",
+        "fotoPadrao": "/uploads/lr-solucoes/P-3E20Gd_Y/1760023353054-Captura_de_tela_2025_08_10_064302.png",
+        "fotoCasa": "/uploads/lr-solucoes/P-3E20Gd_Y/1760023353246-Captura_de_tela_2025_06_18_003824.png",
+        "fotoQuadro": "/uploads/lr-solucoes/P-3E20Gd_Y/1760023353271-Captura_de_tela_2025_08_20_180939.png",
+        "fotoMedidor": "/uploads/lr-solucoes/P-3E20Gd_Y/1760023353275-Captura_de_tela_2025_07_10_145822.png",
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/P-3E20Gd_Y/1760023353468-Captura_de_tela_2025_08_20_131618.png"
+      }
     }
   ]
 }

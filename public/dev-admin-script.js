@@ -95,6 +95,9 @@ function renderizarTenants() {
                         💰 Editar Cobrança
                     </button>
                     ${tenant.status === 'ativo' ? `
+                        <button onclick="cobrarAgora('${tenant.id}', '${tenant.slug}', '${tenant.nome}')" class="btn btn-sm" style="background: linear-gradient(135deg, #dc2626, #ef4444); color: white; font-weight: 600;">
+                            💳 Cobrar Agora
+                        </button>
                         <button onclick="alterarStatus('${tenant.id}', 'bloqueado')" class="btn btn-sm btn-warning">
                             🔒 Bloquear
                         </button>
@@ -198,6 +201,30 @@ async function criarCliente(event) {
         }
     } catch (error) {
         alert('Erro ao criar cliente');
+    }
+}
+
+async function cobrarAgora(tenantId, tenantSlug, tenantNome) {
+    const confirmacao = confirm(`⚠️ COBRAR AGORA - ${tenantNome}\n\nIsso irá:\n✅ Bloquear IMEDIATAMENTE o sistema de indicações\n✅ Bloquear o painel administrativo\n✅ Redirecionar para página de pagamento\n\nConfirma a cobrança?`);
+    
+    if (!confirmacao) return;
+    
+    try {
+        const response = await fetch('/api/dev/tenant/cobrar-agora', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tenantId })
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+            alert(`✅ Cliente bloqueado com sucesso!\n\n🔒 Sistema bloqueado\n💳 Redirecionado para pagamento\n\nURL de pagamento: ${window.location.origin}/blocked.html?tenant=${tenantSlug}&status=cobranca&valor=${result.valorMensal || 0}`);
+            await carregarDados();
+        } else {
+            alert('Erro: ' + result.error);
+        }
+    } catch (error) {
+        alert('Erro ao iniciar cobrança');
     }
 }
 
