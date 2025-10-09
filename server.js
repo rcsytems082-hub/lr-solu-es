@@ -24,7 +24,7 @@ const EMAIL_CONFIG = {
   service: "gmail",
   auth: {
     user: "rcsytems082@gmail.com", // Seu e-mail Gmail
-    pass: process.env.EMAIL_PASSWORD || "svfr yota jpjc urjc", // Senha será configurada nas variáveis de ambiente do Replit
+    pass: process.env.EMAIL_PASSWORD || "svfryotajpjcurjc", // Senha será configurada nas variáveis de ambiente do Replit
   },
 };
 
