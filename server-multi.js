@@ -2,11 +2,17 @@ const express = require("express");
 const multer = require("multer");
 const { nanoid } = require("nanoid");
 const nodemailer = require("nodemailer");
+const { MercadoPagoConfig, Payment } = require("mercadopago");
 const low = require("lowdb");
 const FileSync = require("lowdb/adapters/FileSync");
 const path = require("path");
 const fs = require("fs");
 const { middlewareTenant, verificarFeature, getTenantBySlug, tenantsDb } = require("./middleware/tenantMiddleware");
+
+const client = new MercadoPagoConfig({ 
+  accessToken: process.env.MERCADOPAGO_ACCESS_TOKEN 
+});
+const payment = new Payment(client);
 
 const app = express();
 const PORT = 5000;
@@ -785,6 +791,109 @@ app.post("/api/pagamento/confirmar", (req, res) => {
     }
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// API: Criar pagamento PIX via Mercado Pago
+app.post("/api/pagamento/pix/criar", async (req, res) => {
+  try {
+    const { tenantSlug } = req.body;
+    
+    tenantsDb.read();
+    const tenant = tenantsDb.get("tenants").find({ slug: tenantSlug }).value();
+    
+    if (!tenant) {
+      return res.status(404).json({ success: false, error: "Cliente não encontrado" });
+    }
+    
+    const valor = tenant.valorMensal || 100;
+    
+    const body = {
+      transaction_amount: valor,
+      description: `Mensalidade ${tenant.nome}`,
+      payment_method_id: 'pix',
+      payer: {
+        email: tenant.email || 'cliente@email.com',
+        first_name: tenant.nome.split(' ')[0],
+        last_name: tenant.nome.split(' ').slice(1).join(' ') || 'Sistema'
+      },
+      metadata: {
+        tenant_id: tenant.id,
+        tenant_slug: tenant.slug
+      }
+    };
+    
+    console.log("💳 [PIX] Criando pagamento:", JSON.stringify(body, null, 2));
+    
+    const pixPayment = await payment.create({ body });
+    
+    console.log("✅ [PIX] Pagamento criado:", pixPayment.id);
+    
+    res.json({
+      success: true,
+      paymentId: pixPayment.id,
+      qrCode: pixPayment.point_of_interaction?.transaction_data?.qr_code,
+      qrCodeBase64: pixPayment.point_of_interaction?.transaction_data?.qr_code_base64,
+      ticketUrl: pixPayment.point_of_interaction?.transaction_data?.ticket_url,
+      status: pixPayment.status,
+      valor: valor
+    });
+    
+  } catch (error) {
+    console.error("❌ [PIX] Erro ao criar pagamento:", error);
+    res.status(500).json({ 
+      success: false, 
+      error: error.message,
+      details: error.cause || error.response?.data
+    });
+  }
+});
+
+// API: Webhook do Mercado Pago (notificação de pagamento)
+app.post("/api/webhook/mercadopago", async (req, res) => {
+  try {
+    console.log("🔔 [MP WEBHOOK] Notificação recebida:", JSON.stringify(req.body, null, 2));
+    
+    const { action, data, type } = req.body;
+    
+    if (type === "payment" || action === "payment.created" || action === "payment.updated") {
+      const paymentId = data?.id;
+      
+      if (!paymentId) {
+        return res.status(200).json({ received: true });
+      }
+      
+      const paymentInfo = await payment.get({ id: paymentId });
+      
+      console.log("💳 [MP WEBHOOK] Pagamento consultado:", {
+        id: paymentInfo.id,
+        status: paymentInfo.status,
+        metadata: paymentInfo.metadata
+      });
+      
+      if (paymentInfo.status === "approved") {
+        const tenantId = paymentInfo.metadata?.tenant_id;
+        const tenantSlug = paymentInfo.metadata?.tenant_slug;
+        
+        if (tenantId) {
+          const resultado = liberarCliente(tenantId);
+          console.log("✅ [MP WEBHOOK] Cliente liberado:", resultado);
+        } else if (tenantSlug) {
+          tenantsDb.read();
+          const tenant = tenantsDb.get("tenants").find({ slug: tenantSlug }).value();
+          if (tenant) {
+            const resultado = liberarCliente(tenant.id);
+            console.log("✅ [MP WEBHOOK] Cliente liberado:", resultado);
+          }
+        }
+      }
+    }
+    
+    res.status(200).json({ received: true });
+    
+  } catch (error) {
+    console.error("❌ [MP WEBHOOK] Erro:", error);
+    res.status(200).json({ received: true, error: error.message });
   }
 });
 
