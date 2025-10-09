@@ -198,6 +198,10 @@ app.post("/api/enviar-email", async (req, res) => {
 // Função para formatar mensagem
 function formatarMensagem(indicacao, host) {
   const { indicador, cliente, localizacao, utm, arquivos } = indicacao;
+  
+  // Usar domínio do Replit ou host fornecido
+  const replitDomain = process.env.REPLIT_DEV_DOMAIN || process.env.REPLIT_DOMAINS;
+  const baseUrl = replitDomain ? `https://${replitDomain}` : `https://${host}`;
 
   let mensagem = `🔔 *NOVA INDICAÇÃO - ${NOME_EMPRESA}*\n\n`;
 
@@ -234,11 +238,11 @@ function formatarMensagem(indicacao, host) {
     mensagem += `📎 *ARQUIVOS:*\n`;
     if (arquivos.fotos.length > 0) {
       arquivos.fotos.forEach((foto, index) => {
-        mensagem += `Foto ${index + 1}: https://${host}${foto}\n`;
+        mensagem += `Foto ${index + 1}: ${baseUrl}${foto}\n`;
       });
     }
     if (arquivos.fatura) {
-      mensagem += `Fatura de Energia: https://${host}${arquivos.fatura}\n`;
+      mensagem += `Fatura de Energia: ${baseUrl}${arquivos.fatura}\n`;
     }
   }
 
