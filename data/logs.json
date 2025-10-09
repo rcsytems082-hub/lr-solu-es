@@ -101,6 +101,39 @@
         "dataVencimento": "2025-11-08T16:35:00.623Z"
       },
       "timestamp": "2025-10-09T16:42:54.416Z"
+    },
+    {
+      "id": "diUVURV1um",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "COBRANCA_INICIADA",
+      "detalhes": {
+        "valorMensal": 1,
+        "dataVencimento": "2025-11-08T16:35:00.623Z"
+      },
+      "timestamp": "2025-10-09T16:47:41.248Z"
+    },
+    {
+      "id": "-essOT_fB_",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "COBRANCA_INICIADA",
+      "detalhes": {
+        "valorMensal": 1,
+        "dataVencimento": "2025-11-08T16:35:00.623Z"
+      },
+      "timestamp": "2025-10-09T16:48:31.400Z"
+    },
+    {
+      "id": "StWfZdZYfj",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "COBRANCA_INICIADA",
+      "detalhes": {
+        "valorMensal": 1,
+        "dataVencimento": "2025-11-08T16:35:00.623Z"
+      },
+      "timestamp": "2025-10-09T16:48:44.290Z"
     }
   ]
 }
