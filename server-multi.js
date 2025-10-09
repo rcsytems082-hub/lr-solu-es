@@ -324,83 +324,129 @@ app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel
     workbook.created = new Date();
     workbook.modified = new Date();
     
-    // ========== CABEÇALHO COM LOGO E TÍTULO ==========
-    worksheet.mergeCells('A1:H3');
+    // ========== ADICIONAR LOGO DA EMPRESA ==========
+    // Verificar se o logo existe
+    const logoPath = path.join(__dirname, 'public', 'logo.png');
+    let logoAdded = false;
+    
+    if (fs.existsSync(logoPath)) {
+      try {
+        const imageId = workbook.addImage({
+          filename: logoPath,
+          extension: 'png',
+        });
+        
+        // Adicionar logo centralizada (linhas 1-5, colunas H-M centralizadas)
+        worksheet.addImage(imageId, {
+          tl: { col: 8, row: 0.5 },
+          ext: { width: 200, height: 80 }
+        });
+        logoAdded = true;
+      } catch (err) {
+        console.log('Erro ao adicionar logo:', err);
+      }
+    }
+    
+    // ========== CABEÇALHO COM TÍTULO ==========
+    // Espaço para o logo
+    worksheet.getRow(1).height = 25;
+    worksheet.getRow(2).height = 25;
+    worksheet.getRow(3).height = 25;
+    worksheet.getRow(4).height = 15;
+    
+    // Título da empresa (lado esquerdo)
+    worksheet.mergeCells('A1:G3');
     const titleCell = worksheet.getCell('A1');
     titleCell.value = req.tenant.nome.toUpperCase();
     titleCell.font = { 
-      name: 'Arial', 
-      size: 24, 
+      name: 'Calibri', 
+      size: 28, 
       bold: true, 
-      color: { argb: 'FF1e40af' }
+      color: { argb: 'FFF47B20' } // Laranja da LR
     };
     titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
     titleCell.fill = {
       type: 'pattern',
       pattern: 'solid',
-      fgColor: { argb: 'FFdbeafe' }
+      fgColor: { argb: 'FFFFFFFF' }
     };
     
-    // Subtítulo
-    worksheet.mergeCells('A4:H4');
-    const subtitleCell = worksheet.getCell('A4');
+    // Linha decorativa laranja
+    worksheet.mergeCells('A4:U4');
+    const lineCell = worksheet.getCell('A4');
+    lineCell.fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      fgColor: { argb: 'FFF47B20' }
+    };
+    
+    // Subtítulo - Relatório
+    worksheet.mergeCells('A5:U5');
+    const subtitleCell = worksheet.getCell('A5');
     subtitleCell.value = 'RELATÓRIO DE INDICAÇÕES';
     subtitleCell.font = { 
-      name: 'Arial', 
-      size: 14, 
+      name: 'Calibri', 
+      size: 16, 
       bold: true, 
-      color: { argb: 'FF64748b' }
+      color: { argb: 'FF1f2937' }
     };
     subtitleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    subtitleCell.fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      fgColor: { argb: 'FFf3f4f6' }
+    };
+    worksheet.getRow(5).height = 30;
     
     // Data de geração
-    worksheet.mergeCells('A5:H5');
-    const dateCell = worksheet.getCell('A5');
+    worksheet.mergeCells('A6:U6');
+    const dateCell = worksheet.getCell('A6');
     dateCell.value = `Gerado em: ${new Date().toLocaleString('pt-BR')}`;
     dateCell.font = { 
-      name: 'Arial', 
-      size: 10, 
-      color: { argb: 'FF64748b' }
+      name: 'Calibri', 
+      size: 11, 
+      color: { argb: 'FF6b7280' }
     };
     dateCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    worksheet.getRow(6).height = 20;
     
     // Linha em branco
-    worksheet.getRow(6).height = 10;
+    worksheet.getRow(7).height = 15;
     
     // ========== CABEÇALHOS DAS COLUNAS ==========
-    const headerRow = worksheet.getRow(7);
+    const headerRow = worksheet.getRow(8);
     
-    // Definir cabeçalhos com cores por grupo
+    // Definir cabeçalhos com design profissional
     const headers = [
-      { text: 'ID', color: 'FF1e40af', width: 12 },
-      { text: 'Data', color: 'FF1e40af', width: 12 },
-      { text: 'Hora', color: 'FF1e40af', width: 10 },
-      { text: 'Indicador - Nome', color: 'FF059669', width: 25 },
-      { text: 'Indicador - Telefone', color: 'FF059669', width: 18 },
-      { text: 'Indicador - Email', color: 'FF059669', width: 30 },
-      { text: 'Cliente - Nome', color: 'FFca8a04', width: 25 },
-      { text: 'Cliente - Telefone', color: 'FFca8a04', width: 18 },
-      { text: 'Cliente - Email', color: 'FFca8a04', width: 30 },
-      { text: 'Cliente - CPF/CNPJ', color: 'FFca8a04', width: 18 },
-      { text: 'Tipo de Telhado', color: 'FFdc2626', width: 18 },
-      { text: 'Observações', color: 'FFdc2626', width: 35 },
-      { text: 'Latitude', color: 'FF7c3aed', width: 12 },
-      { text: 'Longitude', color: 'FF7c3aed', width: 12 },
-      { text: 'UTM Source', color: 'FF0891b2', width: 15 },
-      { text: 'UTM Medium', color: 'FF0891b2', width: 15 },
-      { text: 'UTM Campaign', color: 'FF0891b2', width: 20 },
-      { text: 'Status Atendimento', color: 'FFe11d48', width: 20 },
-      { text: 'Responsável', color: 'FFe11d48', width: 20 },
-      { text: 'Data Atendimento', color: 'FFe11d48', width: 18 },
-      { text: 'Obs. Atendimento', color: 'FFe11d48', width: 30 }
+      { text: 'ID', color: 'FFF47B20', width: 12 },
+      { text: 'Data', color: 'FFF47B20', width: 13 },
+      { text: 'Hora', color: 'FFF47B20', width: 11 },
+      { text: 'Indicador - Nome', color: 'FF10b981', width: 25 },
+      { text: 'Indicador - Telefone', color: 'FF10b981', width: 18 },
+      { text: 'Indicador - Email', color: 'FF10b981', width: 30 },
+      { text: 'Cliente - Nome', color: 'FF3b82f6', width: 25 },
+      { text: 'Cliente - Telefone', color: 'FF3b82f6', width: 18 },
+      { text: 'Cliente - Email', color: 'FF3b82f6', width: 30 },
+      { text: 'Cliente - CPF/CNPJ', color: 'FF3b82f6', width: 18 },
+      { text: 'Tipo de Telhado', color: 'FF8b5cf6', width: 18 },
+      { text: 'Observações', color: 'FF8b5cf6', width: 40 },
+      { text: 'Latitude', color: 'FF06b6d4', width: 13 },
+      { text: 'Longitude', color: 'FF06b6d4', width: 13 },
+      { text: 'UTM Source', color: 'FF64748b', width: 16 },
+      { text: 'UTM Medium', color: 'FF64748b', width: 16 },
+      { text: 'UTM Campaign', color: 'FF64748b', width: 20 },
+      { text: 'Status', color: 'FFef4444', width: 18 },
+      { text: 'Responsável', color: 'FFef4444', width: 22 },
+      { text: 'Data Atendimento', color: 'FFef4444', width: 18 },
+      { text: 'Observações', color: 'FFef4444', width: 35 }
     ];
     
     headers.forEach((header, index) => {
       const cell = headerRow.getCell(index + 1);
       cell.value = header.text;
       cell.font = { 
-        name: 'Arial', 
-        size: 11, 
+        name: 'Calibri', 
+        size: 12, 
         bold: true, 
         color: { argb: 'FFFFFFFF' }
       };
@@ -415,17 +461,17 @@ app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel
         wrapText: true
       };
       cell.border = {
-        top: { style: 'thin' },
-        left: { style: 'thin' },
-        bottom: { style: 'thin' },
-        right: { style: 'thin' }
+        top: { style: 'medium', color: { argb: 'FF374151' } },
+        left: { style: 'thin', color: { argb: 'FF9ca3af' } },
+        bottom: { style: 'medium', color: { argb: 'FF374151' } },
+        right: { style: 'thin', color: { argb: 'FF9ca3af' } }
       };
       
       // Definir largura da coluna
       worksheet.getColumn(index + 1).width = header.width;
     });
     
-    headerRow.height = 30;
+    headerRow.height = 35;
     
     // ========== DADOS DAS INDICAÇÕES ==========
     const statusMap = {
@@ -481,15 +527,15 @@ app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel
       ]);
       
       // Formatação da linha
-      row.height = 25;
-      row.eachCell((cell) => {
-        cell.font = { name: 'Arial', size: 10 };
+      row.height = 28;
+      row.eachCell((cell, colNumber) => {
+        cell.font = { name: 'Calibri', size: 11 };
         cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
         cell.border = {
-          top: { style: 'thin', color: { argb: 'FFe2e8f0' } },
-          left: { style: 'thin', color: { argb: 'FFe2e8f0' } },
-          bottom: { style: 'thin', color: { argb: 'FFe2e8f0' } },
-          right: { style: 'thin', color: { argb: 'FFe2e8f0' } }
+          top: { style: 'thin', color: { argb: 'FFd1d5db' } },
+          left: { style: 'thin', color: { argb: 'FFe5e7eb' } },
+          bottom: { style: 'thin', color: { argb: 'FFd1d5db' } },
+          right: { style: 'thin', color: { argb: 'FFe5e7eb' } }
         };
         
         // Cores alternadas nas linhas
@@ -497,43 +543,50 @@ app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel
           cell.fill = {
             type: 'pattern',
             pattern: 'solid',
-            fgColor: { argb: 'FFf8fafc' }
+            fgColor: { argb: 'FFfafafa' }
+          };
+        } else {
+          cell.fill = {
+            type: 'pattern',
+            pattern: 'solid',
+            fgColor: { argb: 'FFFFFFFF' }
           };
         }
       });
     });
     
-    // ========== RODAPÉ ==========
+    // ========== RODAPÉ PROFISSIONAL ==========
     const footerRow = worksheet.addRow([]);
-    footerRow.height = 10;
+    footerRow.height = 15;
     
-    const totalRow = worksheet.addRow([
-      'TOTAL DE INDICAÇÕES:',
-      indicacoes.length,
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      ''
-    ]);
+    // Linha decorativa laranja
+    const decorRow = worksheet.addRow([]);
+    worksheet.mergeCells(decorRow.number, 1, decorRow.number, 21);
+    decorRow.getCell(1).fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      fgColor: { argb: 'FFF47B20' }
+    };
+    decorRow.height = 8;
     
-    totalRow.getCell(1).font = { bold: true, size: 12 };
-    totalRow.getCell(2).font = { bold: true, size: 12, color: { argb: 'FF1e40af' } };
-    totalRow.height = 30;
+    // Total de indicações
+    const totalRow = worksheet.addRow([]);
+    worksheet.mergeCells(totalRow.number, 1, totalRow.number, 21);
+    const totalCell = totalRow.getCell(1);
+    totalCell.value = `TOTAL DE INDICAÇÕES: ${indicacoes.length}`;
+    totalCell.font = { 
+      name: 'Calibri',
+      bold: true, 
+      size: 14,
+      color: { argb: 'FF1f2937' }
+    };
+    totalCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    totalCell.fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      fgColor: { argb: 'FFf3f4f6' }
+    };
+    totalRow.height = 35;
     
     // Gerar buffer do arquivo
     const buffer = await workbook.xlsx.writeBuffer();
