@@ -75,8 +75,12 @@ function renderizarTenants() {
                         <strong>${indicacoesTenant}</strong>
                     </div>
                     <div class="detail-item">
-                        <label>Expira em</label>
-                        <strong>${new Date(tenant.dataExpiracao).toLocaleDateString('pt-BR')}</strong>
+                        <label>Vencimento</label>
+                        <strong>${new Date(tenant.dataVencimento || tenant.dataExpiracao).toLocaleDateString('pt-BR')}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <label>Valor Mensal</label>
+                        <strong>R$ ${(tenant.valorMensal || 0).toFixed(2)}</strong>
                     </div>
                 </div>
                 
@@ -87,6 +91,9 @@ function renderizarTenants() {
                     <a href="/?tenant=${tenant.slug}" target="_blank" class="btn btn-sm btn-secondary">
                         📝 Ver Formulário
                     </a>
+                    <button onclick="editarCobranca('${tenant.id}', '${tenant.dataVencimento || tenant.dataExpiracao}', ${tenant.valorMensal || 0})" class="btn btn-sm" style="background: linear-gradient(135deg, var(--dourado-rc), #f4d03f); color: white;">
+                        💰 Editar Cobrança
+                    </button>
                     ${tenant.status === 'ativo' ? `
                         <button onclick="alterarStatus('${tenant.id}', 'bloqueado')" class="btn btn-sm btn-warning">
                             🔒 Bloquear
@@ -99,9 +106,6 @@ function renderizarTenants() {
                             ✅ Ativar
                         </button>
                     `}
-                    <button onclick="alterarPlano('${tenant.id}')" class="btn btn-sm btn-warning">
-                        🔄 Mudar Plano
-                    </button>
                 </div>
             </div>
         `;
@@ -194,5 +198,41 @@ async function criarCliente(event) {
         }
     } catch (error) {
         alert('Erro ao criar cliente');
+    }
+}
+
+async function editarCobranca(tenantId, dataAtual, valorAtual) {
+    const dataVencimento = prompt('Data de Vencimento (DD/MM/AAAA):', 
+        new Date(dataAtual).toLocaleDateString('pt-BR'));
+    
+    if (!dataVencimento) return;
+    
+    const valorMensal = prompt('Valor Mensal (R$):', valorAtual);
+    
+    if (valorMensal === null) return;
+    
+    const [dia, mes, ano] = dataVencimento.split('/');
+    const dataISO = new Date(`${ano}-${mes}-${dia}T00:00:00.000Z`).toISOString();
+    
+    try {
+        const response = await fetch('/api/dev/tenant/cobranca', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                tenantId, 
+                dataVencimento: dataISO,
+                valorMensal: parseFloat(valorMensal)
+            })
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+            alert('Cobrança atualizada com sucesso!');
+            await carregarDados();
+        } else {
+            alert('Erro: ' + result.error);
+        }
+    } catch (error) {
+        alert('Erro ao atualizar cobrança');
     }
 }

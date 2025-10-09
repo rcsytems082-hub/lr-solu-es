@@ -443,12 +443,15 @@ app.post("/api/dev/tenant/criar", (req, res) => {
       formularioBasico: true,
       whatsappEmail: true,
       uploadFotos: true,
-      painelAdmin: false,
+      painelAdmin: true,
       exportacaoExcel: false,
       estatisticas: false,
       api: false,
       dominioPersonalizado: false
     };
+    
+    const dataVencimento30Dias = new Date();
+    dataVencimento30Dias.setDate(dataVencimento30Dias.getDate() + 30);
     
     const novoTenant = {
       id: nanoid(12),
@@ -461,7 +464,9 @@ app.post("/api/dev/tenant/criar", (req, res) => {
       emailPassword: "EMAIL_PASSWORD",
       dataCriacao: new Date().toISOString(),
       dataExpiracao: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+      dataVencimento: dataVencimento30Dias.toISOString(),
       limiteIndicacoes: plano === "PRO" ? -1 : 100,
+      valorMensal: 0,
       features,
       customizacao: {
         corPrimaria: "#F47B20",
@@ -512,7 +517,7 @@ app.post("/api/dev/tenant/plano", (req, res) => {
       formularioBasico: true,
       whatsappEmail: true,
       uploadFotos: true,
-      painelAdmin: false,
+      painelAdmin: true,
       exportacaoExcel: false,
       estatisticas: false,
       api: false,
@@ -522,6 +527,22 @@ app.post("/api/dev/tenant/plano", (req, res) => {
     tenantsDb.get("tenants")
       .find({ id: tenantId })
       .assign({ plano, features, limiteIndicacoes: plano === "PRO" ? -1 : 100 })
+      .write();
+    
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// API: Atualizar cobrança do tenant
+app.post("/api/dev/tenant/cobranca", (req, res) => {
+  try {
+    const { tenantId, dataVencimento, valorMensal } = req.body;
+    
+    tenantsDb.get("tenants")
+      .find({ id: tenantId })
+      .assign({ dataVencimento, valorMensal })
       .write();
     
     res.json({ success: true });
