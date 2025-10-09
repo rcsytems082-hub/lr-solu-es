@@ -329,6 +329,77 @@ app.post(
 
       const mensagem = formatarMensagem(indicacao, req.tenant, req.get("host"));
 
+      // ========== ENVIAR EMAIL DE CONFIRMAÇÃO PARA O INDICADOR ==========
+      if (indicacao.indicador.email !== "Não informado") {
+        try {
+          const emailPassword = process.env[req.tenant.emailPassword] || process.env.EMAIL_PASSWORD;
+          
+          if (emailPassword) {
+            const transporter = nodemailer.createTransport({
+              service: "gmail",
+              auth: {
+                user: req.tenant.email,
+                pass: emailPassword,
+              },
+            });
+
+            const emailConfirmacao = {
+              from: `"${req.tenant.nome}" <${req.tenant.email}>`,
+              to: indicacao.indicador.email,
+              subject: `✅ Indicação Enviada com Sucesso - ${req.tenant.nome}`,
+              html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                  <div style="background: linear-gradient(135deg, ${req.tenant.customizacao.corPrimaria}, ${req.tenant.customizacao.corSecundaria}); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+                    <h1 style="color: white; margin: 0;">✅ Indicação Enviada!</h1>
+                  </div>
+                  
+                  <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
+                    <p style="font-size: 16px;">Olá, <strong>${indicacao.indicador.nome}</strong>!</p>
+                    
+                    <p style="font-size: 16px;">Sua indicação foi <strong>enviada com sucesso</strong> para nossa equipe! 🎉</p>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${req.tenant.customizacao.corPrimaria};">
+                      <h3 style="color: ${req.tenant.customizacao.corPrimaria}; margin-top: 0;">📋 Dados da Indicação</h3>
+                      <p><strong>ID:</strong> ${indicacao.id}</p>
+                      <p><strong>Cliente Indicado:</strong> ${indicacao.cliente.nome}</p>
+                      <p><strong>Telefone:</strong> ${indicacao.cliente.telefone}</p>
+                      <p><strong>Data:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}</p>
+                    </div>
+                    
+                    <div style="background: #FEF3C7; padding: 15px; border-radius: 10px; margin: 20px 0;">
+                      <p style="margin: 0; color: #92400E;">
+                        <strong>⏳ Status:</strong> Aguardando análise da equipe administrativa
+                      </p>
+                    </div>
+                    
+                    <p style="font-size: 14px; color: #666;">
+                      Em breve nossa equipe entrará em contato com o cliente indicado. Você receberá um novo e-mail assim que houver atualização sobre esta indicação.
+                    </p>
+                    
+                    <p style="font-size: 14px; color: #666; margin-top: 30px;">
+                      Obrigado por indicar nossos serviços! 💚
+                    </p>
+                    
+                    <hr style="border: 1px solid #ddd; margin: 20px 0;">
+                    
+                    <p style="font-size: 12px; color: #999; text-align: center;">
+                      ${req.tenant.nome}<br>
+                      Este é um e-mail automático, não responda.
+                    </p>
+                  </div>
+                </div>
+              `
+            };
+
+            await transporter.sendMail(emailConfirmacao);
+            console.log(`📧 Email de confirmação enviado para indicador: ${indicacao.indicador.email}`);
+          }
+        } catch (emailError) {
+          console.error("⚠️ Erro ao enviar email de confirmação:", emailError);
+        }
+      }
+      // ========== FIM DO EMAIL DE CONFIRMAÇÃO ==========
+
       res.json({
         success: true,
         id,
