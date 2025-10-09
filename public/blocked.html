@@ -189,6 +189,76 @@
             box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
         }
 
+        .pix-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .pix-container.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .qrcode-image {
+            max-width: 300px;
+            margin: 20px auto;
+            border: 3px solid var(--azul-rc);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .pix-code {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 15px 0;
+            border: 1px dashed var(--azul-rc);
+        }
+
+        .btn-copy {
+            background: var(--azul-rc);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-copy:hover {
+            background: var(--azul-escuro);
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--azul-rc);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-checking {
+            color: var(--azul-rc);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
         .btn svg {
             width: 20px;
             height: 20px;
@@ -295,6 +365,21 @@
             </div>
         </div>
 
+        <div id="pixContainer" class="pix-container">
+            <h3 style="color: var(--azul-rc); margin-bottom: 15px;">📱 QR Code PIX</h3>
+            <div id="pixLoading" class="loading-spinner"></div>
+            <div id="pixContent" style="display: none;">
+                <img id="qrcodeImage" class="qrcode-image" alt="QR Code PIX">
+                <p style="color: #64748b; margin: 10px 0;">Escaneie o QR Code com seu app de banco</p>
+                <div style="margin: 20px 0;">
+                    <p style="color: var(--azul-rc); font-weight: 600; margin-bottom: 10px;">Ou copie o código PIX:</p>
+                    <div id="pixCode" class="pix-code"></div>
+                    <button onclick="copiarCodigoPix()" class="btn-copy">📋 Copiar Código PIX</button>
+                </div>
+                <p class="status-checking">⏳ Aguardando pagamento... (atualizando automaticamente)</p>
+            </div>
+        </div>
+
         <p class="footer-note">
             Após a reativação, você terá acesso completo novamente.
         </p>
@@ -351,39 +436,85 @@
             whatsappBtn.setAttribute('href', currentHref + `%20Meu%20ID:%20${tenantSlug}`);
         }
         
+        let pixCheckInterval = null;
+        let currentPaymentId = null;
+        
         async function efetuarPagamento() {
             if (!tenantSlug) {
                 alert('❌ Erro: ID do cliente não encontrado');
                 return;
             }
             
-            // Simulação de pagamento - em produção, aqui seria redirecionamento para gateway de pagamento
-            const confirmar = confirm('💳 SIMULAÇÃO DE PAGAMENTO\n\nDeseja simular um pagamento confirmado?\n\nIsso irá:\n✅ Liberar imediatamente sua conta\n✅ Renovar por mais 30 dias\n\n(Em produção, você seria redirecionado para PIX/Boleto)');
-            
-            if (confirmar) {
+            try {
+                const pixContainer = document.getElementById('pixContainer');
+                const pixLoading = document.getElementById('pixLoading');
+                const pixContent = document.getElementById('pixContent');
+                
+                pixContainer.classList.add('show');
+                pixLoading.style.display = 'block';
+                pixContent.style.display = 'none';
+                
+                const response = await fetch('/api/pagamento/pix/criar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        tenantSlug: tenantSlug
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentPaymentId = data.paymentId;
+                    
+                    const qrcodeImage = document.getElementById('qrcodeImage');
+                    const pixCode = document.getElementById('pixCode');
+                    
+                    qrcodeImage.src = 'data:image/png;base64,' + data.qrCodeBase64;
+                    pixCode.textContent = data.qrCode;
+                    
+                    pixLoading.style.display = 'none';
+                    pixContent.style.display = 'block';
+                    
+                    iniciarVerificacaoPagamento();
+                } else {
+                    alert('❌ Erro ao gerar PIX: ' + (data.error || 'Erro desconhecido'));
+                    pixContainer.classList.remove('show');
+                }
+            } catch (error) {
+                alert('❌ Erro ao gerar PIX: ' + error.message);
+                document.getElementById('pixContainer').classList.remove('show');
+            }
+        }
+        
+        function copiarCodigoPix() {
+            const pixCode = document.getElementById('pixCode').textContent;
+            navigator.clipboard.writeText(pixCode).then(() => {
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ Copiado!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+        
+        function iniciarVerificacaoPagamento() {
+            pixCheckInterval = setInterval(async () => {
                 try {
-                    const response = await fetch('/api/pagamento/confirmar', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            tenantSlug: tenantSlug
-                        })
-                    });
+                    const response = await fetch('/?tenant=' + tenantSlug);
                     
-                    const data = await response.json();
-                    
-                    if (data.success) {
-                        alert('✅ PAGAMENTO CONFIRMADO!\n\n' + data.message + '\n\nRedirecionando para o sistema...');
+                    if (response.status === 200 && !response.url.includes('blocked.html')) {
+                        clearInterval(pixCheckInterval);
+                        alert('✅ PAGAMENTO CONFIRMADO!\n\nSua conta foi reativada com sucesso!\n\nRedirecionando...');
                         window.location.href = '/?tenant=' + tenantSlug;
-                    } else {
-                        alert('❌ Erro: ' + (data.error || 'Falha ao processar pagamento'));
                     }
                 } catch (error) {
-                    alert('❌ Erro ao processar pagamento: ' + error.message);
+                    console.error('Erro ao verificar pagamento:', error);
                 }
-            }
+            }, 3000);
         }
     </script>
 </body>
