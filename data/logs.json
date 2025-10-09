@@ -1,6 +1,40 @@
 {
   "logs": [
     {
+      "id": "FaOLb8HtVF",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "COBRANCA_INICIADA",
+      "detalhes": {
+        "valorMensal": 1,
+        "dataVencimento": "2025-11-08T16:35:00.623Z"
+      },
+      "timestamp": "2025-10-09T16:39:05.932Z"
+    },
+    {
+      "id": "RtmZN8pUUK",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "PAGAMENTO_CONFIRMADO",
+      "detalhes": {
+        "novaDataVencimento": "2025-11-08T16:35:00.623Z",
+        "valorPago": 1
+      },
+      "timestamp": "2025-10-09T16:35:00.639Z"
+    },
+    {
+      "id": "vFWn6eUsZl",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "PAGAMENTO_CRIADO",
+      "detalhes": {
+        "paymentId": 129280105242,
+        "valor": 1,
+        "status": "pending"
+      },
+      "timestamp": "2025-10-09T16:34:30.299Z"
+    },
+    {
       "id": "u6rvixCbvD",
       "tenantId": "lr-solucoes",
       "tenantSlug": "lr-solucoes",
@@ -58,30 +92,7 @@
       "timestamp": "2025-10-09T16:30:33.242Z"
     },
     {
-      "id": "vFWn6eUsZl",
-      "tenantId": "lr-solucoes",
-      "tenantSlug": "lr-solucoes",
-      "acao": "PAGAMENTO_CRIADO",
-      "detalhes": {
-        "paymentId": 129280105242,
-        "valor": 1,
-        "status": "pending"
-      },
-      "timestamp": "2025-10-09T16:34:30.299Z"
-    },
-    {
-      "id": "RtmZN8pUUK",
-      "tenantId": "lr-solucoes",
-      "tenantSlug": "lr-solucoes",
-      "acao": "PAGAMENTO_CONFIRMADO",
-      "detalhes": {
-        "novaDataVencimento": "2025-11-08T16:35:00.623Z",
-        "valorPago": 1
-      },
-      "timestamp": "2025-10-09T16:35:00.639Z"
-    },
-    {
-      "id": "FaOLb8HtVF",
+      "id": "SIcRxgF72b",
       "tenantId": "lr-solucoes",
       "tenantSlug": "lr-solucoes",
       "acao": "COBRANCA_INICIADA",
@@ -89,7 +100,7 @@
         "valorMensal": 1,
         "dataVencimento": "2025-11-08T16:35:00.623Z"
       },
-      "timestamp": "2025-10-09T16:39:05.932Z"
+      "timestamp": "2025-10-09T16:42:54.416Z"
     }
   ]
 }

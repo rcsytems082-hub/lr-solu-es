@@ -163,6 +163,25 @@ app.get("/dev-admin", (req, res) => {
 
 // ========== API - INDICAÇÕES COM MULTI-TENANT ==========
 
+// API: Verificar status do tenant (para bloqueio em tempo real)
+app.get("/api/tenant/status", (req, res) => {
+  const tenantSlug = req.query.tenant || "lr-solucoes";
+  const tenant = getTenantBySlug(tenantSlug);
+  
+  if (!tenant) {
+    return res.json({ 
+      found: false,
+      status: "notfound"
+    });
+  }
+  
+  return res.json({
+    found: true,
+    status: tenant.status,
+    valorMensal: tenant.valorMensal || 0
+  });
+});
+
 // API: Listar indicações (filtradas por tenant) - APENAS PLANO PRO
 app.get("/api/indicacoes", middlewareTenant, verificarFeature('painelAdmin'), (req, res) => {
   const indicacoes = indicacoesDb
