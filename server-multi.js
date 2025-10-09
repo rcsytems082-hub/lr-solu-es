@@ -1,0 +1,560 @@
+const express = require("express");
+const multer = require("multer");
+const { nanoid } = require("nanoid");
+const nodemailer = require("nodemailer");
+const low = require("lowdb");
+const FileSync = require("lowdb/adapters/FileSync");
+const path = require("path");
+const fs = require("fs");
+const { middlewareTenant, verificarFeature, getTenantBySlug, tenantsDb } = require("./middleware/tenantMiddleware");
+
+const app = express();
+const PORT = 5000;
+
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"));
+
+// Criar pastas necessárias
+if (!fs.existsSync("public/uploads")) {
+  fs.mkdirSync("public/uploads", { recursive: true });
+}
+if (!fs.existsSync("data")) {
+  fs.mkdirSync("data", { recursive: true });
+}
+
+// Configurar LowDB para indicações (agora com tenant)
+const indicacoesAdapter = new FileSync("data/indicacoes.json");
+const indicacoesDb = low(indicacoesAdapter);
+indicacoesDb.defaults({ indicacoes: [] }).write();
+
+// Configurar Multer para upload de arquivos
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    if (!req.indicacaoId) {
+      req.indicacaoId = nanoid(10);
+    }
+    const tenantSlug = req.body.tenant || "lr-solucoes";
+    const uploadPath = path.join("public", "uploads", tenantSlug, req.indicacaoId);
+    if (!fs.existsSync(uploadPath)) {
+      fs.mkdirSync(uploadPath, { recursive: true });
+    }
+    cb(null, uploadPath);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    const nameWithoutExt = path.basename(file.originalname, ext);
+    const safeName = nameWithoutExt.replace(/[^a-zA-Z0-9]/g, '_');
+    const uniqueName = `${Date.now()}-${safeName}${ext}`;
+    cb(null, uniqueName);
+  },
+});
+
+const upload = multer({
+  storage: storage,
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (file.fieldname === "fotos") {
+      if (file.mimetype.startsWith("image/")) {
+        cb(null, true);
+      } else {
+        cb(new Error("Apenas imagens são permitidas para fotos"));
+      }
+    } else if (file.fieldname === "fatura") {
+      if (
+        file.mimetype.startsWith("image/") ||
+        file.mimetype === "application/pdf"
+      ) {
+        cb(null, true);
+      } else {
+        cb(new Error("Apenas imagens ou PDF são permitidos para fatura"));
+      }
+    } else {
+      cb(null, true);
+    }
+  },
+});
+
+// ========== ROTAS PÚBLICAS ==========
+
+// Rota principal - Formulário
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+// Rota do painel administrativo
+app.get("/admin", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+
+// Rota do painel desenvolvedor
+app.get("/dev-admin", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "dev-admin.html"));
+});
+
+// ========== API - INDICAÇÕES COM MULTI-TENANT ==========
+
+// API: Listar indicações (filtradas por tenant)
+app.get("/api/indicacoes", middlewareTenant, (req, res) => {
+  const indicacoes = indicacoesDb
+    .get("indicacoes")
+    .filter({ tenantId: req.tenant.id })
+    .value();
+  res.json(indicacoes);
+});
+
+// API: Exportar CSV (apenas plano PRO)
+app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel'), (req, res) => {
+  const indicacoes = indicacoesDb
+    .get("indicacoes")
+    .filter({ tenantId: req.tenant.id })
+    .value();
+  
+  let csv = "ID,Data,Indicador Nome,Indicador Telefone,Indicador Email,Cliente Nome,Cliente Telefone,Cliente Email,CPF/CNPJ,Tipo Telhado,Observações,Latitude,Longitude,UTM Source,UTM Medium,UTM Campaign\n";
+  
+  indicacoes.forEach(ind => {
+    const linha = [
+      ind.id,
+      new Date(ind.timestamp).toLocaleString('pt-BR'),
+      ind.indicador.nome,
+      ind.indicador.telefone,
+      ind.indicador.email,
+      ind.cliente.nome,
+      ind.cliente.telefone,
+      ind.cliente.email,
+      ind.cliente.cpfCnpj,
+      ind.cliente.tipoTelhado,
+      `"${ind.cliente.observacoes.replace(/"/g, '""')}"`,
+      ind.localizacao.latitude,
+      ind.localizacao.longitude,
+      ind.utm.source,
+      ind.utm.medium,
+      ind.utm.campaign
+    ].join(',');
+    csv += linha + '\n';
+  });
+  
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename=${req.tenant.slug}-indicacoes.csv`);
+  res.send('\ufeff' + csv);
+});
+
+// API: Criar indicação
+app.post(
+  "/api/indicacao",
+  upload.fields([
+    { name: "fotos", maxCount: 10 },
+    { name: "fatura", maxCount: 1 },
+  ]),
+  middlewareTenant,
+  async (req, res) => {
+    try {
+      const id = req.indicacaoId;
+      const timestamp = new Date().toISOString();
+
+      const indicacao = {
+        id,
+        tenantId: req.tenant.id,
+        tenantSlug: req.tenant.slug,
+        timestamp,
+        indicador: {
+          nome: req.body.indicadorNome,
+          telefone: req.body.indicadorTelefone,
+          email: req.body.indicadorEmail || "Não informado",
+        },
+        cliente: {
+          nome: req.body.clienteNome,
+          telefone: req.body.clienteTelefone,
+          email: req.body.clienteEmail || "Não informado",
+          cpfCnpj: req.body.clienteCpfCnpj || "Não informado",
+          tipoTelhado: req.body.tipoTelhado,
+          observacoes: req.body.observacoes || "Sem observações",
+        },
+        localizacao: {
+          latitude: req.body.latitude || "Não capturada",
+          longitude: req.body.longitude || "Não capturada",
+        },
+        utm: {
+          source: req.body.utm_source || "Não informado",
+          medium: req.body.utm_medium || "Não informado",
+          campaign: req.body.utm_campaign || "Não informado",
+        },
+        arquivos: {
+          fotos: req.files.fotos
+            ? req.files.fotos.map((f) => `/uploads/${req.tenant.slug}/${id}/${f.filename}`)
+            : [],
+          fatura: req.files.fatura
+            ? `/uploads/${req.tenant.slug}/${id}/${req.files.fatura[0].filename}`
+            : null,
+        },
+      };
+
+      indicacoesDb.get("indicacoes").push(indicacao).write();
+
+      const mensagem = formatarMensagem(indicacao, req.tenant, req.get("host"));
+
+      res.json({
+        success: true,
+        id,
+        mensagem,
+        whatsappUrl: `https://wa.me/${req.tenant.whatsapp}?text=${encodeURIComponent(mensagem)}`,
+      });
+    } catch (error) {
+      console.error("Erro ao criar indicação:", error);
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+);
+
+// API: Enviar e-mail
+app.post("/api/enviar-email", middlewareTenant, async (req, res) => {
+  try {
+    const { mensagem, id } = req.body;
+
+    const indicacao = indicacoesDb
+      .get("indicacoes")
+      .find({ id, tenantId: req.tenant.id })
+      .value();
+    
+    if (!indicacao) {
+      return res.status(404).json({
+        success: false,
+        error: "Indicação não encontrada",
+      });
+    }
+
+    const emailPassword = process.env[req.tenant.emailPassword] || process.env.EMAIL_PASSWORD;
+    
+    if (!emailPassword) {
+      return res.status(400).json({
+        success: false,
+        error: "Configuração de e-mail incompleta",
+      });
+    }
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: req.tenant.email,
+        pass: emailPassword,
+      },
+    });
+
+    let htmlContent = `
+      <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto;">
+        <div style="background: linear-gradient(135deg, ${req.tenant.customizacao.corPrimaria}, ${req.tenant.customizacao.corSecundaria}); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+          <h1 style="color: white; margin: 0;">🔔 NOVA INDICAÇÃO</h1>
+          <h2 style="color: white; margin: 10px 0 0 0;">${req.tenant.nome}</h2>
+        </div>
+        
+        <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
+          <p><strong>📋 ID da Indicação:</strong> ${indicacao.id}</p>
+          <p><strong>📅 Data:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}</p>
+          
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          
+          <h3 style="color: ${req.tenant.customizacao.corPrimaria};">👤 DADOS DO INDICADOR</h3>
+          <p><strong>Nome:</strong> ${indicacao.indicador.nome}</p>
+          <p><strong>Telefone:</strong> ${indicacao.indicador.telefone}</p>
+          <p><strong>E-mail:</strong> ${indicacao.indicador.email}</p>
+          
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          
+          <h3 style="color: ${req.tenant.customizacao.corPrimaria};">🏠 DADOS DO CLIENTE</h3>
+          <p><strong>Nome:</strong> ${indicacao.cliente.nome}</p>
+          <p><strong>Telefone:</strong> ${indicacao.cliente.telefone}</p>
+          <p><strong>E-mail:</strong> ${indicacao.cliente.email}</p>
+          <p><strong>CPF/CNPJ:</strong> ${indicacao.cliente.cpfCnpj}</p>
+          <p><strong>Tipo de Telhado:</strong> ${indicacao.cliente.tipoTelhado}</p>
+          <p><strong>Observações:</strong> ${indicacao.cliente.observacoes}</p>
+    `;
+
+    if (indicacao.localizacao.latitude !== "Não capturada") {
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: ${req.tenant.customizacao.corPrimaria};">📍 LOCALIZAÇÃO</h3>
+          <p><strong>Coordenadas:</strong> ${indicacao.localizacao.latitude}, ${indicacao.localizacao.longitude}</p>
+          <p><a href="https://www.google.com/maps?q=${indicacao.localizacao.latitude},${indicacao.localizacao.longitude}" style="color: ${req.tenant.customizacao.corPrimaria};">📍 Ver no Google Maps</a></p>
+      `;
+    }
+
+    if (indicacao.utm.source !== "Não informado") {
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: ${req.tenant.customizacao.corPrimaria};">📊 ORIGEM (UTM)</h3>
+          <p><strong>Source:</strong> ${indicacao.utm.source}</p>
+          <p><strong>Medium:</strong> ${indicacao.utm.medium}</p>
+          <p><strong>Campaign:</strong> ${indicacao.utm.campaign}</p>
+      `;
+    }
+
+    const attachments = [];
+    
+    if (indicacao.arquivos.fotos && indicacao.arquivos.fotos.length > 0) {
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: ${req.tenant.customizacao.corPrimaria};">📸 FOTOS DO LOCAL</h3>
+      `;
+      
+      indicacao.arquivos.fotos.forEach((foto, index) => {
+        const fotoPath = path.join(__dirname, 'public', foto);
+        const cid = `foto${index}@${req.tenant.slug}`;
+        
+        attachments.push({
+          filename: path.basename(foto),
+          path: fotoPath,
+          cid: cid
+        });
+        
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <p><strong>Foto ${index + 1}:</strong></p>
+            <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      });
+    }
+
+    if (indicacao.arquivos.fatura) {
+      const faturaPath = path.join(__dirname, 'public', indicacao.arquivos.fatura);
+      const faturaExt = path.extname(indicacao.arquivos.fatura).toLowerCase();
+      
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: ${req.tenant.customizacao.corPrimaria};">📄 FATURA DE ENERGIA</h3>
+      `;
+      
+      if (faturaExt === '.pdf') {
+        attachments.push({
+          filename: path.basename(indicacao.arquivos.fatura),
+          path: faturaPath
+        });
+        htmlContent += `<p>📎 Fatura em anexo (PDF)</p>`;
+      } else {
+        const cidFatura = `fatura@${req.tenant.slug}`;
+        attachments.push({
+          filename: path.basename(indicacao.arquivos.fatura),
+          path: faturaPath,
+          cid: cidFatura
+        });
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <img src="cid:${cidFatura}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+    }
+
+    htmlContent += `
+        </div>
+      </div>
+    `;
+
+    const mailOptions = {
+      from: `${req.tenant.nome} <${req.tenant.email}>`,
+      to: req.tenant.email,
+      subject: `🔔 Nova Indicação - ${id}`,
+      text: mensagem,
+      html: htmlContent,
+      attachments: attachments
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    res.json({ success: true, message: "E-mail enviado com sucesso!" });
+  } catch (error) {
+    console.error("Erro ao enviar e-mail:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// ========== API - PAINEL DESENVOLVEDOR ==========
+
+// API: Listar todos os tenants
+app.get("/api/dev/tenants", (req, res) => {
+  const tenants = tenantsDb.get("tenants").value();
+  res.json(tenants);
+});
+
+// API: Listar TODAS as indicações (de todos os clientes)
+app.get("/api/dev/all-indicacoes", (req, res) => {
+  const indicacoes = indicacoesDb.get("indicacoes").value();
+  res.json(indicacoes);
+});
+
+// API: Criar novo tenant
+app.post("/api/dev/tenant/criar", (req, res) => {
+  try {
+    const { nome, whatsapp, email, plano } = req.body;
+    
+    const slug = nome.toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+    
+    const existente = tenantsDb.get("tenants").find({ slug }).value();
+    if (existente) {
+      return res.status(400).json({ success: false, error: "Slug já existe" });
+    }
+    
+    const features = plano === "PRO" ? {
+      formularioBasico: true,
+      whatsappEmail: true,
+      uploadFotos: true,
+      painelAdmin: true,
+      exportacaoExcel: true,
+      estatisticas: true,
+      api: true,
+      dominioPersonalizado: false
+    } : {
+      formularioBasico: true,
+      whatsappEmail: true,
+      uploadFotos: true,
+      painelAdmin: false,
+      exportacaoExcel: false,
+      estatisticas: false,
+      api: false,
+      dominioPersonalizado: false
+    };
+    
+    const novoTenant = {
+      id: nanoid(12),
+      nome,
+      slug,
+      plano,
+      status: "ativo",
+      whatsapp,
+      email,
+      emailPassword: "EMAIL_PASSWORD",
+      dataCriacao: new Date().toISOString(),
+      dataExpiracao: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
+      limiteIndicacoes: plano === "PRO" ? -1 : 100,
+      features,
+      customizacao: {
+        corPrimaria: "#F47B20",
+        corSecundaria: "#FFD700",
+        logoUrl: "/logo.png"
+      }
+    };
+    
+    tenantsDb.get("tenants").push(novoTenant).write();
+    
+    res.json({ success: true, tenant: novoTenant });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// API: Alterar status do tenant
+app.post("/api/dev/tenant/status", (req, res) => {
+  try {
+    const { tenantId, status } = req.body;
+    
+    tenantsDb.get("tenants")
+      .find({ id: tenantId })
+      .assign({ status })
+      .write();
+    
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// API: Alterar plano do tenant
+app.post("/api/dev/tenant/plano", (req, res) => {
+  try {
+    const { tenantId, plano } = req.body;
+    
+    const features = plano === "PRO" ? {
+      formularioBasico: true,
+      whatsappEmail: true,
+      uploadFotos: true,
+      painelAdmin: true,
+      exportacaoExcel: true,
+      estatisticas: true,
+      api: true,
+      dominioPersonalizado: false
+    } : {
+      formularioBasico: true,
+      whatsappEmail: true,
+      uploadFotos: true,
+      painelAdmin: false,
+      exportacaoExcel: false,
+      estatisticas: false,
+      api: false,
+      dominioPersonalizado: false
+    };
+    
+    tenantsDb.get("tenants")
+      .find({ id: tenantId })
+      .assign({ plano, features, limiteIndicacoes: plano === "PRO" ? -1 : 100 })
+      .write();
+    
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Função para formatar mensagem
+function formatarMensagem(indicacao, tenant, host) {
+  const { indicador, cliente, localizacao, utm, arquivos } = indicacao;
+  
+  const replitDomain = process.env.REPLIT_DEV_DOMAIN || process.env.REPLIT_DOMAINS;
+  const baseUrl = replitDomain ? `https://${replitDomain}` : `https://${host}`;
+
+  let mensagem = `🔔 *NOVA INDICAÇÃO - ${tenant.nome}*\n\n`;
+
+  mensagem += `📋 *ID da Indicação:* ${indicacao.id}\n`;
+  mensagem += `📅 *Data:* ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}\n\n`;
+
+  mensagem += `👤 *DADOS DO INDICADOR:*\n`;
+  mensagem += `Nome: ${indicador.nome}\n`;
+  mensagem += `Telefone: ${indicador.telefone}\n`;
+  mensagem += `E-mail: ${indicador.email}\n\n`;
+
+  mensagem += `🏠 *DADOS DO CLIENTE:*\n`;
+  mensagem += `Nome: ${cliente.nome}\n`;
+  mensagem += `Telefone: ${cliente.telefone}\n`;
+  mensagem += `E-mail: ${cliente.email}\n`;
+  mensagem += `CPF/CNPJ: ${cliente.cpfCnpj}\n`;
+  mensagem += `Tipo de Telhado: ${cliente.tipoTelhado}\n`;
+  mensagem += `Observações: ${cliente.observacoes}\n\n`;
+
+  if (localizacao.latitude !== "Não capturada") {
+    mensagem += `📍 *LOCALIZAÇÃO:*\n`;
+    mensagem += `Coordenadas: ${localizacao.latitude}, ${localizacao.longitude}\n`;
+    mensagem += `Mapa: https://www.google.com/maps?q=${localizacao.latitude},${localizacao.longitude}\n\n`;
+  }
+
+  if (utm.source !== "Não informado") {
+    mensagem += `📊 *ORIGEM (UTM):*\n`;
+    mensagem += `Source: ${utm.source}\n`;
+    mensagem += `Medium: ${utm.medium}\n`;
+    mensagem += `Campaign: ${utm.campaign}\n\n`;
+  }
+
+  if (arquivos.fotos.length > 0 || arquivos.fatura) {
+    mensagem += `📎 *ARQUIVOS:*\n`;
+    if (arquivos.fotos.length > 0) {
+      arquivos.fotos.forEach((foto, index) => {
+        mensagem += `Foto ${index + 1}: ${baseUrl}${foto}\n`;
+      });
+    }
+    if (arquivos.fatura) {
+      mensagem += `Fatura de Energia: ${baseUrl}${arquivos.fatura}\n`;
+    }
+  }
+
+  return mensagem;
+}
+
+// Iniciar servidor
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`🚀 Sistema Multi-Tenant rodando em http://0.0.0.0:${PORT}`);
+  console.log(`👥 Tenants cadastrados: ${tenantsDb.get("tenants").value().length}`);
+  console.log(`📊 Painel Desenvolvedor: /dev-admin`);
+});
