@@ -646,6 +646,32 @@ app.post("/api/dev/tenant/cobranca", (req, res) => {
   }
 });
 
+// API: Cobrar Agora - Bloqueia imediatamente o cliente
+app.post("/api/dev/tenant/cobrar-agora", (req, res) => {
+  try {
+    const { tenantId } = req.body;
+    
+    const tenant = tenantsDb.get("tenants").find({ id: tenantId }).value();
+    
+    if (!tenant) {
+      return res.status(404).json({ success: false, error: "Cliente não encontrado" });
+    }
+    
+    tenantsDb.get("tenants")
+      .find({ id: tenantId })
+      .assign({ status: "bloqueado" })
+      .write();
+    
+    res.json({ 
+      success: true, 
+      valorMensal: tenant.valorMensal || 0,
+      tenantSlug: tenant.slug 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 // Função para formatar mensagem
 function formatarMensagem(indicacao, tenant, host) {
   const { indicador, cliente, localizacao, utm, arquivos } = indicacao;
