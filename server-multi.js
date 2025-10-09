@@ -1,4 +1,5 @@
 const express = require("express");
+const session = require("express-session");
 const multer = require("multer");
 const { nanoid } = require("nanoid");
 const nodemailer = require("nodemailer");
@@ -21,6 +22,18 @@ const PORT = 5000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
+
+// Configurar sessões
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'rc-systems-master-secret-2025',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: false, // true em produção com HTTPS
+    httpOnly: true,
+    maxAge: 24 * 60 * 60 * 1000 // 24 horas
+  }
+}));
 
 // Criar pastas necessárias
 if (!fs.existsSync("public/uploads")) {
@@ -144,6 +157,55 @@ function verificarStatusTenant(req, res, next) {
   next();
 }
 
+// ========== AUTENTICAÇÃO - PAINEL MASTER ==========
+
+// Credenciais do Painel Master
+const MASTER_CREDENTIALS = {
+  username: 'RC-Systems',
+  password: '@AdmRC-Systems'
+};
+
+// Middleware de autenticação
+function requireAuth(req, res, next) {
+  if (req.session && req.session.isAuthenticated) {
+    return next();
+  }
+  res.redirect('/login.html');
+}
+
+// API: Login
+app.post('/api/login', (req, res) => {
+  const { username, password } = req.body;
+  
+  if (username === MASTER_CREDENTIALS.username && password === MASTER_CREDENTIALS.password) {
+    req.session.isAuthenticated = true;
+    req.session.username = username;
+    console.log('✅ Login realizado com sucesso:', username);
+    return res.json({ success: true });
+  }
+  
+  console.log('❌ Tentativa de login falhou:', username);
+  return res.json({ success: false, message: 'Credenciais inválidas' });
+});
+
+// API: Logout
+app.get('/api/logout', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error('❌ Erro ao fazer logout:', err);
+    }
+    res.redirect('/login.html');
+  });
+});
+
+// API: Verificar autenticação
+app.get('/api/check-auth', (req, res) => {
+  if (req.session && req.session.isAuthenticated) {
+    return res.json({ authenticated: true, username: req.session.username });
+  }
+  res.json({ authenticated: false });
+});
+
 // ========== ROTAS PÚBLICAS ==========
 
 // Rota principal - Formulário (com verificação de status)
@@ -156,8 +218,8 @@ app.get("/admin", verificarStatusTenant, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 
-// Rota do painel desenvolvedor
-app.get("/dev-admin", (req, res) => {
+// Rota do painel desenvolvedor (PROTEGIDA - requer login)
+app.get("/dev-admin", requireAuth, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "dev-admin.html"));
 });
 

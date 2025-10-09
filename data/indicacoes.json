@@ -42,6 +42,43 @@
         "observacoes": "visita técnica no dia 10/10/2025",
         "data": "2025-10-09T18:50:29.627Z"
       }
+    },
+    {
+      "id": "_MX8V-UE1h",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-09T20:47:30.606Z",
+      "indicador": {
+        "nome": "Rafael",
+        "telefone": "(82) 99919-3777",
+        "email": "rrc4@aluno.ifal.edu.br"
+      },
+      "cliente": {
+        "nome": "Cliente teste ",
+        "telefone": "(82) 99919-3777",
+        "email": "Não informado",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Fibrocimento",
+        "observacoes": "Sem observações"
+      },
+      "localizacao": {
+        "latitude": "-9.646147801086506",
+        "longitude": "-36.68363717530689"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/_MX8V-UE1h/1760042848153-IMG_0500.png",
+        "fotoPadrao": "/uploads/lr-solucoes/_MX8V-UE1h/1760042848860-image.jpg",
+        "fotoCasa": "/uploads/lr-solucoes/_MX8V-UE1h/1760042850202-IMG_0484.jpeg",
+        "fotoQuadro": null,
+        "fotoMedidor": null,
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/_MX8V-UE1h/1760042850433-476B172F_C929_4EE5_B663_12B55879DF07.jpeg"
+      }
     }
   ]
 }
