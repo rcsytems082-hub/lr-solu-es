@@ -567,6 +567,43 @@
         "fotoArea": null,
         "fatura": "/uploads/lr-solucoes/fMw-c4r3G9/1760030642137-Captura_de_tela_2025_07_10_144220.png"
       }
+    },
+    {
+      "id": "wnaVZgFGcO",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-09T17:24:40.833Z",
+      "indicador": {
+        "nome": "Rafael rocha de campos",
+        "telefone": "(82) 99919-3777",
+        "email": "rafaelsites13@gmail.com"
+      },
+      "cliente": {
+        "nome": "Rafael rocha de campos",
+        "telefone": "(82) 99919-3777",
+        "email": "rafaelsites13@gmail.com",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Fibrocimento",
+        "observacoes": "Sem observações"
+      },
+      "localizacao": {
+        "latitude": "Não capturada",
+        "longitude": "Não capturada"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/wnaVZgFGcO/1760030679684-Captura_de_tela_2025_08_23_172656.png",
+        "fotoPadrao": "/uploads/lr-solucoes/wnaVZgFGcO/1760030680767-Captura_de_tela_2025_07_10_145822.png",
+        "fotoCasa": "/uploads/lr-solucoes/wnaVZgFGcO/1760030680790-Captura_de_tela_2025_08_23_214403___Copia.png",
+        "fotoQuadro": null,
+        "fotoMedidor": null,
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/wnaVZgFGcO/1760030680825-Captura_de_tela_2025_07_19_213627.png"
+      }
     }
   ]
 }
