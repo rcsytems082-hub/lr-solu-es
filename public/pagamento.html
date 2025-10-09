@@ -345,8 +345,11 @@
                 </div>
             `;
 
+            const origin = urlParams.get('origin') || 'index';
+            const redirectUrl = origin === 'admin' ? `/admin?tenant=${tenantSlug}` : `/?tenant=${tenantSlug}`;
+            
             setTimeout(() => {
-                window.location.href = `/?tenant=${tenantSlug}`;
+                window.location.href = redirectUrl;
             }, 2000);
         }
 

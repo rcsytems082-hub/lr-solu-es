@@ -5,7 +5,7 @@
       "nome": "LR Soluções Elétricas",
       "slug": "lr-solucoes",
       "plano": "PRO",
-      "status": "inativo",
+      "status": "bloqueado",
       "whatsapp": "5582999193777",
       "email": "rcsytems082@gmail.com",
       "emailPassword": "EMAIL_PASSWORD",
@@ -27,9 +27,9 @@
         "corSecundaria": "#FFD700",
         "logoUrl": "/logo.png"
       },
-      "dataVencimento": "2025-11-08T00:00:00.000Z",
+      "dataVencimento": "2025-11-08T16:21:08.095Z",
       "valorMensal": 1,
-      "ultimoPagamento": "2025-10-09T16:06:38.229Z"
+      "ultimoPagamento": "2025-10-09T16:21:08.095Z"
     },
     {
       "id": "_mz6v3N1eLuB",

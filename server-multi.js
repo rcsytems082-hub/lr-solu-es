@@ -89,17 +89,18 @@ const upload = multer({
 function verificarStatusTenant(req, res, next) {
   const tenantSlug = req.query.tenant || "lr-solucoes";
   const tenant = getTenantBySlug(tenantSlug);
+  const origin = req.path === '/admin' ? 'admin' : 'index';
   
-  console.log(`[VERIFICAÇÃO] Tenant: ${tenantSlug}, Status: ${tenant ? tenant.status : 'NOT_FOUND'}`);
+  console.log(`[VERIFICAÇÃO] Tenant: ${tenantSlug}, Status: ${tenant ? tenant.status : 'NOT_FOUND'}, Origin: ${origin}`);
   
   if (!tenant) {
     console.log(`[REDIRECT] Tenant não encontrado, redirecionando...`);
-    return res.redirect(`/blocked.html?tenant=${tenantSlug}&error=notfound`);
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&error=notfound&origin=${origin}`);
   }
   
   if (tenant.status !== "ativo") {
     console.log(`[REDIRECT] Status não ativo (${tenant.status}), redirecionando para blocked.html...`);
-    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=${tenant.status}&valor=${tenant.valorMensal || 0}`);
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=${tenant.status}&valor=${tenant.valorMensal || 0}&origin=${origin}`);
   }
   
   const dataVencimento = new Date(tenant.dataVencimento || tenant.dataExpiracao);
@@ -114,7 +115,7 @@ function verificarStatusTenant(req, res, next) {
       .assign({ status: "inativo" })
       .write();
     
-    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=vencido&valor=${tenant.valorMensal || 0}`);
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=vencido&valor=${tenant.valorMensal || 0}&origin=${origin}`);
   }
   
   console.log(`[OK] Status ativo, continuando...`);
