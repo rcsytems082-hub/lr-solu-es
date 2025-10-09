@@ -57,7 +57,17 @@ async function carregarIndicacoes() {
 // Atualizar estatísticas
 function atualizarEstatisticas() {
     const total = todasIndicacoes.length;
-    const totalFotos = todasIndicacoes.reduce((acc, ind) => acc + (ind.arquivos.fotos?.length || 0), 0);
+    const totalFotos = todasIndicacoes.reduce((acc, ind) => {
+        let count = 0;
+        if (ind.arquivos.fotoTelhado) count++;
+        if (ind.arquivos.fotoPadrao) count++;
+        if (ind.arquivos.fotoCasa) count++;
+        if (ind.arquivos.fotoQuadro) count++;
+        if (ind.arquivos.fotoMedidor) count++;
+        if (ind.arquivos.fotoArea) count++;
+        if (ind.arquivos.fotos) count += ind.arquivos.fotos.length;
+        return acc + count;
+    }, 0);
     
     const hoje = new Date().toLocaleDateString('pt-BR');
     const indicacoesHoje = todasIndicacoes.filter(ind => {
@@ -110,13 +120,52 @@ function renderizarIndicacoes(indicacoes) {
                 </div>
             </div>
             
-            ${ind.arquivos.fotos && ind.arquivos.fotos.length > 0 ? `
+            ${(ind.arquivos.fotoTelhado || ind.arquivos.fotoPadrao || ind.arquivos.fotoCasa || ind.arquivos.fotoQuadro || ind.arquivos.fotoMedidor || ind.arquivos.fotoArea || (ind.arquivos.fotos && ind.arquivos.fotos.length > 0)) ? `
                 <div class="indicacao-fotos">
-                    <h4>📸 Fotos (${ind.arquivos.fotos.length})</h4>
+                    <h4>📸 Fotos do Local</h4>
                     <div class="fotos-grid">
-                        ${ind.arquivos.fotos.map(foto => `
-                            <img src="${foto}" class="foto-thumbnail" alt="Foto" onclick="window.open('${foto}', '_blank')">
-                        `).join('')}
+                        ${ind.arquivos.fotoTelhado ? `
+                            <div class="foto-item">
+                                <img src="${ind.arquivos.fotoTelhado}" class="foto-thumbnail" alt="Telhado" onclick="window.open('${ind.arquivos.fotoTelhado}', '_blank')">
+                                <span class="foto-label">🏠 Telhado</span>
+                            </div>
+                        ` : ''}
+                        ${ind.arquivos.fotoPadrao ? `
+                            <div class="foto-item">
+                                <img src="${ind.arquivos.fotoPadrao}" class="foto-thumbnail" alt="Padrão" onclick="window.open('${ind.arquivos.fotoPadrao}', '_blank')">
+                                <span class="foto-label">🔌 Padrão</span>
+                            </div>
+                        ` : ''}
+                        ${ind.arquivos.fotoCasa ? `
+                            <div class="foto-item">
+                                <img src="${ind.arquivos.fotoCasa}" class="foto-thumbnail" alt="Casa" onclick="window.open('${ind.arquivos.fotoCasa}', '_blank')">
+                                <span class="foto-label">🏡 Casa</span>
+                            </div>
+                        ` : ''}
+                        ${ind.arquivos.fotoQuadro ? `
+                            <div class="foto-item">
+                                <img src="${ind.arquivos.fotoQuadro}" class="foto-thumbnail" alt="Quadro" onclick="window.open('${ind.arquivos.fotoQuadro}', '_blank')">
+                                <span class="foto-label">⚡ Quadro</span>
+                            </div>
+                        ` : ''}
+                        ${ind.arquivos.fotoMedidor ? `
+                            <div class="foto-item">
+                                <img src="${ind.arquivos.fotoMedidor}" class="foto-thumbnail" alt="Medidor" onclick="window.open('${ind.arquivos.fotoMedidor}', '_blank')">
+                                <span class="foto-label">📊 Medidor</span>
+                            </div>
+                        ` : ''}
+                        ${ind.arquivos.fotoArea ? `
+                            <div class="foto-item">
+                                <img src="${ind.arquivos.fotoArea}" class="foto-thumbnail" alt="Área" onclick="window.open('${ind.arquivos.fotoArea}', '_blank')">
+                                <span class="foto-label">📐 Área</span>
+                            </div>
+                        ` : ''}
+                        ${ind.arquivos.fotos && ind.arquivos.fotos.length > 0 ? ind.arquivos.fotos.map(foto => `
+                            <div class="foto-item">
+                                <img src="${foto}" class="foto-thumbnail" alt="Foto" onclick="window.open('${foto}', '_blank')">
+                                <span class="foto-label">📸 Foto</span>
+                            </div>
+                        `).join('') : ''}
                     </div>
                 </div>
             ` : ''}
