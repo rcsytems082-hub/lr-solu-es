@@ -55,7 +55,9 @@ const upload = multer({
   storage: storage,
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    if (file.fieldname === "fotos") {
+    const photoFields = ["fotoTelhado", "fotoPadrao", "fotoCasa", "fotoQuadro", "fotoMedidor", "fotoArea"];
+    
+    if (photoFields.includes(file.fieldname)) {
       if (file.mimetype.startsWith("image/")) {
         cb(null, true);
       } else {
@@ -175,7 +177,12 @@ app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel
 app.post(
   "/api/indicacao",
   upload.fields([
-    { name: "fotos", maxCount: 10 },
+    { name: "fotoTelhado", maxCount: 1 },
+    { name: "fotoPadrao", maxCount: 1 },
+    { name: "fotoCasa", maxCount: 1 },
+    { name: "fotoQuadro", maxCount: 1 },
+    { name: "fotoMedidor", maxCount: 1 },
+    { name: "fotoArea", maxCount: 1 },
     { name: "fatura", maxCount: 1 },
   ]),
   middlewareTenant,
@@ -212,9 +219,24 @@ app.post(
           campaign: req.body.utm_campaign || "Não informado",
         },
         arquivos: {
-          fotos: req.files.fotos
-            ? req.files.fotos.map((f) => `/uploads/${req.tenant.slug}/${id}/${f.filename}`)
-            : [],
+          fotoTelhado: req.files.fotoTelhado
+            ? `/uploads/${req.tenant.slug}/${id}/${req.files.fotoTelhado[0].filename}`
+            : null,
+          fotoPadrao: req.files.fotoPadrao
+            ? `/uploads/${req.tenant.slug}/${id}/${req.files.fotoPadrao[0].filename}`
+            : null,
+          fotoCasa: req.files.fotoCasa
+            ? `/uploads/${req.tenant.slug}/${id}/${req.files.fotoCasa[0].filename}`
+            : null,
+          fotoQuadro: req.files.fotoQuadro
+            ? `/uploads/${req.tenant.slug}/${id}/${req.files.fotoQuadro[0].filename}`
+            : null,
+          fotoMedidor: req.files.fotoMedidor
+            ? `/uploads/${req.tenant.slug}/${id}/${req.files.fotoMedidor[0].filename}`
+            : null,
+          fotoArea: req.files.fotoArea
+            ? `/uploads/${req.tenant.slug}/${id}/${req.files.fotoArea[0].filename}`
+            : null,
           fatura: req.files.fatura
             ? `/uploads/${req.tenant.slug}/${id}/${req.files.fatura[0].filename}`
             : null,
