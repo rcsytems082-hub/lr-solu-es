@@ -35,6 +35,28 @@ const indicacoesAdapter = new FileSync("data/indicacoes.json");
 const indicacoesDb = low(indicacoesAdapter);
 indicacoesDb.defaults({ indicacoes: [] }).write();
 
+// Configurar LowDB para logs do sistema
+const logsAdapter = new FileSync("data/logs.json");
+const logsDb = low(logsAdapter);
+logsDb.defaults({ logs: [] }).write();
+
+// Função para registrar logs
+function registrarLog(tenantId, tenantSlug, acao, detalhes = {}) {
+  const log = {
+    id: nanoid(10),
+    tenantId,
+    tenantSlug,
+    acao,
+    detalhes,
+    timestamp: new Date().toISOString()
+  };
+  
+  logsDb.get("logs").push(log).write();
+  console.log(`📋 [LOG] ${tenantSlug} - ${acao}:`, detalhes);
+  
+  return log;
+}
+
 // Configurar Multer para upload de arquivos
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -675,6 +697,12 @@ app.post("/api/dev/tenant/cobrar-agora", (req, res) => {
       .assign({ status: "bloqueado" })
       .write();
     
+    // Registrar log de cobrança iniciada
+    registrarLog(tenant.id, tenant.slug, "COBRANCA_INICIADA", {
+      valorMensal: tenant.valorMensal || 0,
+      dataVencimento: tenant.dataVencimento
+    });
+    
     res.json({ 
       success: true, 
       valorMensal: tenant.valorMensal || 0,
@@ -713,6 +741,12 @@ function liberarCliente(tenantId) {
     
     console.log(`✅ [PAGAMENTO] Cliente ${tenant.nome} liberado automaticamente!`);
     console.log(`📅 [PAGAMENTO] Nova data de vencimento: ${novaDataVencimento.toLocaleDateString('pt-BR')}`);
+    
+    // Registrar log de pagamento confirmado
+    registrarLog(tenant.id, tenant.slug, "PAGAMENTO_CONFIRMADO", {
+      novaDataVencimento: novaDataVencimento.toISOString(),
+      valorPago: tenant.valorMensal
+    });
     
     return { 
       success: true, 
@@ -829,6 +863,13 @@ app.post("/api/pagamento/pix/criar", async (req, res) => {
     const pixPayment = await payment.create({ body });
     
     console.log("✅ [PIX] Pagamento criado:", pixPayment.id);
+    
+    // Registrar log de pagamento criado
+    registrarLog(tenant.id, tenantSlug, "PAGAMENTO_CRIADO", {
+      paymentId: pixPayment.id,
+      valor: valor,
+      status: "pending"
+    });
     
     res.json({
       success: true,
