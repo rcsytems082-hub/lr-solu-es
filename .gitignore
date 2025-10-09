@@ -8,6 +8,11 @@ package-lock.json
 # Uploads e banco de dados
 public/uploads/
 db.json
+data/logs.json
+attached_assets/
+
+# Documentação (organizada)
+docs/
 
 # Environment variables
 .env
