@@ -76,15 +76,37 @@ const upload = multer({
   },
 });
 
+// ========== MIDDLEWARE DE VERIFICAÇÃO DE STATUS ==========
+
+function verificarStatusTenant(req, res, next) {
+  const tenantSlug = req.query.tenant || "lr-solucoes";
+  const tenant = getTenantBySlug(tenantSlug);
+  
+  if (!tenant) {
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&error=notfound`);
+  }
+  
+  if (tenant.status !== "ativo") {
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=${tenant.status}`);
+  }
+  
+  const dataExpiracao = new Date(tenant.dataExpiracao);
+  if (dataExpiracao < new Date()) {
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=expirado`);
+  }
+  
+  next();
+}
+
 // ========== ROTAS PÚBLICAS ==========
 
-// Rota principal - Formulário
-app.get("/", (req, res) => {
+// Rota principal - Formulário (com verificação de status)
+app.get("/", verificarStatusTenant, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Rota do painel administrativo
-app.get("/admin", (req, res) => {
+// Rota do painel administrativo (com verificação de status)
+app.get("/admin", verificarStatusTenant, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 

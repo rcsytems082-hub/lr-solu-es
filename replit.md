@@ -285,6 +285,20 @@ node server.js
 - ❌ Bloqueia acesso não autorizado com mensagem clara
 
 ### Alterações Recentes
+- **09/10/2025 - 14:25**: 🔒 **SISTEMA DE BLOQUEIO COMPLETO IMPLEMENTADO!**
+  - Página de conta desativada (blocked.html) criada
+  - Contatos RC System integrados: WhatsApp (82) 99919-3777 e Instagram @rc_system082
+  - Ao desativar cliente, bloqueia automaticamente:
+    - ❌ Formulário de indicações
+    - ❌ Painel admin
+  - Mensagens personalizadas por tipo de bloqueio:
+    - 🔒 Conta Desativada
+    - 🚫 Conta Bloqueada
+    - ⏰ Assinatura Expirada
+    - ❌ Empresa Não Encontrada
+  - Botões diretos para WhatsApp e Instagram
+  - Design premium com cores RC System
+  - ID do cliente enviado automaticamente no WhatsApp
 - **09/10/2025 - 14:10**: 🎨 **LOGO RC SYSTEM COM DESTAQUE PREMIUM!**
   - Logo com fundo branco destacado
   - Borda gradiente vermelho → dourado (premium)
