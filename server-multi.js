@@ -95,8 +95,8 @@ app.get("/dev-admin", (req, res) => {
 
 // ========== API - INDICAÇÕES COM MULTI-TENANT ==========
 
-// API: Listar indicações (filtradas por tenant)
-app.get("/api/indicacoes", middlewareTenant, (req, res) => {
+// API: Listar indicações (filtradas por tenant) - APENAS PLANO PRO
+app.get("/api/indicacoes", middlewareTenant, verificarFeature('painelAdmin'), (req, res) => {
   const indicacoes = indicacoesDb
     .get("indicacoes")
     .filter({ tenantId: req.tenant.id })

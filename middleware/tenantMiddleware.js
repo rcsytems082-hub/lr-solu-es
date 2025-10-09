@@ -47,6 +47,25 @@ function middlewareTenant(req, res, next) {
     });
   }
   
+  if (tenant.status !== "ativo") {
+    return res.status(403).json({
+      success: false,
+      error: tenant.status === "bloqueado" 
+        ? "Conta bloqueada. Entre em contato com o suporte." 
+        : "Conta desativada. Entre em contato com o suporte.",
+      status: tenant.status
+    });
+  }
+  
+  const dataExpiracao = new Date(tenant.dataExpiracao);
+  if (dataExpiracao < new Date()) {
+    return res.status(403).json({
+      success: false,
+      error: "Assinatura expirada. Renove sua assinatura para continuar.",
+      status: "expirado"
+    });
+  }
+  
   req.tenant = tenant;
   next();
 }

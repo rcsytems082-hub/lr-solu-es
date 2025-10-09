@@ -91,6 +91,11 @@ form.addEventListener('submit', async (e) => {
 
         const result = await response.json();
 
+        if (response.status === 403) {
+            alert('⚠️ ' + (result.error || 'Conta desativada. Entre em contato com o suporte.'));
+            return;
+        }
+
         if (result.success) {
             dadosIndicacao = result;
             mostrarModalSucesso();

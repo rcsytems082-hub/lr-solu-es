@@ -18,6 +18,26 @@ async function carregarIndicacoes() {
         loading.classList.remove('hidden');
         
         const response = await fetch(`/api/indicacoes?tenant=${tenant}`);
+        
+        if (!response.ok) {
+            const errorData = await response.json();
+            loading.classList.add('hidden');
+            
+            if (response.status === 403 || response.status === 404) {
+                lista.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: 15px; margin: 20px;">
+                        <h2 style="color: #F47B20; margin-bottom: 20px;">🔒 Acesso Restrito</h2>
+                        <p style="font-size: 18px; margin-bottom: 10px;">${errorData.error || 'Acesso negado'}</p>
+                        <p style="color: #666; margin-top: 20px;">${errorData.upgrade || 'Entre em contato com o suporte'}</p>
+                        <button onclick="window.location.href='/?tenant=${tenant}'" style="margin-top: 30px; padding: 15px 30px; background: #F47B20; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer;">
+                            ← Voltar ao Formulário
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+        }
+        
         todasIndicacoes = await response.json();
         
         // Ordenar por data (mais recentes primeiro)
