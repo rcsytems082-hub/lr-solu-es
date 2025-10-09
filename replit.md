@@ -45,11 +45,19 @@ The platform is built on a multi-tenant architecture, allowing a single platform
     - **Production Credentials**: Configured with live Access Token for real payments
     - **Webhook Integration**: `/api/webhook/mercadopago` endpoint to receive payment notifications
     - **PIX API**: `/api/pagamento/pix/criar` generates QR Code (Base64) and PIX copy-paste code
+    - **Payment Verification**: `/api/pagamento/verificar/:paymentId` checks actual payment status with Mercado Pago
     - **Auto-activation**: Automatically unblocks client and extends subscription by 30 days upon payment confirmation
     - **Payment History**: Logs all payments with timestamp in tenants.json (ultimoPagamento field)
-    - **Manual Confirmation**: `/api/pagamento/confirmar` endpoint for testing or manual payment confirmation
-    - **Payment Page**: Interactive page shows "💳 Pagamento Pendente" with value display, QR Code, PIX code copy button, and "PAGAR AGORA" button
-    - **Real-time Verification**: Automatic polling to detect payment confirmation and redirect user
+    - **Dedicated Payment Page** (`/pagamento.html`): 
+        - Separate secure page prevents duplicate payment issues
+        - Shows "💳 Pagamento via PIX" with QR Code and copy-paste code
+        - Real-time verification polling (3s intervals) checks Mercado Pago payment status
+        - Auto-redirect to main app upon payment confirmation
+        - Professional RC System branding with blue gradient
+    - **Blocked Page** (`/blocked.html`): 
+        - Shows "💳 Pagamento Pendente" when status is "bloqueado"
+        - "PAGAR AGORA" button redirects to dedicated payment page
+        - Prevents inline payment generation to avoid duplicate transactions
 
 ### System Design Choices
 - **Multi-Tenant System**: Centralized platform managing N clients, each with isolated data and configurations.
