@@ -363,7 +363,7 @@ app.post(
                       <p><strong>ID:</strong> ${indicacao.id}</p>
                       <p><strong>Cliente Indicado:</strong> ${indicacao.cliente.nome}</p>
                       <p><strong>Telefone:</strong> ${indicacao.cliente.telefone}</p>
-                      <p><strong>Data:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}</p>
+                      <p><strong>Data:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</p>
                     </div>
                     
                     <div style="background: #FEF3C7; padding: 15px; border-radius: 10px; margin: 20px 0;">
@@ -456,7 +456,7 @@ app.post("/api/enviar-email", middlewareTenant, async (req, res) => {
         
         <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
           <p><strong>📋 ID da Indicação:</strong> ${indicacao.id}</p>
-          <p><strong>📅 Data:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}</p>
+          <p><strong>📅 Data:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</p>
           
           <hr style="border: 1px solid #ddd; margin: 20px 0;">
           
@@ -1054,13 +1054,13 @@ app.post("/api/atendimento", async (req, res) => {
                     <p><strong>ID:</strong> ${indicacao.id}</p>
                     <p><strong>Cliente Indicado:</strong> ${indicacao.cliente.nome}</p>
                     <p><strong>Telefone:</strong> ${indicacao.cliente.telefone}</p>
-                    <p><strong>Data da Indicação:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}</p>
+                    <p><strong>Data da Indicação:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</p>
                   </div>
                   
                   <div style="background: ${statusBg[status]}; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${statusColors[status]};">
                     <h3 style="color: ${statusColors[status]}; margin-top: 0;">${statusLabels[status]}</h3>
                     <p style="margin: 0;"><strong>Responsável:</strong> ${responsavel}</p>
-                    <p style="margin: 10px 0 0 0;"><strong>Data do Atendimento:</strong> ${new Date().toLocaleString("pt-BR")}</p>
+                    <p style="margin: 10px 0 0 0;"><strong>Data do Atendimento:</strong> ${new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</p>
                   </div>
                   
                   ${observacoes ? `
@@ -1271,7 +1271,7 @@ function formatarMensagem(indicacao, tenant, host) {
   let mensagem = `🔔 *NOVA INDICAÇÃO - ${tenant.nome}*\n\n`;
 
   mensagem += `📋 *ID da Indicação:* ${indicacao.id}\n`;
-  mensagem += `📅 *Data:* ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}\n\n`;
+  mensagem += `📅 *Data:* ${new Date(indicacao.timestamp).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}\n\n`;
 
   mensagem += `👤 *DADOS DO INDICADOR:*\n`;
   mensagem += `Nome: ${indicador.nome}\n`;

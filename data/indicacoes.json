@@ -1,3 +1,47 @@
 {
-  "indicacoes": []
+  "indicacoes": [
+    {
+      "id": "icwA5wXvzu",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-09T18:47:38.475Z",
+      "indicador": {
+        "nome": "Rafael",
+        "telefone": "(82) 99919-3777",
+        "email": "rafaelcamppos13@gmail.com"
+      },
+      "cliente": {
+        "nome": "Rafael",
+        "telefone": "(82) 99919-3777",
+        "email": "rafaelcamppos13@icloud.com",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Metálico",
+        "observacoes": "Sem observações"
+      },
+      "localizacao": {
+        "latitude": "-9.646147810503024",
+        "longitude": "-36.68363716030961"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/icwA5wXvzu/1760035656558-476B172F_C929_4EE5_B663_12B55879DF07.jpeg",
+        "fotoPadrao": "/uploads/lr-solucoes/icwA5wXvzu/1760035657915-BD503FAB_7B7E_4C26_9C02_2CE201FEC517.jpeg",
+        "fotoCasa": "/uploads/lr-solucoes/icwA5wXvzu/1760035658188-D1F83F72_673F_4423_B5DB_595601DC3473.jpeg",
+        "fotoQuadro": null,
+        "fotoMedidor": null,
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/icwA5wXvzu/1760035658390-IMG_0484.jpeg"
+      },
+      "atendimento": {
+        "status": "atendido",
+        "responsavel": "Laerte ",
+        "observacoes": "visita técnica no dia 10/10/2025",
+        "data": "2025-10-09T18:50:29.627Z"
+      }
+    }
+  ]
 }
