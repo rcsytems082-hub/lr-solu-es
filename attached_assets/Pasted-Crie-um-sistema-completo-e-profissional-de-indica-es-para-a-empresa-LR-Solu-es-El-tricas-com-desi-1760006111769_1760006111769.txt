@@ -1,0 +1,200 @@
+Crie um sistema completo e profissional de indicações para a empresa LR Soluções Elétricas, com design dinâmico, moderno e responsivo, e todas as funções abaixo.
+O sistema deve rodar perfeitamente no Replit pago (Node.js) e ser 100% funcional.
+
+🏗️ Tecnologia e estrutura
+
+Linguagem: Node.js + Express
+
+Banco de dados leve: LowDB
+
+Upload de arquivos: Multer
+
+IDs únicos: Nanoid
+
+Envio de e-mails: Nodemailer
+
+Estrutura:
+
+server.js
+package.json
+db.json
+public/
+  index.html
+  style.css
+  script.js
+  logo.png
+  uploads/
+
+🎨 Design e identidade visual
+
+Crie um layout muito dinâmico, bonito e profissional, inspirado em landing pages modernas.
+O design deve transmitir tecnologia, energia e confiança, refletindo a identidade da LR Soluções Elétricas.
+
+Cores da marca:
+
+Laranja: #F47B20
+
+Preto: #000000
+
+Amarelo: #FFD700
+
+Use transições suaves, animações leves (ao passar o mouse e ao enviar formulários).
+
+Utilize sombra e gradientes sutis.
+
+Fonte moderna e limpa (Google Fonts: Poppins ou Inter).
+
+Botões grandes e interativos, com efeitos “hover”.
+
+Estrutura responsiva (mobile-first).
+
+Exibir a logo (logo.png) centralizada no topo, com destaque.
+
+Crie um fundo com degradê suave nas cores da marca (por exemplo: laranja → amarelo) e cartões brancos para os formulários.
+
+O resultado deve ser visualmente lindo, moderno e confiável.
+
+🧾 Campos do formulário
+🔸 Dados do Indicador:
+
+Nome (obrigatório)
+
+Telefone (obrigatório, com máscara e validação)
+
+E-mail (opcional)
+
+🔸 Dados do Cliente:
+
+Nome (obrigatório)
+
+Telefone (obrigatório)
+
+E-mail (opcional)
+
+CPF/CNPJ (opcional)
+
+Tipo de telhado (select):
+
+Cerâmico
+
+Metálico
+
+Fibrocimento
+
+Laje
+
+Galpão
+
+Shingle
+
+Policarbonato
+
+Vidro
+
+Plástico
+
+Outro
+
+Campo de observações (texto livre)
+
+🔸 Uploads:
+
+Fotos (múltiplas) — permitir usar a câmera do celular (capture="environment")
+
+Fatura de energia — aceitar imagem ou PDF (image/*, application/pdf)
+
+🔸 Localização:
+
+Capturar latitude e longitude automaticamente (Geolocation API)
+
+Capturar UTM parameters da URL (utm_source, utm_medium, utm_campaign)
+
+💬 Envio e destino
+
+Quando o usuário clicar em “Enviar Indicação”:
+
+Salvar dados e arquivos no servidor (uploads e db.json);
+
+Gerar mensagem completa com:
+
+Dados do indicador e cliente
+
+Tipo de telhado
+
+Observações
+
+Links das fotos e fatura
+
+Link do mapa (Google Maps)
+
+UTM parameters
+
+Exibir opções:
+
+Enviar por WhatsApp
+
+Enviar por E-mail
+
+Ou ambos
+
+Se WhatsApp → abrir automaticamente wa.me/<numero>?text=<mensagem_codificada>
+
+Se E-mail → enviar via Nodemailer para o e-mail configurado.
+
+Mostrar mensagem de sucesso visual:
+
+✅ Indicação enviada com sucesso! Obrigado pela colaboração.
+
+⚙️ Detalhes técnicos
+
+Criar pastas automaticamente (public/uploads/<id>).
+
+Configurar número do WhatsApp e e-mail da empresa no server.js (como constantes).
+
+Incluir comentários no código explicando:
+
+Onde alterar número de WhatsApp
+
+Onde trocar e-mail e senha
+
+Como mudar o nome da empresa, cores ou logo
+
+Limitar uploads (máx. 10MB por arquivo) e validar tipos.
+
+Aceitar rodar online e local (XAMPP futuro).
+
+📘 Guia no final
+
+Gerar um guia de uso simples e claro, explicando:
+
+Como subir o logo.png no Replit.
+
+Como alterar o número do WhatsApp e e-mail.
+
+Como rodar o sistema:
+
+npm install
+npm start
+
+
+Como acessar o link de teste no navegador.
+
+Como testar o envio por WhatsApp e E-mail.
+
+💡 Resumo final:
+Crie todos os arquivos prontos para copiar e colar direto no Replit (versão paga), com:
+
+Layout muito dinâmico, bonito e moderno
+
+Cores da LR Soluções Elétricas
+
+Envio por WhatsApp e E-mail
+
+Captura de localização e UTM
+
+Guia completo no final ensinando a alterar dados e personalizar.
+
+Quer que eu já insira o e-mail e número da empresa dentro desse prompt (pra ele já gerar 100% configurado)?
+Se sim, me diga:
+📞 Número do WhatsApp da empresa
+📧 E-mail comercial (onde quer receber as indicações)
