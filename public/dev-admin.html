@@ -51,17 +51,31 @@
         }
 
         .logo-container {
-            background: linear-gradient(135deg, var(--azul-rc), var(--azul-escuro));
-            padding: 15px 25px;
+            background: white;
+            padding: 20px 30px;
             border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 3px solid transparent;
+            background-image: 
+                linear-gradient(white, white),
+                linear-gradient(135deg, var(--vermelho-rc), var(--dourado-rc));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 8px 25px rgba(255, 87, 87, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 87, 87, 0.3);
         }
 
         .logo-container img {
-            height: 50px;
+            height: 60px;
             width: auto;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
         }
 
         .header-text {
