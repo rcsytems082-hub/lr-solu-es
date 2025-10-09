@@ -1,5 +1,7 @@
 // Variáveis globais
 let todasIndicacoes = [];
+const urlParams = new URLSearchParams(window.location.search);
+const tenant = urlParams.get('tenant') || 'lr-solucoes';
 
 // Carregar indicações ao iniciar
 document.addEventListener('DOMContentLoaded', async () => {
@@ -15,7 +17,7 @@ async function carregarIndicacoes() {
     try {
         loading.classList.remove('hidden');
         
-        const response = await fetch('/api/indicacoes');
+        const response = await fetch(`/api/indicacoes?tenant=${tenant}`);
         todasIndicacoes = await response.json();
         
         // Ordenar por data (mais recentes primeiro)
@@ -161,5 +163,5 @@ function aplicarFiltros() {
 
 // Exportar CSV
 document.getElementById('btnExportar').addEventListener('click', () => {
-    window.location.href = '/api/exportar-csv';
+    window.location.href = `/api/exportar-csv?tenant=${tenant}`;
 });

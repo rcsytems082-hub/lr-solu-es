@@ -1,6 +1,9 @@
+// Variáveis globais
+const urlParams = new URLSearchParams(window.location.search);
+const tenant = urlParams.get('tenant') || 'lr-solucoes';
+
 // Capturar parâmetros UTM da URL
 document.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
     document.getElementById('utm_source').value = urlParams.get('utm_source') || '';
     document.getElementById('utm_medium').value = urlParams.get('utm_medium') || '';
     document.getElementById('utm_campaign').value = urlParams.get('utm_campaign') || '';
@@ -79,6 +82,7 @@ form.addEventListener('submit', async (e) => {
 
     try {
         const formData = new FormData(form);
+        formData.append('tenant', tenant);
 
         const response = await fetch('/api/indicacao', {
             method: 'POST',
@@ -139,7 +143,8 @@ btnEmail.addEventListener('click', async () => {
             },
             body: JSON.stringify({
                 mensagem: dadosIndicacao.mensagem,
-                id: dadosIndicacao.id
+                id: dadosIndicacao.id,
+                tenant: tenant
             })
         });
 
@@ -174,7 +179,8 @@ btnAmbos.addEventListener('click', async () => {
             },
             body: JSON.stringify({
                 mensagem: dadosIndicacao.mensagem,
-                id: dadosIndicacao.id
+                id: dadosIndicacao.id,
+                tenant: tenant
             })
         });
 
