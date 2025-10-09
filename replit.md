@@ -35,7 +35,7 @@ The platform is built on a multi-tenant architecture, allowing a single platform
     - All photos organized by category in forms, admin panel, WhatsApp messages, and emails
     - Up to 10MB per file
 - **Admin Panel (`/admin`)**: Real-time statistics, referral listing, categorized photo viewing with labels, filters, quick actions (WhatsApp, Google Maps link).
-- **Master Developer Admin Panel (`/dev-admin`)**: Centralized control, dashboard with overall statistics, client management (add, activate/deactivate, block, change plan), real-time client info, and billing management.
+- **Master Developer Admin Panel (`/dev-admin`)**: Centralized control, dashboard with overall statistics, client management (add, activate/deactivate, block, change plan), real-time client info, billing management, and instant billing with "Cobrar Agora" (Charge Now) button that immediately blocks the client and redirects to payment page.
 - **Subscription Plans**:
     - **Basic**: Referral form, WhatsApp/email sending, categorized photo upload, admin panel, billing system.
     - **PRO (Future)**: Includes all Basic features plus Excel/CSV export, advanced statistics, API access, unlimited referrals, custom domain.
