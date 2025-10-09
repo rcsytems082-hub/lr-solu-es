@@ -134,6 +134,17 @@
         "dataVencimento": "2025-11-08T16:35:00.623Z"
       },
       "timestamp": "2025-10-09T16:48:44.290Z"
+    },
+    {
+      "id": "iqwcF1--_p",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "COBRANCA_INICIADA",
+      "detalhes": {
+        "valorMensal": 1,
+        "dataVencimento": "2025-11-08T16:35:00.623Z"
+      },
+      "timestamp": "2025-10-09T16:50:24.730Z"
     }
   ]
 }
