@@ -965,7 +965,7 @@ app.post("/api/pagamento/confirmar", (req, res) => {
 });
 
 // API: Registrar atendimento de indicação
-app.post("/api/atendimento", (req, res) => {
+app.post("/api/atendimento", async (req, res) => {
   try {
     const { tenant, indicacaoId, status, responsavel, observacoes } = req.body;
     
@@ -982,6 +982,14 @@ app.post("/api/atendimento", (req, res) => {
       return res.status(404).json({ success: false, error: "Indicação não encontrada" });
     }
     
+    // Buscar dados do tenant
+    tenantsDb.read();
+    const tenantData = tenantsDb.get("tenants").find({ slug: tenant }).value();
+    
+    if (!tenantData) {
+      return res.status(404).json({ success: false, error: "Empresa não encontrada" });
+    }
+    
     // Atualizar indicação com informações de atendimento
     indicacoesDb.get("indicacoes")
       .find({ id: indicacaoId })
@@ -996,6 +1004,97 @@ app.post("/api/atendimento", (req, res) => {
       .write();
     
     console.log(`✅ Atendimento registrado: ${indicacaoId} - Status: ${status}`);
+    
+    // ========== ENVIAR EMAIL PARA O INDICADOR ==========
+    if (indicacao.indicador.email !== "Não informado") {
+      try {
+        const emailPassword = process.env[tenantData.emailPassword] || process.env.EMAIL_PASSWORD;
+        
+        if (emailPassword) {
+          const transporter = nodemailer.createTransport({
+            service: "gmail",
+            auth: {
+              user: tenantData.email,
+              pass: emailPassword,
+            },
+          });
+
+          const statusLabels = {
+            'atendido': '✅ Atendido',
+            'nao_atendido': '❌ Não Atendido'
+          };
+
+          const statusColors = {
+            'atendido': '#10B981',
+            'nao_atendido': '#EF4444'
+          };
+
+          const statusBg = {
+            'atendido': '#D1FAE5',
+            'nao_atendido': '#FEE2E2'
+          };
+
+          const emailAtendimento = {
+            from: `"${tenantData.nome}" <${tenantData.email}>`,
+            to: indicacao.indicador.email,
+            subject: `${statusLabels[status]} - Atualização da sua Indicação - ${tenantData.nome}`,
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, ${tenantData.customizacao.corPrimaria}, ${tenantData.customizacao.corSecundaria}); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+                  <h1 style="color: white; margin: 0;">📬 Atualização da Indicação</h1>
+                </div>
+                
+                <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
+                  <p style="font-size: 16px;">Olá, <strong>${indicacao.indicador.nome}</strong>!</p>
+                  
+                  <p style="font-size: 16px;">Temos uma atualização sobre a indicação que você enviou! 🎉</p>
+                  
+                  <div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${tenantData.customizacao.corPrimaria};">
+                    <h3 style="color: ${tenantData.customizacao.corPrimaria}; margin-top: 0;">📋 Dados da Indicação</h3>
+                    <p><strong>ID:</strong> ${indicacao.id}</p>
+                    <p><strong>Cliente Indicado:</strong> ${indicacao.cliente.nome}</p>
+                    <p><strong>Telefone:</strong> ${indicacao.cliente.telefone}</p>
+                    <p><strong>Data da Indicação:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}</p>
+                  </div>
+                  
+                  <div style="background: ${statusBg[status]}; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${statusColors[status]};">
+                    <h3 style="color: ${statusColors[status]}; margin-top: 0;">${statusLabels[status]}</h3>
+                    <p style="margin: 0;"><strong>Responsável:</strong> ${responsavel}</p>
+                    <p style="margin: 10px 0 0 0;"><strong>Data do Atendimento:</strong> ${new Date().toLocaleString("pt-BR")}</p>
+                  </div>
+                  
+                  ${observacoes ? `
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${tenantData.customizacao.corSecundaria};">
+                      <h3 style="color: ${tenantData.customizacao.corPrimaria}; margin-top: 0;">💬 Observações</h3>
+                      <p style="margin: 0; font-size: 15px;">${observacoes}</p>
+                    </div>
+                  ` : ''}
+                  
+                  <p style="font-size: 14px; color: #666; margin-top: 30px;">
+                    ${status === 'atendido' 
+                      ? 'Obrigado por indicar nossos serviços! Continue nos indicando e ajude mais pessoas! 💚' 
+                      : 'Agradecemos pela indicação. Continue nos indicando! 💚'}
+                  </p>
+                  
+                  <hr style="border: 1px solid #ddd; margin: 20px 0;">
+                  
+                  <p style="font-size: 12px; color: #999; text-align: center;">
+                    ${tenantData.nome}<br>
+                    Este é um e-mail automático, não responda.
+                  </p>
+                </div>
+              </div>
+            `
+          };
+
+          await transporter.sendMail(emailAtendimento);
+          console.log(`📧 Email de atendimento enviado para indicador: ${indicacao.indicador.email}`);
+        }
+      } catch (emailError) {
+        console.error("⚠️ Erro ao enviar email de atendimento:", emailError);
+      }
+    }
+    // ========== FIM DO EMAIL DE ATENDIMENTO ==========
     
     res.json({ 
       success: true, 
