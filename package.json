@@ -2,9 +2,9 @@
   "name": "lr-solucoes-indicacoes",
   "version": "1.0.0",
   "description": "Sistema de Indicações - LR Soluções Elétricas",
-  "main": "server.js",
+  "main": "server-multi.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server-multi.js"
   },
   "keywords": [
     "indicacoes",
