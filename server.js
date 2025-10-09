@@ -176,14 +176,139 @@ app.post("/api/enviar-email", async (req, res) => {
       });
     }
 
+    // Buscar indicação do banco de dados
+    const indicacao = db.get("indicacoes").find({ id }).value();
+    
+    if (!indicacao) {
+      return res.status(404).json({
+        success: false,
+        error: "Indicação não encontrada",
+      });
+    }
+
     const transporter = nodemailer.createTransport(EMAIL_CONFIG);
+
+    // Criar HTML bonito com imagens embutidas
+    let htmlContent = `
+      <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto;">
+        <div style="background: linear-gradient(135deg, #F47B20, #FFD700); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+          <h1 style="color: white; margin: 0;">🔔 NOVA INDICAÇÃO</h1>
+          <h2 style="color: white; margin: 10px 0 0 0;">${NOME_EMPRESA}</h2>
+        </div>
+        
+        <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
+          <p><strong>📋 ID da Indicação:</strong> ${indicacao.id}</p>
+          <p><strong>📅 Data:</strong> ${new Date(indicacao.timestamp).toLocaleString("pt-BR")}</p>
+          
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          
+          <h3 style="color: #F47B20;">👤 DADOS DO INDICADOR</h3>
+          <p><strong>Nome:</strong> ${indicacao.indicador.nome}</p>
+          <p><strong>Telefone:</strong> ${indicacao.indicador.telefone}</p>
+          <p><strong>E-mail:</strong> ${indicacao.indicador.email}</p>
+          
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          
+          <h3 style="color: #F47B20;">🏠 DADOS DO CLIENTE</h3>
+          <p><strong>Nome:</strong> ${indicacao.cliente.nome}</p>
+          <p><strong>Telefone:</strong> ${indicacao.cliente.telefone}</p>
+          <p><strong>E-mail:</strong> ${indicacao.cliente.email}</p>
+          <p><strong>CPF/CNPJ:</strong> ${indicacao.cliente.cpfCnpj}</p>
+          <p><strong>Tipo de Telhado:</strong> ${indicacao.cliente.tipoTelhado}</p>
+          <p><strong>Observações:</strong> ${indicacao.cliente.observacoes}</p>
+    `;
+
+    if (indicacao.localizacao.latitude !== "Não capturada") {
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: #F47B20;">📍 LOCALIZAÇÃO</h3>
+          <p><strong>Coordenadas:</strong> ${indicacao.localizacao.latitude}, ${indicacao.localizacao.longitude}</p>
+          <p><a href="https://www.google.com/maps?q=${indicacao.localizacao.latitude},${indicacao.localizacao.longitude}" style="color: #F47B20;">📍 Ver no Google Maps</a></p>
+      `;
+    }
+
+    if (indicacao.utm.source !== "Não informado") {
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: #F47B20;">📊 ORIGEM (UTM)</h3>
+          <p><strong>Source:</strong> ${indicacao.utm.source}</p>
+          <p><strong>Medium:</strong> ${indicacao.utm.medium}</p>
+          <p><strong>Campaign:</strong> ${indicacao.utm.campaign}</p>
+      `;
+    }
+
+    // Preparar anexos e adicionar imagens ao HTML
+    const attachments = [];
+    
+    if (indicacao.arquivos.fotos && indicacao.arquivos.fotos.length > 0) {
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: #F47B20;">📸 FOTOS DO LOCAL</h3>
+      `;
+      
+      indicacao.arquivos.fotos.forEach((foto, index) => {
+        const fotoPath = path.join(__dirname, 'public', foto);
+        const cid = `foto${index}@lr`;
+        
+        attachments.push({
+          filename: path.basename(foto),
+          path: fotoPath,
+          cid: cid
+        });
+        
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <p><strong>Foto ${index + 1}:</strong></p>
+            <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      });
+    }
+
+    if (indicacao.arquivos.fatura) {
+      const faturaPath = path.join(__dirname, 'public', indicacao.arquivos.fatura);
+      const faturaExt = path.extname(indicacao.arquivos.fatura).toLowerCase();
+      
+      htmlContent += `
+          <hr style="border: 1px solid #ddd; margin: 20px 0;">
+          <h3 style="color: #F47B20;">📄 FATURA DE ENERGIA</h3>
+      `;
+      
+      if (faturaExt === '.pdf') {
+        // Se for PDF, anexar mas não embutir
+        attachments.push({
+          filename: path.basename(indicacao.arquivos.fatura),
+          path: faturaPath
+        });
+        htmlContent += `<p>📎 Fatura em anexo (PDF)</p>`;
+      } else {
+        // Se for imagem, embutir no e-mail
+        const cidFatura = 'fatura@lr';
+        attachments.push({
+          filename: path.basename(indicacao.arquivos.fatura),
+          path: faturaPath,
+          cid: cidFatura
+        });
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <img src="cid:${cidFatura}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+    }
+
+    htmlContent += `
+        </div>
+      </div>
+    `;
 
     const mailOptions = {
       from: `${NOME_EMPRESA} <${EMAIL_CONFIG.auth.user}>`,
       to: EMAIL_DESTINO,
-      subject: `Nova Indicação - ${id}`,
+      subject: `🔔 Nova Indicação - ${id}`,
       text: mensagem,
-      html: mensagem.replace(/\n/g, "<br>"),
+      html: htmlContent,
+      attachments: attachments
     };
 
     await transporter.sendMail(mailOptions);
