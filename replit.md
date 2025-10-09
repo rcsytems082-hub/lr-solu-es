@@ -40,6 +40,12 @@ The platform is built on a multi-tenant architecture, allowing a single platform
     - **Basic**: Referral form, WhatsApp/email sending, categorized photo upload, admin panel, billing system.
     - **PRO (Future)**: Includes all Basic features plus Excel/CSV export, advanced statistics, API access, unlimited referrals, custom domain.
 - **Automated Billing System**: Configurable due dates and monthly values, automatic verification, automatic blocking of services upon expiration, payment page integration.
+- **Automated Payment System**: 
+    - **Webhook Integration**: `/api/webhook/pagamento` endpoint to receive payment notifications from payment gateways (Mercado Pago, PIX, etc.)
+    - **Auto-activation**: Automatically unblocks client and extends subscription by 30 days upon payment confirmation
+    - **Payment History**: Logs all payments with timestamp, amount, and method in tenants.json
+    - **Manual Confirmation**: `/api/pagamento/confirmar` endpoint for testing or manual payment confirmation
+    - **Payment Page**: Blocked clients see payment page with value and test payment button
 
 ### System Design Choices
 - **Multi-Tenant System**: Centralized platform managing N clients, each with isolated data and configurations.
