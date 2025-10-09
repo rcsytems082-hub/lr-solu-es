@@ -678,6 +678,116 @@ app.post("/api/dev/tenant/cobrar-agora", (req, res) => {
   }
 });
 
+// ========== API - PAGAMENTOS E WEBHOOKS ==========
+
+// Função para liberar cliente após pagamento confirmado
+function liberarCliente(tenantId) {
+  try {
+    tenantsDb.read(); // Force reload
+    const tenant = tenantsDb.get("tenants").find({ id: tenantId }).value();
+    
+    if (!tenant) {
+      return { success: false, error: "Cliente não encontrado" };
+    }
+    
+    // Calcular nova data de vencimento (30 dias a partir de hoje)
+    const novaDataVencimento = new Date();
+    novaDataVencimento.setDate(novaDataVencimento.getDate() + 30);
+    
+    // Atualizar status e data de vencimento
+    tenantsDb.get("tenants")
+      .find({ id: tenantId })
+      .assign({ 
+        status: "ativo",
+        dataVencimento: novaDataVencimento.toISOString(),
+        ultimoPagamento: new Date().toISOString()
+      })
+      .write();
+    
+    console.log(`✅ [PAGAMENTO] Cliente ${tenant.nome} liberado automaticamente!`);
+    console.log(`📅 [PAGAMENTO] Nova data de vencimento: ${novaDataVencimento.toLocaleDateString('pt-BR')}`);
+    
+    return { 
+      success: true, 
+      tenant: tenant.nome,
+      novaDataVencimento: novaDataVencimento.toISOString()
+    };
+  } catch (error) {
+    console.error(`❌ [PAGAMENTO] Erro ao liberar cliente:`, error);
+    return { success: false, error: error.message };
+  }
+}
+
+// API: Webhook para receber notificação de pagamento (Mercado Pago, PIX, etc.)
+app.post("/api/webhook/pagamento", (req, res) => {
+  try {
+    console.log("🔔 [WEBHOOK] Notificação de pagamento recebida:", JSON.stringify(req.body, null, 2));
+    
+    const { tenantId, status, paymentId, valor } = req.body;
+    
+    // Verificar se o pagamento foi aprovado
+    if (status === "approved" || status === "paid" || status === "confirmed") {
+      const resultado = liberarCliente(tenantId);
+      
+      if (resultado.success) {
+        return res.json({ 
+          success: true, 
+          message: "Cliente liberado com sucesso",
+          tenant: resultado.tenant,
+          novaDataVencimento: resultado.novaDataVencimento
+        });
+      } else {
+        return res.status(404).json(resultado);
+      }
+    } else {
+      console.log(`⚠️ [WEBHOOK] Pagamento com status ${status} - não liberado`);
+      return res.json({ 
+        success: false, 
+        message: `Pagamento com status ${status}`,
+        action: "waiting"
+      });
+    }
+  } catch (error) {
+    console.error("❌ [WEBHOOK] Erro ao processar webhook:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// API: Confirmar pagamento manualmente (para testes ou pagamentos manuais)
+app.post("/api/pagamento/confirmar", (req, res) => {
+  try {
+    const { tenantId, tenantSlug } = req.body;
+    
+    let tenant;
+    if (tenantId) {
+      tenantsDb.read();
+      tenant = tenantsDb.get("tenants").find({ id: tenantId }).value();
+    } else if (tenantSlug) {
+      tenantsDb.read();
+      tenant = tenantsDb.get("tenants").find({ slug: tenantSlug }).value();
+    }
+    
+    if (!tenant) {
+      return res.status(404).json({ success: false, error: "Cliente não encontrado" });
+    }
+    
+    const resultado = liberarCliente(tenant.id);
+    
+    if (resultado.success) {
+      res.json({ 
+        success: true, 
+        message: "✅ Pagamento confirmado! Cliente liberado com sucesso.",
+        tenant: resultado.tenant,
+        novaDataVencimento: resultado.novaDataVencimento
+      });
+    } else {
+      res.status(500).json(resultado);
+    }
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 // Função para formatar mensagem
 function formatarMensagem(indicacao, tenant, host) {
   const { indicador, cliente, localizacao, utm, arquivos } = indicacao;
