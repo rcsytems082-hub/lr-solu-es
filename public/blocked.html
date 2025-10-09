@@ -351,8 +351,39 @@
             whatsappBtn.setAttribute('href', currentHref + `%20Meu%20ID:%20${tenantSlug}`);
         }
         
-        function efetuarPagamento() {
-            alert('🔄 Redirecionando para pagamento...\n\nAPI de pagamento será configurada em breve.');
+        async function efetuarPagamento() {
+            if (!tenantSlug) {
+                alert('❌ Erro: ID do cliente não encontrado');
+                return;
+            }
+            
+            // Simulação de pagamento - em produção, aqui seria redirecionamento para gateway de pagamento
+            const confirmar = confirm('💳 SIMULAÇÃO DE PAGAMENTO\n\nDeseja simular um pagamento confirmado?\n\nIsso irá:\n✅ Liberar imediatamente sua conta\n✅ Renovar por mais 30 dias\n\n(Em produção, você seria redirecionado para PIX/Boleto)');
+            
+            if (confirmar) {
+                try {
+                    const response = await fetch('/api/pagamento/confirmar', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            tenantSlug: tenantSlug
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        alert('✅ PAGAMENTO CONFIRMADO!\n\n' + data.message + '\n\nRedirecionando para o sistema...');
+                        window.location.href = '/?tenant=' + tenantSlug;
+                    } else {
+                        alert('❌ Erro: ' + (data.error || 'Falha ao processar pagamento'));
+                    }
+                } catch (error) {
+                    alert('❌ Erro ao processar pagamento: ' + error.message);
+                }
+            }
         }
     </script>
 </body>
