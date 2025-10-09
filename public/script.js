@@ -217,3 +217,22 @@ modal.addEventListener('click', (e) => {
         fecharModal();
     }
 });
+
+// ========== VERIFICAÇÃO DE STATUS EM TEMPO REAL ==========
+// Verifica o status da conta a cada 3 segundos
+// Se a conta for bloqueada, redireciona automaticamente
+let verificadorStatus = setInterval(async () => {
+    try {
+        const response = await fetch(`/api/tenant/status?tenant=${tenant}`);
+        const result = await response.json();
+        
+        if (!result.found || result.status !== 'ativo') {
+            clearInterval(verificadorStatus);
+            const status = result.status || 'notfound';
+            const valor = result.valorMensal || 0;
+            window.location.href = `/blocked.html?tenant=${tenant}&status=${status}&valor=${valor}&origin=index`;
+        }
+    } catch (error) {
+        console.error('Erro ao verificar status:', error);
+    }
+}, 3000); // Verifica a cada 3 segundos
