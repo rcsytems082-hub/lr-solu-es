@@ -92,15 +92,47 @@
             <!-- Upload de Arquivos -->
             <div class="form-section">
                 <h2>📸 Fotos e Documentos</h2>
+                
                 <div class="form-group">
-                    <label for="fotos">Fotos do Local (múltiplas)</label>
-                    <input type="file" id="fotos" name="fotos" accept="image/*" multiple>
-                    <small>Selecione múltiplas fotos ou tire fotos do telhado</small>
+                    <label for="fotoTelhado">🏠 Foto do Telhado *</label>
+                    <input type="file" id="fotoTelhado" name="fotoTelhado" accept="image/*" required>
+                    <small>Foto completa do telhado onde será instalado</small>
                 </div>
+
                 <div class="form-group">
-                    <label for="fatura">Fatura de Energia</label>
-                    <input type="file" id="fatura" name="fatura" accept="image/*,application/pdf">
-                    <small>Aceita imagens ou PDF</small>
+                    <label for="fotoPadrao">🔌 Foto do Padrão de Entrada *</label>
+                    <input type="file" id="fotoPadrao" name="fotoPadrao" accept="image/*" required>
+                    <small>Foto do padrão de entrada / relógio de medição</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="fotoCasa">🏡 Foto da Casa (Fachada) *</label>
+                    <input type="file" id="fotoCasa" name="fotoCasa" accept="image/*" required>
+                    <small>Foto da frente da casa/estabelecimento</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="fotoQuadro">⚡ Foto do Quadro de Distribuição</label>
+                    <input type="file" id="fotoQuadro" name="fotoQuadro" accept="image/*">
+                    <small>Foto do quadro de disjuntores (opcional)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="fotoMedidor">📊 Foto do Medidor de Energia</label>
+                    <input type="file" id="fotoMedidor" name="fotoMedidor" accept="image/*">
+                    <small>Foto do medidor/relógio de luz (opcional)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="fotoArea">📐 Foto da Área para Instalação</label>
+                    <input type="file" id="fotoArea" name="fotoArea" accept="image/*">
+                    <small>Foto da área onde ficarão os equipamentos (opcional)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fatura">📄 Fatura de Energia *</label>
+                    <input type="file" id="fatura" name="fatura" accept="image/*,application/pdf" required>
+                    <small>Conta de luz atual (imagem ou PDF)</small>
                 </div>
             </div>
 

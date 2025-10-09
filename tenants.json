@@ -26,7 +26,9 @@
         "corPrimaria": "#F47B20",
         "corSecundaria": "#FFD700",
         "logoUrl": "/logo.png"
-      }
+      },
+      "dataVencimento": "2025-10-09T00:00:00.000Z",
+      "valorMensal": 380
     },
     {
       "id": "_mz6v3N1eLuB",
