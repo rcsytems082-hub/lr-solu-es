@@ -87,12 +87,21 @@ function verificarStatusTenant(req, res, next) {
   }
   
   if (tenant.status !== "ativo") {
-    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=${tenant.status}`);
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=${tenant.status}&valor=${tenant.valorMensal || 0}`);
   }
   
-  const dataExpiracao = new Date(tenant.dataExpiracao);
-  if (dataExpiracao < new Date()) {
-    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=expirado`);
+  const dataVencimento = new Date(tenant.dataVencimento || tenant.dataExpiracao);
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  dataVencimento.setHours(0, 0, 0, 0);
+  
+  if (dataVencimento < hoje) {
+    tenantsDb.get("tenants")
+      .find({ id: tenant.id })
+      .assign({ status: "inativo" })
+      .write();
+    
+    return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=vencido&valor=${tenant.valorMensal || 0}`);
   }
   
   next();
