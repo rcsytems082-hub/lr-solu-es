@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Indicações - LR Soluções Elétricas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo-container">
+            <img src="logo.png" alt="LR Soluções Elétricas" class="logo">
+        </div>
+
+        <!-- Título -->
+        <div class="header">
+            <h1>Sistema de Indicações</h1>
+            <p>Indique clientes e ajude a transformar o Brasil com energia solar! ⚡</p>
+        </div>
+
+        <!-- Formulário -->
+        <form id="formIndicacao" class="form-card">
+            
+            <!-- Dados do Indicador -->
+            <div class="form-section">
+                <h2>👤 Seus Dados (Indicador)</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="indicadorNome">Nome Completo *</label>
+                        <input type="text" id="indicadorNome" name="indicadorNome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="indicadorTelefone">Telefone *</label>
+                        <input type="tel" id="indicadorTelefone" name="indicadorTelefone" required placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="indicadorEmail">E-mail (opcional)</label>
+                    <input type="email" id="indicadorEmail" name="indicadorEmail" placeholder="seu@email.com">
+                </div>
+            </div>
+
+            <!-- Dados do Cliente -->
+            <div class="form-section">
+                <h2>🏠 Dados do Cliente Indicado</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clienteNome">Nome Completo *</label>
+                        <input type="text" id="clienteNome" name="clienteNome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clienteTelefone">Telefone *</label>
+                        <input type="tel" id="clienteTelefone" name="clienteTelefone" required placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clienteEmail">E-mail (opcional)</label>
+                        <input type="email" id="clienteEmail" name="clienteEmail" placeholder="cliente@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="clienteCpfCnpj">CPF/CNPJ (opcional)</label>
+                        <input type="text" id="clienteCpfCnpj" name="clienteCpfCnpj" placeholder="000.000.000-00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tipoTelhado">Tipo de Telhado *</label>
+                    <select id="tipoTelhado" name="tipoTelhado" required>
+                        <option value="">Selecione o tipo de telhado</option>
+                        <option value="Cerâmico">Cerâmico</option>
+                        <option value="Metálico">Metálico</option>
+                        <option value="Fibrocimento">Fibrocimento</option>
+                        <option value="Laje">Laje</option>
+                        <option value="Galpão">Galpão</option>
+                        <option value="Shingle">Shingle</option>
+                        <option value="Policarbonato">Policarbonato</option>
+                        <option value="Vidro">Vidro</option>
+                        <option value="Plástico">Plástico</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="observacoes">Observações</label>
+                    <textarea id="observacoes" name="observacoes" rows="4" placeholder="Informações adicionais sobre o cliente ou instalação..."></textarea>
+                </div>
+            </div>
+
+            <!-- Upload de Arquivos -->
+            <div class="form-section">
+                <h2>📸 Fotos e Documentos</h2>
+                <div class="form-group">
+                    <label for="fotos">Fotos do Local (múltiplas)</label>
+                    <input type="file" id="fotos" name="fotos" accept="image/*" multiple capture="environment">
+                    <small>Use a câmera do celular para capturar fotos do telhado</small>
+                </div>
+                <div class="form-group">
+                    <label for="fatura">Fatura de Energia</label>
+                    <input type="file" id="fatura" name="fatura" accept="image/*,application/pdf">
+                    <small>Aceita imagens ou PDF</small>
+                </div>
+            </div>
+
+            <!-- Localização (capturada automaticamente) -->
+            <input type="hidden" id="latitude" name="latitude">
+            <input type="hidden" id="longitude" name="longitude">
+            
+            <!-- UTM Parameters (capturados automaticamente) -->
+            <input type="hidden" id="utm_source" name="utm_source">
+            <input type="hidden" id="utm_medium" name="utm_medium">
+            <input type="hidden" id="utm_campaign" name="utm_campaign">
+
+            <!-- Botão de Envio -->
+            <button type="submit" class="btn-submit" id="btnSubmit">
+                <span class="btn-text">Enviar Indicação</span>
+                <span class="btn-loader" style="display: none;">⏳ Enviando...</span>
+            </button>
+        </form>
+
+        <!-- Modal de Sucesso -->
+        <div id="modalSucesso" class="modal">
+            <div class="modal-content">
+                <div class="success-icon">✅</div>
+                <h2>Indicação Enviada com Sucesso!</h2>
+                <p>Obrigado pela colaboração! 🎉</p>
+                <p class="modal-subtitle">Como deseja enviar a indicação?</p>
+                <div class="modal-buttons">
+                    <button id="btnWhatsApp" class="btn-whatsapp">
+                        📱 Enviar por WhatsApp
+                    </button>
+                    <button id="btnEmail" class="btn-email">
+                        📧 Enviar por E-mail
+                    </button>
+                    <button id="btnAmbos" class="btn-ambos">
+                        📲 Enviar por Ambos
+                    </button>
+                </div>
+                <button id="btnFechar" class="btn-fechar">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
