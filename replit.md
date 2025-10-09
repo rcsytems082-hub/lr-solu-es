@@ -1,16 +1,25 @@
 # Sistema de Indicações - LR Soluções Elétricas
 
 ## Visão Geral
-Sistema completo e profissional de indicações para a empresa LR Soluções Elétricas, com design moderno, dinâmico e responsivo nas cores da marca (laranja #F47B20, preto #000000 e amarelo #FFD700).
+**Plataforma SaaS Multi-Tenant** de sistemas de indicações profissionais. Permite gerenciar múltiplos clientes com diferentes planos de assinatura (Básico/PRO). Sistema base desenvolvido para LR Soluções Elétricas, agora escalável para múltiplas empresas.
 
-## Arquitetura do Projeto
+## 🚀 NOVA ARQUITETURA MULTI-TENANT
+
+### Sistema Multi-Cliente
+- **1 plataforma** gerencia N clientes
+- Cada cliente tem seu próprio sistema isolado
+- Planos de assinatura: Básico e PRO
+- Controle centralizado via Painel Master
 
 ### Backend (Node.js + Express)
-- **server.js**: Servidor principal com rotas de API
-- **LowDB**: Banco de dados JSON leve para armazenamento
-- **Multer**: Gerenciamento de upload de arquivos (fotos e faturas)
-- **Nanoid**: Geração de IDs únicos para cada indicação
-- **Nodemailer**: Envio automático de e-mails
+- **server-multi.js**: Servidor multi-tenant principal ⚡
+- **middleware/tenantMiddleware.js**: Sistema de verificação de planos e features
+- **tenants.json**: Banco de dados de clientes/empresas
+- **data/indicacoes.json**: Banco de indicações (isolado por tenant)
+- **LowDB**: Banco de dados JSON leve
+- **Multer**: Upload de arquivos com estrutura multi-tenant
+- **Nanoid**: Geração de IDs únicos
+- **Nodemailer**: E-mails personalizados por cliente
 
 ### Frontend (HTML5 + CSS3 + JavaScript Vanilla)
 - **index.html**: Interface do formulário
@@ -142,9 +151,77 @@ const NOME_EMPRESA = 'LR Soluções Elétricas';
 
 ### Workflow
 - **Nome**: Server
-- **Comando**: `node server.js`
+- **Comando**: `node server-multi.js` ⚡
 - **Porta**: 5000
 - **Output**: webview
+
+## 🎯 PLANOS E FUNCIONALIDADES
+
+### Plano BÁSICO (R$ 49-99/mês)
+- ✅ Formulário de indicações
+- ✅ WhatsApp + E-mail
+- ✅ Upload de fotos
+- ❌ Painel Admin
+- ❌ Exportação Excel
+- ❌ Estatísticas
+- ❌ API
+- 📊 Limite: 100 indicações/mês
+
+### Plano PRO (R$ 149-199/mês)
+- ✅ Tudo do Básico
+- ✅ **Painel Admin completo**
+- ✅ **Exportação Excel/CSV**
+- ✅ **Estatísticas avançadas**
+- ✅ **API para integrações**
+- ✅ **Indicações ilimitadas**
+- ✅ Domínio personalizado (futuro)
+
+## 🛠️ PAINEL MASTER - DEVELOPER ADMIN
+
+### Acesso: `/dev-admin`
+**Seu painel de controle centralizado!**
+
+### Funcionalidades:
+- 📊 **Dashboard Geral**: Estatísticas de todos os clientes
+  - Total de clientes cadastrados
+  - Clientes ativos vs inativos
+  - Distribuição de planos (PRO vs Básico)
+  - Total de indicações da plataforma
+  
+- ➕ **Adicionar Novos Clientes**:
+  - Nome da empresa
+  - WhatsApp
+  - E-mail
+  - Plano (Básico/PRO)
+  - Geração automática de slug único
+  
+- 🔧 **Controles por Cliente**:
+  - 📊 Ver Admin do cliente
+  - 📝 Ver Formulário do cliente
+  - ✅ Ativar / ⏸️ Desativar
+  - 🔒 Bloquear conta
+  - 🔄 Mudar plano (Básico ↔ PRO)
+  
+- 📈 **Informações em Tempo Real**:
+  - Status da conta (Ativo/Inativo/Bloqueado)
+  - Plano atual
+  - Total de indicações
+  - Data de expiração
+  - WhatsApp e e-mail
+
+## 🔐 SISTEMA DE ACESSO MULTI-TENANT
+
+### URLs por Cliente:
+```
+Formulário: /?tenant=SLUG_CLIENTE
+Admin: /admin?tenant=SLUG_CLIENTE
+```
+
+**Exemplo - LR Soluções:**
+- Formulário: `/?tenant=lr-solucoes`
+- Admin: `/admin?tenant=lr-solucoes`
+
+**Padrão (sem tenant=):** usa `lr-solucoes`
 
 ### Comandos
 
@@ -160,11 +237,63 @@ npm start
 node server.js
 ```
 
+### Estrutura de Arquivos Multi-Tenant
+```
+/
+├── server-multi.js           # Servidor principal multi-tenant
+├── tenants.json              # DB de clientes/empresas
+├── migrate-to-multi-tenant.js # Script de migração
+├── middleware/
+│   └── tenantMiddleware.js   # Verificação de planos
+├── data/
+│   └── indicacoes.json       # DB de indicações
+├── public/
+│   ├── uploads/
+│   │   └── [slug-cliente]/   # Arquivos por cliente
+│   ├── dev-admin.html        # Painel Master
+│   ├── dev-admin-script.js
+│   └── ...
+└── db.backup.*.json          # Backups automáticos
+```
+
+### Clientes Cadastrados
+
+#### 1. LR Soluções Elétricas
+- **ID**: `lr-solucoes`
+- **Plano**: PRO
+- **Status**: Ativo
+- **WhatsApp**: 5582999193777
+- **E-mail**: rcsytems082@gmail.com
+- **Indicações**: 12 migradas com sucesso
+- **Expira**: 09/10/2026
+
+### Como Adicionar Novo Cliente
+
+1. Acesse `/dev-admin`
+2. Clique em "➕ Adicionar Novo Cliente"
+3. Preencha os dados
+4. Escolha o plano (Básico/PRO)
+5. Sistema gera slug automaticamente
+6. Cliente criado e ativo!
+
+### Middleware de Verificação
+
+**Automático em todas as rotas protegidas:**
+- ✅ Verifica status da conta (ativo/inativo/bloqueado)
+- ✅ Valida data de expiração
+- ✅ Confirma features do plano
+- ❌ Bloqueia acesso não autorizado com mensagem clara
+
 ### Alterações Recentes
-- **09/10/2025**: Sistema criado completo com todas as funcionalidades
-- Design moderno nas cores da marca
-- Configurações para WhatsApp 5582999193777
-- E-mail rcsytems082@gmail.com
+- **09/10/2025 - 13:45**: 🚀 **SISTEMA MULTI-TENANT IMPLEMENTADO!**
+  - Arquitetura SaaS completa
+  - Painel Master Developer (/dev-admin)
+  - Sistema de planos Básico/PRO
+  - Middleware de verificação
+  - 12 indicações migradas com sucesso
+  - LR Soluções Elétricas rodando no novo sistema
+- **09/10/2025 - 13:12**: Painel Admin + Exportação Excel
+- **09/10/2025 - 10:00**: Sistema criado completo
 
 ### Preferências do Usuário
 - Interface em Português (PT-BR)
