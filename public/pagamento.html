@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento PIX - RC System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-rc: #1e5a8e;
+            --vermelho-rc: #ff5757;
+            --dourado-rc: #d4af37;
+            --azul-escuro: #0f3554;
+            --verde-sucesso: #10b981;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--azul-rc) 0%, var(--azul-escuro) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payment-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .payment-header h1 {
+            color: var(--azul-rc);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .payment-header p {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .valor-box {
+            background: linear-gradient(135deg, var(--dourado-rc), #f4d03f);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .valor-box h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .valor-box .valor {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .qrcode-section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .qrcode-image {
+            max-width: 280px;
+            margin: 20px auto;
+            border: 3px solid var(--azul-rc);
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+
+        .pix-code-box {
+            background: white;
+            border: 2px dashed var(--azul-rc);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #334155;
+        }
+
+        .btn-copy {
+            background: var(--azul-rc);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-copy:hover {
+            background: var(--azul-escuro);
+            transform: translateY(-2px);
+        }
+
+        .status-box {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-left: 4px solid var(--azul-rc);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .status-box.success {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-left-color: var(--verde-sucesso);
+        }
+
+        .status-box.error {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border-left-color: var(--vermelho-rc);
+        }
+
+        .status-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--azul-escuro);
+            font-weight: 500;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--azul-rc);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .instructions {
+            color: #64748b;
+            font-size: 0.9rem;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .btn-voltar {
+            background: #94a3b8;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-voltar:hover {
+            background: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .payment-container {
+                padding: 30px 20px;
+            }
+
+            .valor-box .valor {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>💳 Pagamento via PIX</h1>
+            <p>Escaneie o QR Code ou copie o código para pagar</p>
+        </div>
+
+        <div id="loadingSection" style="display: block;">
+            <div class="loading-spinner"></div>
+            <p class="instructions">Gerando código PIX...</p>
+        </div>
+
+        <div id="paymentSection" style="display: none;">
+            <div class="valor-box">
+                <h3>Valor a Pagar</h3>
+                <div class="valor" id="valorPagamento">R$ 0,00</div>
+            </div>
+
+            <div class="qrcode-section">
+                <p style="color: var(--azul-rc); font-weight: 600; margin-bottom: 15px;">
+                    📱 Escaneie o QR Code
+                </p>
+                <img id="qrcodeImage" class="qrcode-image" alt="QR Code PIX" style="display: none;">
+                
+                <p style="color: #64748b; margin: 20px 0;">
+                    Ou copie o código PIX abaixo:
+                </p>
+                
+                <div id="pixCode" class="pix-code-box"></div>
+                
+                <button onclick="copiarCodigoPix()" class="btn-copy">
+                    📋 Copiar Código PIX
+                </button>
+            </div>
+
+            <div id="statusBox" class="status-box">
+                <div class="status-text">
+                    <span style="font-size: 1.5rem;">⏳</span>
+                    <span>Aguardando pagamento...</span>
+                </div>
+            </div>
+
+            <p class="instructions" style="margin-top: 20px;">
+                O sistema verificará automaticamente quando o pagamento for aprovado
+            </p>
+        </div>
+
+        <div id="errorSection" style="display: none;">
+            <div class="status-box error">
+                <div class="status-text">
+                    <span style="font-size: 1.5rem;">❌</span>
+                    <span id="errorMessage">Erro ao gerar pagamento</span>
+                </div>
+            </div>
+            <button onclick="voltarParaBloqueio()" class="btn-voltar">
+                ← Voltar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const tenantSlug = urlParams.get('tenant');
+        let paymentId = null;
+        let checkInterval = null;
+
+        async function gerarPIX() {
+            if (!tenantSlug) {
+                mostrarErro('ID do cliente não encontrado');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/pagamento/pix/criar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tenantSlug })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    paymentId = data.paymentId;
+                    
+                    document.getElementById('loadingSection').style.display = 'none';
+                    document.getElementById('paymentSection').style.display = 'block';
+                    
+                    document.getElementById('valorPagamento').textContent = `R$ ${data.valor.toFixed(2)}`;
+                    document.getElementById('qrcodeImage').src = 'data:image/png;base64,' + data.qrCodeBase64;
+                    document.getElementById('qrcodeImage').style.display = 'block';
+                    document.getElementById('pixCode').textContent = data.qrCode;
+                    
+                    iniciarVerificacao();
+                } else {
+                    mostrarErro(data.error || 'Erro ao gerar PIX');
+                }
+            } catch (error) {
+                mostrarErro('Erro de conexão: ' + error.message);
+            }
+        }
+
+        function iniciarVerificacao() {
+            checkInterval = setInterval(async () => {
+                if (!paymentId) return;
+
+                try {
+                    const response = await fetch(`/api/pagamento/verificar/${paymentId}`);
+                    const data = await response.json();
+
+                    if (data.status === 'approved') {
+                        clearInterval(checkInterval);
+                        mostrarSucesso();
+                    } else if (data.status === 'cancelled' || data.status === 'rejected') {
+                        clearInterval(checkInterval);
+                        mostrarErro('Pagamento cancelado ou rejeitado');
+                    }
+                } catch (error) {
+                    console.error('Erro ao verificar pagamento:', error);
+                }
+            }, 3000);
+        }
+
+        function mostrarSucesso() {
+            const statusBox = document.getElementById('statusBox');
+            statusBox.className = 'status-box success';
+            statusBox.innerHTML = `
+                <div class="status-text">
+                    <span style="font-size: 1.5rem;">✅</span>
+                    <span>Pagamento confirmado! Redirecionando...</span>
+                </div>
+            `;
+
+            setTimeout(() => {
+                window.location.href = `/?tenant=${tenantSlug}`;
+            }, 2000);
+        }
+
+        function mostrarErro(mensagem) {
+            document.getElementById('loadingSection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'block';
+            document.getElementById('errorMessage').textContent = mensagem;
+        }
+
+        function copiarCodigoPix() {
+            const pixCode = document.getElementById('pixCode').textContent;
+            navigator.clipboard.writeText(pixCode).then(() => {
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ Código Copiado!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        function voltarParaBloqueio() {
+            window.location.href = `/blocked.html?tenant=${tenantSlug}&status=bloqueado`;
+        }
+
+        window.onload = gerarPIX;
+
+        window.onbeforeunload = function() {
+            if (checkInterval) {
+                clearInterval(checkInterval);
+            }
+        };
+    </script>
+</body>
+</html>
