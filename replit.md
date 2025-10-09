@@ -20,6 +20,11 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 ### Technical Implementations
 - **Backend**: Node.js with Express. `server-multi.js` handles the main multi-tenant server. `middleware/tenantMiddleware.js` manages plan and feature verification.
 - **Status Verification**: Both GET (page access) and POST (form submission) are protected with status verification. Blocked/inactive accounts cannot access forms or submit referrals.
+- **Real-Time Blocking System** (✅ NEW):
+    - **Automatic Status Polling**: Frontend checks account status every 3 seconds via `/api/tenant/status` endpoint
+    - **Instant Blocking**: When "Cobrar Agora" (Charge Now) is clicked, any open form or admin panel automatically redirects to blocked page within 3 seconds
+    - **Complete Lock**: No actions possible while blocked - both page access and form submission are prevented
+    - **Immediate Effect**: Users with forms already open cannot submit referrals after account is blocked
 - **Database**: LowDB for JSON data storage, with `tenants.json` for client data and `data/indicacoes.json` for referral data (isolated per tenant).
 - **File Uploads**: Multer for handling file uploads, organized by referral ID and tenant (`/uploads/<id_indicacao>/`).
 - **Unique IDs**: Nanoid for generating unique identifiers.
