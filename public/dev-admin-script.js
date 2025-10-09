@@ -1,6 +1,13 @@
 let tenants = [];
 let todasIndicacoes = [];
 
+// Função de Logout
+function fazerLogout() {
+    if (confirm('Tem certeza que deseja sair do Painel Master?')) {
+        window.location.href = '/api/logout';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     await carregarDados();
     

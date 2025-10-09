@@ -45,6 +45,13 @@ The platform is built on a multi-tenant architecture, allowing a single platform
     - Up to 10MB per file
 - **Admin Panel (`/admin`)**: Real-time statistics, referral listing, categorized photo viewing with labels, filters, quick actions (WhatsApp, Google Maps link).
 - **Master Developer Admin Panel (`/dev-admin`)**: 
+    - **Authentication System** (✅ NEW):
+        - Secure login page with professional RC System branding
+        - Username: `RC-Systems`
+        - Password: `@AdmRC-Systems`
+        - Session-based authentication using express-session
+        - Protected route - redirects to login if not authenticated
+        - Logout button in panel header
     - **Dashboard**: Overall statistics (total clients, active clients, PRO plans, total referrals)
     - **Client Management**: Add, activate/deactivate, block, change plan
     - **Billing Management**: Instant billing with "Cobrar Agora" (Charge Now) button

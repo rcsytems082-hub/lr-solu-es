@@ -95,6 +95,26 @@
             font-size: 1rem;
         }
 
+        .btn-logout {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--vermelho-rc), #d32f2f);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -555,6 +575,9 @@
                 <h1>Painel Master - RC System</h1>
                 <p>Gerencie todos os seus clientes e sistemas em um único lugar</p>
             </div>
+            <button class="btn-logout" onclick="fazerLogout()">
+                🔒 Sair
+            </button>
         </div>
 
         <div class="stats-grid">
