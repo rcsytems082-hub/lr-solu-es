@@ -8,6 +8,7 @@ const low = require("lowdb");
 const FileSync = require("lowdb/adapters/FileSync");
 const path = require("path");
 const fs = require("fs");
+const ExcelJS = require('exceljs');
 const { middlewareTenant, verificarFeature, getTenantBySlug, tenantsDb } = require("./middleware/tenantMiddleware");
 
 const client = new MercadoPagoConfig({ 
@@ -304,138 +305,248 @@ app.get("/api/indicacoes", middlewareTenant, verificarFeature('painelAdmin'), (r
   res.json(indicacoes);
 });
 
-// API: Exportar CSV (apenas plano PRO)
-app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel'), (req, res) => {
-  const indicacoes = indicacoesDb
-    .get("indicacoes")
-    .filter({ tenantId: req.tenant.id })
-    .value();
-  
-  // Função para escapar valores CSV corretamente
-  function formatarCampoCSV(valor) {
-    if (valor === null || valor === undefined || valor === '') {
-      return '';
-    }
-    const valorStr = String(valor);
-    // Se contém vírgula, aspas ou quebra de linha, coloca entre aspas
-    if (valorStr.includes(',') || valorStr.includes('"') || valorStr.includes('\n')) {
-      return `"${valorStr.replace(/"/g, '""')}"`;
-    }
-    return valorStr;
-  }
-  
-  // Cabeçalho organizado em grupos lógicos
-  const cabecalho = [
-    // Dados da Indicação
-    'ID',
-    'Data de Recebimento',
-    'Hora',
-    '',
-    // Dados do Indicador
-    'INDICADOR - Nome',
-    'INDICADOR - Telefone',
-    'INDICADOR - Email',
-    '',
-    // Dados do Cliente
-    'CLIENTE - Nome',
-    'CLIENTE - Telefone',
-    'CLIENTE - Email',
-    'CLIENTE - CPF/CNPJ',
-    '',
-    // Informações Técnicas
-    'Tipo de Telhado',
-    'Observações do Cliente',
-    '',
-    // Localização
-    'Latitude',
-    'Longitude',
-    '',
-    // Marketing (UTM)
-    'UTM Source',
-    'UTM Medium',
-    'UTM Campaign',
-    '',
-    // Status de Atendimento
-    'STATUS DE ATENDIMENTO',
-    'Responsável',
-    'Data do Atendimento',
-    'Observações do Atendimento'
-  ].join(',');
-  
-  let csv = cabecalho + '\n';
-  
-  // Ordenar por data (mais recente primeiro)
-  const indicacoesOrdenadas = indicacoes.sort((a, b) => 
-    new Date(b.timestamp) - new Date(a.timestamp)
-  );
-  
-  indicacoesOrdenadas.forEach(ind => {
-    const dataObj = new Date(ind.timestamp);
-    const data = dataObj.toLocaleDateString('pt-BR');
-    const hora = dataObj.toLocaleTimeString('pt-BR');
+// API: Exportar Excel Profissional (apenas plano PRO)
+app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel'), async (req, res) => {
+  try {
+    const indicacoes = indicacoesDb
+      .get("indicacoes")
+      .filter({ tenantId: req.tenant.id })
+      .value();
     
-    // Status de atendimento
+    // Criar workbook e worksheet
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet('Indicações', {
+      pageSetup: { paperSize: 9, orientation: 'landscape' }
+    });
+    
+    // Configurar propriedades do documento
+    workbook.creator = req.tenant.nome;
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    
+    // ========== CABEÇALHO COM LOGO E TÍTULO ==========
+    worksheet.mergeCells('A1:H3');
+    const titleCell = worksheet.getCell('A1');
+    titleCell.value = req.tenant.nome.toUpperCase();
+    titleCell.font = { 
+      name: 'Arial', 
+      size: 24, 
+      bold: true, 
+      color: { argb: 'FF1e40af' }
+    };
+    titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    titleCell.fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      fgColor: { argb: 'FFdbeafe' }
+    };
+    
+    // Subtítulo
+    worksheet.mergeCells('A4:H4');
+    const subtitleCell = worksheet.getCell('A4');
+    subtitleCell.value = 'RELATÓRIO DE INDICAÇÕES';
+    subtitleCell.font = { 
+      name: 'Arial', 
+      size: 14, 
+      bold: true, 
+      color: { argb: 'FF64748b' }
+    };
+    subtitleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    
+    // Data de geração
+    worksheet.mergeCells('A5:H5');
+    const dateCell = worksheet.getCell('A5');
+    dateCell.value = `Gerado em: ${new Date().toLocaleString('pt-BR')}`;
+    dateCell.font = { 
+      name: 'Arial', 
+      size: 10, 
+      color: { argb: 'FF64748b' }
+    };
+    dateCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    
+    // Linha em branco
+    worksheet.getRow(6).height = 10;
+    
+    // ========== CABEÇALHOS DAS COLUNAS ==========
+    const headerRow = worksheet.getRow(7);
+    
+    // Definir cabeçalhos com cores por grupo
+    const headers = [
+      { text: 'ID', color: 'FF1e40af', width: 12 },
+      { text: 'Data', color: 'FF1e40af', width: 12 },
+      { text: 'Hora', color: 'FF1e40af', width: 10 },
+      { text: 'Indicador - Nome', color: 'FF059669', width: 25 },
+      { text: 'Indicador - Telefone', color: 'FF059669', width: 18 },
+      { text: 'Indicador - Email', color: 'FF059669', width: 30 },
+      { text: 'Cliente - Nome', color: 'FFca8a04', width: 25 },
+      { text: 'Cliente - Telefone', color: 'FFca8a04', width: 18 },
+      { text: 'Cliente - Email', color: 'FFca8a04', width: 30 },
+      { text: 'Cliente - CPF/CNPJ', color: 'FFca8a04', width: 18 },
+      { text: 'Tipo de Telhado', color: 'FFdc2626', width: 18 },
+      { text: 'Observações', color: 'FFdc2626', width: 35 },
+      { text: 'Latitude', color: 'FF7c3aed', width: 12 },
+      { text: 'Longitude', color: 'FF7c3aed', width: 12 },
+      { text: 'UTM Source', color: 'FF0891b2', width: 15 },
+      { text: 'UTM Medium', color: 'FF0891b2', width: 15 },
+      { text: 'UTM Campaign', color: 'FF0891b2', width: 20 },
+      { text: 'Status Atendimento', color: 'FFe11d48', width: 20 },
+      { text: 'Responsável', color: 'FFe11d48', width: 20 },
+      { text: 'Data Atendimento', color: 'FFe11d48', width: 18 },
+      { text: 'Obs. Atendimento', color: 'FFe11d48', width: 30 }
+    ];
+    
+    headers.forEach((header, index) => {
+      const cell = headerRow.getCell(index + 1);
+      cell.value = header.text;
+      cell.font = { 
+        name: 'Arial', 
+        size: 11, 
+        bold: true, 
+        color: { argb: 'FFFFFFFF' }
+      };
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: header.color }
+      };
+      cell.alignment = { 
+        vertical: 'middle', 
+        horizontal: 'center',
+        wrapText: true
+      };
+      cell.border = {
+        top: { style: 'thin' },
+        left: { style: 'thin' },
+        bottom: { style: 'thin' },
+        right: { style: 'thin' }
+      };
+      
+      // Definir largura da coluna
+      worksheet.getColumn(index + 1).width = header.width;
+    });
+    
+    headerRow.height = 30;
+    
+    // ========== DADOS DAS INDICAÇÕES ==========
     const statusMap = {
       'agendado': 'Agendado',
       'realizado': 'Realizado',
       'nao_atendido': 'Não Atendido'
     };
     
-    const statusAtendimento = ind.atendimento?.status 
-      ? statusMap[ind.atendimento.status] || ind.atendimento.status 
-      : 'Pendente';
+    // Ordenar por data (mais recente primeiro)
+    const indicacoesOrdenadas = indicacoes.sort((a, b) => 
+      new Date(b.timestamp) - new Date(a.timestamp)
+    );
     
-    const responsavel = ind.atendimento?.responsavel || '-';
+    indicacoesOrdenadas.forEach((ind, index) => {
+      const dataObj = new Date(ind.timestamp);
+      const data = dataObj.toLocaleDateString('pt-BR');
+      const hora = dataObj.toLocaleTimeString('pt-BR');
+      
+      const statusAtendimento = ind.atendimento?.status 
+        ? statusMap[ind.atendimento.status] || ind.atendimento.status 
+        : 'Pendente';
+      
+      const responsavel = ind.atendimento?.responsavel || '-';
+      
+      const dataAtendimento = ind.atendimento?.dataAtendimento 
+        ? new Date(ind.atendimento.dataAtendimento).toLocaleString('pt-BR')
+        : '-';
+      
+      const obsAtendimento = ind.atendimento?.observacoes || '-';
+      
+      const row = worksheet.addRow([
+        ind.id,
+        data,
+        hora,
+        ind.indicador.nome,
+        ind.indicador.telefone,
+        ind.indicador.email,
+        ind.cliente.nome,
+        ind.cliente.telefone,
+        ind.cliente.email,
+        ind.cliente.cpfCnpj,
+        ind.cliente.tipoTelhado,
+        ind.cliente.observacoes,
+        ind.localizacao.latitude || '-',
+        ind.localizacao.longitude || '-',
+        ind.utm.source || '-',
+        ind.utm.medium || '-',
+        ind.utm.campaign || '-',
+        statusAtendimento,
+        responsavel,
+        dataAtendimento,
+        obsAtendimento
+      ]);
+      
+      // Formatação da linha
+      row.height = 25;
+      row.eachCell((cell) => {
+        cell.font = { name: 'Arial', size: 10 };
+        cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+        cell.border = {
+          top: { style: 'thin', color: { argb: 'FFe2e8f0' } },
+          left: { style: 'thin', color: { argb: 'FFe2e8f0' } },
+          bottom: { style: 'thin', color: { argb: 'FFe2e8f0' } },
+          right: { style: 'thin', color: { argb: 'FFe2e8f0' } }
+        };
+        
+        // Cores alternadas nas linhas
+        if (index % 2 === 0) {
+          cell.fill = {
+            type: 'pattern',
+            pattern: 'solid',
+            fgColor: { argb: 'FFf8fafc' }
+          };
+        }
+      });
+    });
     
-    const dataAtendimento = ind.atendimento?.dataAtendimento 
-      ? new Date(ind.atendimento.dataAtendimento).toLocaleString('pt-BR')
-      : '-';
+    // ========== RODAPÉ ==========
+    const footerRow = worksheet.addRow([]);
+    footerRow.height = 10;
     
-    const obsAtendimento = ind.atendimento?.observacoes || '-';
+    const totalRow = worksheet.addRow([
+      'TOTAL DE INDICAÇÕES:',
+      indicacoes.length,
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      ''
+    ]);
     
-    const linha = [
-      // Dados da Indicação
-      formatarCampoCSV(ind.id),
-      formatarCampoCSV(data),
-      formatarCampoCSV(hora),
-      '',
-      // Dados do Indicador
-      formatarCampoCSV(ind.indicador.nome),
-      formatarCampoCSV(ind.indicador.telefone),
-      formatarCampoCSV(ind.indicador.email),
-      '',
-      // Dados do Cliente
-      formatarCampoCSV(ind.cliente.nome),
-      formatarCampoCSV(ind.cliente.telefone),
-      formatarCampoCSV(ind.cliente.email),
-      formatarCampoCSV(ind.cliente.cpfCnpj),
-      '',
-      // Informações Técnicas
-      formatarCampoCSV(ind.cliente.tipoTelhado),
-      formatarCampoCSV(ind.cliente.observacoes),
-      '',
-      // Localização
-      formatarCampoCSV(ind.localizacao.latitude),
-      formatarCampoCSV(ind.localizacao.longitude),
-      '',
-      // Marketing
-      formatarCampoCSV(ind.utm.source || '-'),
-      formatarCampoCSV(ind.utm.medium || '-'),
-      formatarCampoCSV(ind.utm.campaign || '-'),
-      '',
-      // Atendimento
-      formatarCampoCSV(statusAtendimento),
-      formatarCampoCSV(responsavel),
-      formatarCampoCSV(dataAtendimento),
-      formatarCampoCSV(obsAtendimento)
-    ].join(',');
+    totalRow.getCell(1).font = { bold: true, size: 12 };
+    totalRow.getCell(2).font = { bold: true, size: 12, color: { argb: 'FF1e40af' } };
+    totalRow.height = 30;
     
-    csv += linha + '\n';
-  });
-  
-  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-  res.setHeader('Content-Disposition', `attachment; filename=${req.tenant.slug}-indicacoes.csv`);
-  res.send('\ufeff' + csv);
+    // Gerar buffer do arquivo
+    const buffer = await workbook.xlsx.writeBuffer();
+    
+    // Enviar arquivo
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename=${req.tenant.slug}-indicacoes.xlsx`);
+    res.send(buffer);
+    
+  } catch (error) {
+    console.error('Erro ao gerar Excel:', error);
+    res.status(500).json({ error: 'Erro ao gerar arquivo Excel' });
+  }
 });
 
 // Middleware para verificar status antes de aceitar indicações
