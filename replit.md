@@ -40,14 +40,16 @@ The platform is built on a multi-tenant architecture, allowing a single platform
     - **Basic**: Referral form, WhatsApp/email sending, categorized photo upload, admin panel, billing system.
     - **PRO (Future)**: Includes all Basic features plus Excel/CSV export, advanced statistics, API access, unlimited referrals, custom domain.
 - **Automated Billing System**: Configurable due dates and monthly values, automatic verification, automatic blocking of services upon expiration, payment page integration.
-- **Automated Payment System**: 
-    - **Mercado Pago Integration**: Full PIX payment processing with QR Code generation
+- **Automated Payment System** (✅ PRODUCTION READY): 
+    - **Mercado Pago Integration**: Full PIX payment processing with QR Code generation via official SDK
+    - **Production Credentials**: Configured with live Access Token for real payments
     - **Webhook Integration**: `/api/webhook/mercadopago` endpoint to receive payment notifications
-    - **PIX API**: `/api/pagamento/pix/criar` generates QR Code and PIX copy-paste code
+    - **PIX API**: `/api/pagamento/pix/criar` generates QR Code (Base64) and PIX copy-paste code
     - **Auto-activation**: Automatically unblocks client and extends subscription by 30 days upon payment confirmation
     - **Payment History**: Logs all payments with timestamp in tenants.json (ultimoPagamento field)
     - **Manual Confirmation**: `/api/pagamento/confirmar` endpoint for testing or manual payment confirmation
-    - **Payment Page**: Interactive page with QR Code display, PIX code copy button, and real-time payment verification
+    - **Payment Page**: Interactive page shows "💳 Pagamento Pendente" with value display, QR Code, PIX code copy button, and "PAGAR AGORA" button
+    - **Real-time Verification**: Automatic polling to detect payment confirmation and redirect user
 
 ### System Design Choices
 - **Multi-Tenant System**: Centralized platform managing N clients, each with isolated data and configurations.
