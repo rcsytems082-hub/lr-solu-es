@@ -27,8 +27,9 @@
         "corSecundaria": "#FFD700",
         "logoUrl": "/logo.png"
       },
-      "dataVencimento": "2025-10-11T00:00:00.000Z",
-      "valorMensal": 380
+      "dataVencimento": "2025-11-08T15:36:43.457Z",
+      "valorMensal": 380,
+      "ultimoPagamento": "2025-10-09T15:36:43.457Z"
     },
     {
       "id": "_mz6v3N1eLuB",
