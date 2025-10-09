@@ -171,6 +171,16 @@ const ADMIN_CREDENTIALS = {
   password: 'admlrrc'
 };
 
+// Mapeamento de credenciais de admin por tenant
+const TENANT_ADMIN_CREDENTIALS = {
+  'lr-solucoes': {
+    username: 'equipedevendaslr',
+    password: 'admlrrc',
+    loginUrl: '/admin-login.html?tenant=lr-solucoes'
+  }
+  // Adicione mais clientes aqui conforme necessário
+};
+
 // Middleware de autenticação Master
 function requireAuth(req, res, next) {
   if (req.session && req.session.isAuthenticated) {
@@ -764,7 +774,17 @@ app.post("/api/enviar-email", middlewareTenant, async (req, res) => {
 // API: Listar todos os tenants
 app.get("/api/dev/tenants", (req, res) => {
   const tenants = tenantsDb.get("tenants").value();
-  res.json(tenants);
+  
+  // Adicionar credenciais de admin para cada tenant
+  const tenantsComCredenciais = tenants.map(tenant => {
+    const adminCreds = TENANT_ADMIN_CREDENTIALS[tenant.slug];
+    return {
+      ...tenant,
+      adminCredentials: adminCreds || null
+    };
+  });
+  
+  res.json(tenantsComCredenciais);
 });
 
 // API: Listar TODAS as indicações (de todos os clientes)

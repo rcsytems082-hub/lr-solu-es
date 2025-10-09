@@ -21,6 +21,19 @@ function fazerLogout() {
     }
 }
 
+// Função para copiar texto
+function copiarTexto(elementId, mensagem) {
+    const elemento = document.getElementById(elementId);
+    const texto = elemento.textContent;
+    
+    navigator.clipboard.writeText(texto).then(() => {
+        alert(mensagem || 'Texto copiado!');
+    }).catch(err => {
+        console.error('Erro ao copiar:', err);
+        alert('Erro ao copiar texto');
+    });
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     await carregarDados();
     
@@ -115,6 +128,34 @@ function renderizarTenants() {
                         </div>
                     ` : ''}
                 </div>
+                
+                ${tenant.adminCredentials ? `
+                    <div style="background: linear-gradient(135deg, #f97316, #ea580c); color: white; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <span style="font-size: 1.5rem;">🔐</span>
+                            <h4 style="margin: 0; font-size: 1.1rem;">Credenciais do Painel Admin</h4>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: rgba(255,255,255,0.15); padding: 15px; border-radius: 8px; backdrop-filter: blur(10px);">
+                            <div>
+                                <label style="color: rgba(255,255,255,0.9); font-size: 0.85rem; display: block; margin-bottom: 5px;">👤 Usuário</label>
+                                <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 6px; font-family: 'Courier New', monospace; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                    <span id="user-${escapeHtml(tenant.id)}">${escapeHtml(tenant.adminCredentials.username)}</span>
+                                    <button onclick="copiarTexto('user-${escapeHtml(tenant.id)}', 'Usuário copiado!')" style="background: rgba(255,255,255,0.3); border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; color: white; font-size: 0.9rem;">📋</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label style="color: rgba(255,255,255,0.9); font-size: 0.85rem; display: block; margin-bottom: 5px;">🔒 Senha</label>
+                                <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 6px; font-family: 'Courier New', monospace; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                    <span id="pass-${escapeHtml(tenant.id)}">${escapeHtml(tenant.adminCredentials.password)}</span>
+                                    <button onclick="copiarTexto('pass-${escapeHtml(tenant.id)}', 'Senha copiada!')" style="background: rgba(255,255,255,0.3); border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; color: white; font-size: 0.9rem;">📋</button>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="${tenant.adminCredentials.loginUrl}" target="_blank" style="display: inline-block; margin-top: 15px; background: white; color: #f97316; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">
+                            🚀 Ir para Login do Admin
+                        </a>
+                    </div>
+                ` : ''}
                 
                 <div class="tenant-actions">
                     <a href="/admin?tenant=${tenant.slug}" target="_blank" class="btn btn-sm btn-primary">
