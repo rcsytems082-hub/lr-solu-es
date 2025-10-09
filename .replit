@@ -36,7 +36,3 @@ externalPort = 80
 [[ports]]
 localPort = 46431
 externalPort = 3000
-
-[deployment]
-deploymentTarget = "vm"
-run = ["node", "server-multi.js"]
