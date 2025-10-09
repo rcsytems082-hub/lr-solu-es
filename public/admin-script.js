@@ -358,6 +358,13 @@ document.getElementById('btnExportar').addEventListener('click', () => {
     window.location.href = `/api/exportar-csv?tenant=${tenant}`;
 });
 
+// Logout
+document.getElementById('btnLogout').addEventListener('click', () => {
+    if (confirm('Deseja realmente sair do painel administrativo?')) {
+        window.location.href = `/api/admin-logout?tenant=${tenant}`;
+    }
+});
+
 // ========== VERIFICAÇÃO DE STATUS EM TEMPO REAL ==========
 // Verifica o status da conta a cada 3 segundos
 // Se a conta for bloqueada, redireciona automaticamente

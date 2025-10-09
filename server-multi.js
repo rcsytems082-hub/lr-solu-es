@@ -165,7 +165,13 @@ const MASTER_CREDENTIALS = {
   password: '@AdmRC-Systems'
 };
 
-// Middleware de autenticação
+// Credenciais do Painel Admin - LR Soluções
+const ADMIN_CREDENTIALS = {
+  username: 'equipedevendaslr',
+  password: 'admlrrc'
+};
+
+// Middleware de autenticação Master
 function requireAuth(req, res, next) {
   if (req.session && req.session.isAuthenticated) {
     return next();
@@ -173,28 +179,63 @@ function requireAuth(req, res, next) {
   res.redirect('/login.html');
 }
 
-// API: Login
+// Middleware de autenticação Admin
+function requireAdminAuth(req, res, next) {
+  if (req.session && req.session.isAdminAuthenticated) {
+    return next();
+  }
+  const tenantSlug = req.query.tenant || 'lr-solucoes';
+  res.redirect(`/admin-login.html?tenant=${tenantSlug}`);
+}
+
+// API: Login Master
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body;
   
   if (username === MASTER_CREDENTIALS.username && password === MASTER_CREDENTIALS.password) {
     req.session.isAuthenticated = true;
     req.session.username = username;
-    console.log('✅ Login realizado com sucesso:', username);
+    console.log('✅ Login Master realizado com sucesso:', username);
     return res.json({ success: true });
   }
   
-  console.log('❌ Tentativa de login falhou:', username);
+  console.log('❌ Tentativa de login Master falhou:', username);
   return res.json({ success: false, message: 'Credenciais inválidas' });
 });
 
-// API: Logout
+// API: Login Admin
+app.post('/api/admin-login', (req, res) => {
+  const { username, password } = req.body;
+  
+  if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+    req.session.isAdminAuthenticated = true;
+    req.session.adminUsername = username;
+    console.log('✅ Login Admin realizado com sucesso:', username);
+    return res.json({ success: true });
+  }
+  
+  console.log('❌ Tentativa de login Admin falhou:', username);
+  return res.json({ success: false, message: 'Credenciais inválidas' });
+});
+
+// API: Logout Master
 app.get('/api/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
       console.error('❌ Erro ao fazer logout:', err);
     }
     res.redirect('/login.html');
+  });
+});
+
+// API: Logout Admin
+app.get('/api/admin-logout', (req, res) => {
+  const tenantSlug = req.query.tenant || 'lr-solucoes';
+  req.session.destroy((err) => {
+    if (err) {
+      console.error('❌ Erro ao fazer logout admin:', err);
+    }
+    res.redirect(`/admin-login.html?tenant=${tenantSlug}`);
   });
 });
 
@@ -213,8 +254,8 @@ app.get("/", verificarStatusTenant, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Rota do painel administrativo (com verificação de status)
-app.get("/admin", verificarStatusTenant, (req, res) => {
+// Rota do painel administrativo (PROTEGIDA - requer login)
+app.get("/admin", requireAdminAuth, verificarStatusTenant, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 

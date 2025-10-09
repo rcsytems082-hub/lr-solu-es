@@ -27,7 +27,7 @@
         "corSecundaria": "#FFD700",
         "logoUrl": "/logo.png"
       },
-      "dataVencimento": "2025-11-08T16:35:00.623Z",
+      "dataVencimento": "2025-10-11T00:00:00.000Z",
       "valorMensal": 300,
       "ultimoPagamento": "2025-10-09T16:35:00.623Z"
     },
@@ -36,7 +36,7 @@
       "nome": "MC Serviços eletricos",
       "slug": "mc-servicos-eletricos",
       "plano": "BASICO",
-      "status": "ativo",
+      "status": "inativo",
       "whatsapp": "82999818033",
       "email": "mcsolar1@outlook.com",
       "emailPassword": "EMAIL_PASSWORD",
