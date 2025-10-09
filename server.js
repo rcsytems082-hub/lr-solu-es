@@ -50,8 +50,11 @@ db.defaults({ indicacoes: [] }).write();
 // Configurar Multer para upload de arquivos
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    const id = req.body.indicacaoId || nanoid(10);
-    const uploadPath = path.join("public", "uploads", id);
+    // Gerar ID uma única vez e salvar no req para usar depois
+    if (!req.indicacaoId) {
+      req.indicacaoId = nanoid(10);
+    }
+    const uploadPath = path.join("public", "uploads", req.indicacaoId);
     if (!fs.existsSync(uploadPath)) {
       fs.mkdirSync(uploadPath, { recursive: true });
     }
@@ -105,7 +108,8 @@ app.post(
   ]),
   async (req, res) => {
     try {
-      const id = nanoid(10);
+      // Usar o ID gerado pelo Multer
+      const id = req.indicacaoId;
       const timestamp = new Date().toISOString();
 
       // Coletar dados do formulário
