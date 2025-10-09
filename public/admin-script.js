@@ -58,17 +58,6 @@ async function carregarIndicacoes() {
 // Atualizar estatísticas
 function atualizarEstatisticas() {
     const total = todasIndicacoes.length;
-    const totalFotos = todasIndicacoes.reduce((acc, ind) => {
-        let count = 0;
-        if (ind.arquivos.fotoTelhado) count++;
-        if (ind.arquivos.fotoPadrao) count++;
-        if (ind.arquivos.fotoCasa) count++;
-        if (ind.arquivos.fotoQuadro) count++;
-        if (ind.arquivos.fotoMedidor) count++;
-        if (ind.arquivos.fotoArea) count++;
-        if (ind.arquivos.fotos) count += ind.arquivos.fotos.length;
-        return acc + count;
-    }, 0);
     
     const hoje = new Date().toLocaleDateString('pt-BR');
     const indicacoesHoje = todasIndicacoes.filter(ind => {
@@ -76,14 +65,18 @@ function atualizarEstatisticas() {
         return dataInd === hoje;
     }).length;
     
-    const comLocalizacao = todasIndicacoes.filter(ind => 
-        ind.localizacao.latitude !== 'Não capturada'
+    const totalPendentes = todasIndicacoes.filter(ind => 
+        !ind.atendimento || ind.atendimento.status === 'pendente'
+    ).length;
+    
+    const totalAtendidos = todasIndicacoes.filter(ind => 
+        ind.atendimento && ind.atendimento.status === 'atendido'
     ).length;
     
     document.getElementById('totalIndicacoes').textContent = total;
-    document.getElementById('totalFotos').textContent = totalFotos;
+    document.getElementById('totalPendentes').textContent = totalPendentes;
+    document.getElementById('totalAtendidos').textContent = totalAtendidos;
     document.getElementById('indicacoesHoje').textContent = indicacoesHoje;
-    document.getElementById('comLocalizacao').textContent = comLocalizacao;
 }
 
 // Renderizar indicações
