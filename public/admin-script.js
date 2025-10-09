@@ -1,0 +1,165 @@
+// Variáveis globais
+let todasIndicacoes = [];
+
+// Carregar indicações ao iniciar
+document.addEventListener('DOMContentLoaded', async () => {
+    await carregarIndicacoes();
+    configurarFiltros();
+});
+
+// Carregar indicações da API
+async function carregarIndicacoes() {
+    const loading = document.getElementById('loading');
+    const lista = document.getElementById('listaIndicacoes');
+    
+    try {
+        loading.classList.remove('hidden');
+        
+        const response = await fetch('/api/indicacoes');
+        todasIndicacoes = await response.json();
+        
+        // Ordenar por data (mais recentes primeiro)
+        todasIndicacoes.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        
+        atualizarEstatisticas();
+        renderizarIndicacoes(todasIndicacoes);
+        
+        loading.classList.add('hidden');
+    } catch (error) {
+        console.error('Erro ao carregar indicações:', error);
+        lista.innerHTML = '<p style="text-align: center; color: red;">Erro ao carregar indicações</p>';
+        loading.classList.add('hidden');
+    }
+}
+
+// Atualizar estatísticas
+function atualizarEstatisticas() {
+    const total = todasIndicacoes.length;
+    const totalFotos = todasIndicacoes.reduce((acc, ind) => acc + (ind.arquivos.fotos?.length || 0), 0);
+    
+    const hoje = new Date().toLocaleDateString('pt-BR');
+    const indicacoesHoje = todasIndicacoes.filter(ind => {
+        const dataInd = new Date(ind.timestamp).toLocaleDateString('pt-BR');
+        return dataInd === hoje;
+    }).length;
+    
+    const comLocalizacao = todasIndicacoes.filter(ind => 
+        ind.localizacao.latitude !== 'Não capturada'
+    ).length;
+    
+    document.getElementById('totalIndicacoes').textContent = total;
+    document.getElementById('totalFotos').textContent = totalFotos;
+    document.getElementById('indicacoesHoje').textContent = indicacoesHoje;
+    document.getElementById('comLocalizacao').textContent = comLocalizacao;
+}
+
+// Renderizar indicações
+function renderizarIndicacoes(indicacoes) {
+    const lista = document.getElementById('listaIndicacoes');
+    
+    if (indicacoes.length === 0) {
+        lista.innerHTML = '<p style="text-align: center; padding: 40px; background: white; border-radius: 15px;">Nenhuma indicação encontrada</p>';
+        return;
+    }
+    
+    lista.innerHTML = indicacoes.map(ind => `
+        <div class="indicacao-card">
+            <div class="indicacao-header">
+                <span class="indicacao-id">ID: ${ind.id}</span>
+                <span class="indicacao-data">📅 ${new Date(ind.timestamp).toLocaleString('pt-BR')}</span>
+            </div>
+            
+            <div class="indicacao-content">
+                <div class="dados-grupo">
+                    <h4>👤 Indicador</h4>
+                    <p><strong>Nome:</strong> ${ind.indicador.nome}</p>
+                    <p><strong>Telefone:</strong> ${ind.indicador.telefone}</p>
+                    <p><strong>E-mail:</strong> ${ind.indicador.email}</p>
+                </div>
+                
+                <div class="dados-grupo">
+                    <h4>🏠 Cliente</h4>
+                    <p><strong>Nome:</strong> ${ind.cliente.nome}</p>
+                    <p><strong>Telefone:</strong> ${ind.cliente.telefone}</p>
+                    <p><strong>E-mail:</strong> ${ind.cliente.email}</p>
+                    <p><strong>CPF/CNPJ:</strong> ${ind.cliente.cpfCnpj}</p>
+                    <p><strong>Telhado:</strong> ${ind.cliente.tipoTelhado}</p>
+                    ${ind.cliente.observacoes !== 'Sem observações' ? `<p><strong>Obs:</strong> ${ind.cliente.observacoes}</p>` : ''}
+                </div>
+            </div>
+            
+            ${ind.arquivos.fotos && ind.arquivos.fotos.length > 0 ? `
+                <div class="indicacao-fotos">
+                    <h4>📸 Fotos (${ind.arquivos.fotos.length})</h4>
+                    <div class="fotos-grid">
+                        ${ind.arquivos.fotos.map(foto => `
+                            <img src="${foto}" class="foto-thumbnail" alt="Foto" onclick="window.open('${foto}', '_blank')">
+                        `).join('')}
+                    </div>
+                </div>
+            ` : ''}
+            
+            ${ind.arquivos.fatura ? `
+                <div class="indicacao-fotos" style="margin-top: 15px;">
+                    <h4>📄 Fatura de Energia</h4>
+                    <a href="${ind.arquivos.fatura}" target="_blank" class="btn-action" style="background: var(--laranja); color: white;">Ver Fatura</a>
+                </div>
+            ` : ''}
+            
+            <div class="indicacao-actions">
+                <a href="https://wa.me/55${ind.cliente.telefone.replace(/\D/g, '')}" target="_blank" class="btn-action btn-whatsapp">
+                    📱 WhatsApp Cliente
+                </a>
+                ${ind.localizacao.latitude !== 'Não capturada' ? `
+                    <a href="https://www.google.com/maps?q=${ind.localizacao.latitude},${ind.localizacao.longitude}" target="_blank" class="btn-action btn-maps">
+                        📍 Ver Localização
+                    </a>
+                ` : ''}
+                ${ind.utm.source !== 'Não informado' ? `
+                    <span class="btn-action" style="background: var(--amarelo); color: var(--preto); cursor: default;">
+                        📊 ${ind.utm.source} / ${ind.utm.medium}
+                    </span>
+                ` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+
+// Configurar filtros
+function configurarFiltros() {
+    const filtroNome = document.getElementById('filtroNome');
+    const filtroTelhado = document.getElementById('filtroTelhado');
+    
+    filtroNome.addEventListener('input', aplicarFiltros);
+    filtroTelhado.addEventListener('change', aplicarFiltros);
+}
+
+// Aplicar filtros
+function aplicarFiltros() {
+    const filtroNome = document.getElementById('filtroNome').value.toLowerCase();
+    const filtroTelhado = document.getElementById('filtroTelhado').value;
+    
+    let indicacoesFiltradas = todasIndicacoes;
+    
+    // Filtrar por nome
+    if (filtroNome) {
+        indicacoesFiltradas = indicacoesFiltradas.filter(ind => 
+            ind.indicador.nome.toLowerCase().includes(filtroNome) ||
+            ind.cliente.nome.toLowerCase().includes(filtroNome)
+        );
+    }
+    
+    // Filtrar por tipo de telhado
+    if (filtroTelhado) {
+        indicacoesFiltradas = indicacoesFiltradas.filter(ind => 
+            ind.cliente.tipoTelhado === filtroTelhado
+        );
+    }
+    
+    renderizarIndicacoes(indicacoesFiltradas);
+}
+
+// Exportar CSV
+document.getElementById('btnExportar').addEventListener('click', () => {
+    window.location.href = '/api/exportar-csv';
+});

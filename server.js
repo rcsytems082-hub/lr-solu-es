@@ -99,6 +99,52 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
+// Rota do painel administrativo
+app.get("/admin", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+
+// API: Listar todas as indicações
+app.get("/api/indicacoes", (req, res) => {
+  const indicacoes = db.get("indicacoes").value();
+  res.json(indicacoes);
+});
+
+// API: Exportar relatório CSV
+app.get("/api/exportar-csv", (req, res) => {
+  const indicacoes = db.get("indicacoes").value();
+  
+  // Cabeçalhos CSV
+  let csv = "ID,Data,Indicador Nome,Indicador Telefone,Indicador Email,Cliente Nome,Cliente Telefone,Cliente Email,CPF/CNPJ,Tipo Telhado,Observações,Latitude,Longitude,UTM Source,UTM Medium,UTM Campaign\n";
+  
+  // Dados
+  indicacoes.forEach(ind => {
+    const linha = [
+      ind.id,
+      new Date(ind.timestamp).toLocaleString('pt-BR'),
+      ind.indicador.nome,
+      ind.indicador.telefone,
+      ind.indicador.email,
+      ind.cliente.nome,
+      ind.cliente.telefone,
+      ind.cliente.email,
+      ind.cliente.cpfCnpj,
+      ind.cliente.tipoTelhado,
+      `"${ind.cliente.observacoes.replace(/"/g, '""')}"`, // Escape aspas
+      ind.localizacao.latitude,
+      ind.localizacao.longitude,
+      ind.utm.source,
+      ind.utm.medium,
+      ind.utm.campaign
+    ].join(',');
+    csv += linha + '\n';
+  });
+  
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename=indicacoes.csv');
+  res.send('\ufeff' + csv); // BOM para Excel reconhecer UTF-8
+});
+
 // Rota para criar indicação
 app.post(
   "/api/indicacao",

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - LR Soluções Elétricas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <img src="logo.png" alt="LR Soluções Elétricas" class="logo-admin">
+                <h1>Painel Administrativo</h1>
+            </div>
+            <div class="header-actions">
+                <button id="btnExportar" class="btn-export">
+                    📊 Exportar Excel
+                </button>
+                <a href="/" class="btn-voltar">← Voltar ao Formulário</a>
+            </div>
+        </header>
+
+        <!-- Estatísticas -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <h3 id="totalIndicacoes">0</h3>
+                    <p>Total de Indicações</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📸</div>
+                <div class="stat-info">
+                    <h3 id="totalFotos">0</h3>
+                    <p>Fotos Recebidas</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <h3 id="indicacoesHoje">0</h3>
+                    <p>Hoje</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-info">
+                    <h3 id="comLocalizacao">0</h3>
+                    <p>Com Localização</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <input type="text" id="filtroNome" placeholder="🔍 Buscar por nome do cliente ou indicador...">
+            <select id="filtroTelhado">
+                <option value="">Todos os Telhados</option>
+                <option value="Cerâmico">Cerâmico</option>
+                <option value="Metálico">Metálico</option>
+                <option value="Fibrocimento">Fibrocimento</option>
+                <option value="Laje">Laje</option>
+                <option value="Galpão">Galpão</option>
+                <option value="Shingle">Shingle</option>
+                <option value="Policarbonato">Policarbonato</option>
+                <option value="Vidro">Vidro</option>
+                <option value="Plástico">Plástico</option>
+                <option value="Outro">Outro</option>
+            </select>
+        </div>
+
+        <!-- Lista de Indicações -->
+        <div id="listaIndicacoes" class="lista-indicacoes">
+            <!-- Será preenchido via JavaScript -->
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Carregando indicações...</p>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
