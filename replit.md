@@ -19,6 +19,7 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 
 ### Technical Implementations
 - **Backend**: Node.js with Express. `server-multi.js` handles the main multi-tenant server. `middleware/tenantMiddleware.js` manages plan and feature verification.
+- **Status Verification**: Both GET (page access) and POST (form submission) are protected with status verification. Blocked/inactive accounts cannot access forms or submit referrals.
 - **Database**: LowDB for JSON data storage, with `tenants.json` for client data and `data/indicacoes.json` for referral data (isolated per tenant).
 - **File Uploads**: Multer for handling file uploads, organized by referral ID and tenant (`/uploads/<id_indicacao>/`).
 - **Unique IDs**: Nanoid for generating unique identifiers.

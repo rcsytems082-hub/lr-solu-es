@@ -208,9 +208,37 @@ app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel
   res.send('\ufeff' + csv);
 });
 
+// Middleware para verificar status antes de aceitar indicações
+function verificarStatusParaAPI(req, res, next) {
+  const tenantSlug = req.query.tenant || req.body.tenant || "lr-solucoes";
+  const tenant = getTenantBySlug(tenantSlug);
+  
+  if (!tenant) {
+    return res.status(404).json({
+      success: false,
+      error: "Empresa não encontrada",
+      redirect: `/blocked.html?tenant=${tenantSlug}&error=notfound`
+    });
+  }
+  
+  if (tenant.status !== "ativo") {
+    return res.status(403).json({
+      success: false,
+      error: tenant.status === "bloqueado" 
+        ? "Conta bloqueada. Realize o pagamento para continuar." 
+        : "Conta desativada. Entre em contato com o suporte.",
+      status: tenant.status,
+      redirect: `/blocked.html?tenant=${tenantSlug}&status=${tenant.status}&valor=${tenant.valorMensal || 0}`
+    });
+  }
+  
+  next();
+}
+
 // API: Criar indicação
 app.post(
   "/api/indicacao",
+  verificarStatusParaAPI,
   upload.fields([
     { name: "fotoTelhado", maxCount: 1 },
     { name: "fotoPadrao", maxCount: 1 },

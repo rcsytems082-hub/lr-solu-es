@@ -91,8 +91,12 @@ form.addEventListener('submit', async (e) => {
 
         const result = await response.json();
 
-        if (response.status === 403) {
-            alert('⚠️ ' + (result.error || 'Conta desativada. Entre em contato com o suporte.'));
+        if (response.status === 403 || response.status === 404) {
+            if (result.redirect) {
+                window.location.href = result.redirect;
+            } else {
+                alert('⚠️ ' + (result.error || 'Conta desativada. Entre em contato com o suporte.'));
+            }
             return;
         }
 
