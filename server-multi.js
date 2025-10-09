@@ -849,6 +849,48 @@ app.post("/api/pagamento/pix/criar", async (req, res) => {
   }
 });
 
+// API: Verificar status do pagamento PIX
+app.get("/api/pagamento/verificar/:paymentId", async (req, res) => {
+  try {
+    const { paymentId } = req.params;
+    
+    const paymentInfo = await payment.get({ id: paymentId });
+    
+    console.log("🔍 [VERIFICAÇÃO] Pagamento:", paymentId, "Status:", paymentInfo.status);
+    
+    if (paymentInfo.status === "approved") {
+      const tenantId = paymentInfo.metadata?.tenant_id;
+      const tenantSlug = paymentInfo.metadata?.tenant_slug;
+      
+      if (tenantId) {
+        const resultado = liberarCliente(tenantId);
+        console.log("✅ [VERIFICAÇÃO] Cliente liberado:", resultado);
+      } else if (tenantSlug) {
+        tenantsDb.read();
+        const tenant = tenantsDb.get("tenants").find({ slug: tenantSlug }).value();
+        if (tenant) {
+          const resultado = liberarCliente(tenant.id);
+          console.log("✅ [VERIFICAÇÃO] Cliente liberado:", resultado);
+        }
+      }
+    }
+    
+    res.json({
+      success: true,
+      paymentId: paymentInfo.id,
+      status: paymentInfo.status,
+      statusDetail: paymentInfo.status_detail
+    });
+    
+  } catch (error) {
+    console.error("❌ [VERIFICAÇÃO] Erro:", error);
+    res.status(500).json({ 
+      success: false, 
+      error: error.message 
+    });
+  }
+});
+
 // API: Webhook do Mercado Pago (notificação de pagamento)
 app.post("/api/webhook/mercadopago", async (req, res) => {
   try {
