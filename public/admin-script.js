@@ -383,3 +383,116 @@ let verificadorStatus = setInterval(async () => {
         console.error('Erro ao verificar status:', error);
     }
 }, 3000); // Verifica a cada 3 segundos
+
+// ========== ATUALIZAÇÃO AUTOMÁTICA DE INDICAÇÕES ==========
+// Verifica novas indicações a cada 5 segundos
+let totalIndicacoesAnterior = todasIndicacoes.length;
+
+setInterval(async () => {
+    try {
+        const response = await fetch(`/api/indicacoes?tenant=${tenant}`);
+        
+        if (response.ok) {
+            const indicacoesAtualizadas = await response.json();
+            
+            // Verifica se há novas indicações
+            if (indicacoesAtualizadas.length > totalIndicacoesAnterior) {
+                const novasIndicacoes = indicacoesAtualizadas.length - totalIndicacoesAnterior;
+                
+                // Atualizar dados
+                todasIndicacoes = indicacoesAtualizadas;
+                todasIndicacoes.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                // Atualizar interface
+                atualizarEstatisticas();
+                renderizarIndicacoes(todasIndicacoes);
+                
+                // Notificação visual
+                mostrarNotificacaoNovaIndicacao(novasIndicacoes);
+                
+                // Atualizar total anterior
+                totalIndicacoesAnterior = indicacoesAtualizadas.length;
+            } else if (indicacoesAtualizadas.length !== todasIndicacoes.length || JSON.stringify(indicacoesAtualizadas) !== JSON.stringify(todasIndicacoes)) {
+                // Atualização de status ou dados existentes
+                todasIndicacoes = indicacoesAtualizadas;
+                todasIndicacoes.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                atualizarEstatisticas();
+                renderizarIndicacoes(todasIndicacoes);
+                totalIndicacoesAnterior = indicacoesAtualizadas.length;
+            }
+        }
+    } catch (error) {
+        console.error('Erro ao verificar novas indicações:', error);
+    }
+}, 5000); // Verifica a cada 5 segundos
+
+// Mostrar notificação de nova indicação
+function mostrarNotificacaoNovaIndicacao(quantidade) {
+    const notificacao = document.createElement('div');
+    notificacao.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        z-index: 10000;
+        font-weight: 600;
+        font-size: 16px;
+        animation: slideIn 0.5s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    `;
+    
+    const mensagem = quantidade === 1 ? '🎉 Nova indicação recebida!' : `🎉 ${quantidade} novas indicações recebidas!`;
+    notificacao.innerHTML = `
+        <span style="font-size: 24px;">📋</span>
+        <span>${mensagem}</span>
+    `;
+    
+    document.body.appendChild(notificacao);
+    
+    // Tocar som (se o navegador permitir)
+    try {
+        const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQlBmuDyvGwhBTWH0fPTgjMGHm7A7+OZSA0PVKvi7KtZGQ==');
+        audio.volume = 0.3;
+        audio.play().catch(() => {}); // Ignora erro se o navegador bloquear
+    } catch (e) {}
+    
+    // Remover após 4 segundos
+    setTimeout(() => {
+        notificacao.style.animation = 'slideOut 0.5s ease';
+        setTimeout(() => {
+            notificacao.remove();
+        }, 500);
+    }, 4000);
+}
+
+// Adicionar animações CSS
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
