@@ -3,6 +3,11 @@ let todasIndicacoes = [];
 
 document.addEventListener('DOMContentLoaded', async () => {
     await carregarDados();
+    
+    // Auto-atualizar a cada 5 segundos
+    setInterval(async () => {
+        await carregarDados();
+    }, 5000);
 });
 
 async function carregarDados() {
@@ -83,6 +88,12 @@ function renderizarTenants() {
                         <label>Valor Mensal</label>
                         <strong>R$ ${(tenant.valorMensal || 0).toFixed(2)}</strong>
                     </div>
+                    ${tenant.ultimoPagamento ? `
+                        <div class="detail-item" style="grid-column: span 2; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 15px; border-radius: 10px; margin-top: 10px;">
+                            <label style="color: rgba(255,255,255,0.9); font-size: 0.85rem;">✅ Último Pagamento</label>
+                            <strong style="font-size: 1.1rem;">${new Date(tenant.ultimoPagamento).toLocaleDateString('pt-BR')} - R$ ${(tenant.valorMensal || 0).toFixed(2)}</strong>
+                        </div>
+                    ` : ''}
                 </div>
                 
                 <div class="tenant-actions">
