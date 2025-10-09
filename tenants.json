@@ -27,6 +27,34 @@
         "corSecundaria": "#FFD700",
         "logoUrl": "/logo.png"
       }
+    },
+    {
+      "id": "_mz6v3N1eLuB",
+      "nome": "MC Serviços eletricos",
+      "slug": "mc-servicos-eletricos",
+      "plano": "PRO",
+      "status": "inativo",
+      "whatsapp": "82999818033",
+      "email": "mcsolar1@outlook.com",
+      "emailPassword": "EMAIL_PASSWORD",
+      "dataCriacao": "2025-10-09T14:02:18.832Z",
+      "dataExpiracao": "2026-10-09T14:02:18.832Z",
+      "limiteIndicacoes": -1,
+      "features": {
+        "formularioBasico": true,
+        "whatsappEmail": true,
+        "uploadFotos": true,
+        "painelAdmin": true,
+        "exportacaoExcel": true,
+        "estatisticas": true,
+        "api": true,
+        "dominioPersonalizado": false
+      },
+      "customizacao": {
+        "corPrimaria": "#F47B20",
+        "corSecundaria": "#FFD700",
+        "logoUrl": "/logo.png"
+      }
     }
   ]
 }
