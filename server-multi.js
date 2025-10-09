@@ -344,29 +344,102 @@ app.post("/api/enviar-email", middlewareTenant, async (req, res) => {
 
     const attachments = [];
     
-    if (indicacao.arquivos.fotos && indicacao.arquivos.fotos.length > 0) {
+    const hasFotos = indicacao.arquivos.fotoTelhado || indicacao.arquivos.fotoPadrao || 
+                    indicacao.arquivos.fotoCasa || indicacao.arquivos.fotoQuadro || 
+                    indicacao.arquivos.fotoMedidor || indicacao.arquivos.fotoArea ||
+                    (indicacao.arquivos.fotos && indicacao.arquivos.fotos.length > 0);
+    
+    if (hasFotos) {
       htmlContent += `
           <hr style="border: 1px solid #ddd; margin: 20px 0;">
           <h3 style="color: ${req.tenant.customizacao.corPrimaria};">📸 FOTOS DO LOCAL</h3>
       `;
       
-      indicacao.arquivos.fotos.forEach((foto, index) => {
-        const fotoPath = path.join(__dirname, 'public', foto);
-        const cid = `foto${index}@${req.tenant.slug}`;
-        
-        attachments.push({
-          filename: path.basename(foto),
-          path: fotoPath,
-          cid: cid
-        });
-        
+      if (indicacao.arquivos.fotoTelhado) {
+        const fotoPath = path.join(__dirname, 'public', indicacao.arquivos.fotoTelhado);
+        const cid = `fotoTelhado@${req.tenant.slug}`;
+        attachments.push({ filename: path.basename(indicacao.arquivos.fotoTelhado), path: fotoPath, cid: cid });
         htmlContent += `
           <div style="margin: 15px 0;">
-            <p><strong>Foto ${index + 1}:</strong></p>
+            <p><strong>🏠 Telhado:</strong></p>
             <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
           </div>
         `;
-      });
+      }
+      
+      if (indicacao.arquivos.fotoPadrao) {
+        const fotoPath = path.join(__dirname, 'public', indicacao.arquivos.fotoPadrao);
+        const cid = `fotoPadrao@${req.tenant.slug}`;
+        attachments.push({ filename: path.basename(indicacao.arquivos.fotoPadrao), path: fotoPath, cid: cid });
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <p><strong>🔌 Padrão:</strong></p>
+            <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+      
+      if (indicacao.arquivos.fotoCasa) {
+        const fotoPath = path.join(__dirname, 'public', indicacao.arquivos.fotoCasa);
+        const cid = `fotoCasa@${req.tenant.slug}`;
+        attachments.push({ filename: path.basename(indicacao.arquivos.fotoCasa), path: fotoPath, cid: cid });
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <p><strong>🏡 Fachada da Casa:</strong></p>
+            <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+      
+      if (indicacao.arquivos.fotoQuadro) {
+        const fotoPath = path.join(__dirname, 'public', indicacao.arquivos.fotoQuadro);
+        const cid = `fotoQuadro@${req.tenant.slug}`;
+        attachments.push({ filename: path.basename(indicacao.arquivos.fotoQuadro), path: fotoPath, cid: cid });
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <p><strong>⚡ Quadro Elétrico:</strong></p>
+            <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+      
+      if (indicacao.arquivos.fotoMedidor) {
+        const fotoPath = path.join(__dirname, 'public', indicacao.arquivos.fotoMedidor);
+        const cid = `fotoMedidor@${req.tenant.slug}`;
+        attachments.push({ filename: path.basename(indicacao.arquivos.fotoMedidor), path: fotoPath, cid: cid });
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <p><strong>📊 Medidor de Energia:</strong></p>
+            <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+      
+      if (indicacao.arquivos.fotoArea) {
+        const fotoPath = path.join(__dirname, 'public', indicacao.arquivos.fotoArea);
+        const cid = `fotoArea@${req.tenant.slug}`;
+        attachments.push({ filename: path.basename(indicacao.arquivos.fotoArea), path: fotoPath, cid: cid });
+        htmlContent += `
+          <div style="margin: 15px 0;">
+            <p><strong>📐 Área de Instalação:</strong></p>
+            <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        `;
+      }
+      
+      if (indicacao.arquivos.fotos && indicacao.arquivos.fotos.length > 0) {
+        indicacao.arquivos.fotos.forEach((foto, index) => {
+          const fotoPath = path.join(__dirname, 'public', foto);
+          const cid = `foto${index}@${req.tenant.slug}`;
+          attachments.push({ filename: path.basename(foto), path: fotoPath, cid: cid });
+          htmlContent += `
+            <div style="margin: 15px 0;">
+              <p><strong>📸 Foto ${index + 1}:</strong></p>
+              <img src="cid:${cid}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+          `;
+        });
+      }
     }
 
     if (indicacao.arquivos.fatura) {
@@ -611,15 +684,33 @@ function formatarMensagem(indicacao, tenant, host) {
     mensagem += `Campaign: ${utm.campaign}\n\n`;
   }
 
-  if (arquivos.fotos.length > 0 || arquivos.fatura) {
+  if (arquivos.fotoTelhado || arquivos.fotoPadrao || arquivos.fotoCasa || arquivos.fotoQuadro || arquivos.fotoMedidor || arquivos.fotoArea || (arquivos.fotos && arquivos.fotos.length > 0) || arquivos.fatura) {
     mensagem += `📎 *ARQUIVOS:*\n`;
-    if (arquivos.fotos.length > 0) {
+    if (arquivos.fotoTelhado) {
+      mensagem += `🏠 Telhado: ${baseUrl}${arquivos.fotoTelhado}\n`;
+    }
+    if (arquivos.fotoPadrao) {
+      mensagem += `🔌 Padrão: ${baseUrl}${arquivos.fotoPadrao}\n`;
+    }
+    if (arquivos.fotoCasa) {
+      mensagem += `🏡 Casa: ${baseUrl}${arquivos.fotoCasa}\n`;
+    }
+    if (arquivos.fotoQuadro) {
+      mensagem += `⚡ Quadro: ${baseUrl}${arquivos.fotoQuadro}\n`;
+    }
+    if (arquivos.fotoMedidor) {
+      mensagem += `📊 Medidor: ${baseUrl}${arquivos.fotoMedidor}\n`;
+    }
+    if (arquivos.fotoArea) {
+      mensagem += `📐 Área: ${baseUrl}${arquivos.fotoArea}\n`;
+    }
+    if (arquivos.fotos && arquivos.fotos.length > 0) {
       arquivos.fotos.forEach((foto, index) => {
-        mensagem += `Foto ${index + 1}: ${baseUrl}${foto}\n`;
+        mensagem += `📸 Foto ${index + 1}: ${baseUrl}${foto}\n`;
       });
     }
     if (arquivos.fatura) {
-      mensagem += `Fatura de Energia: ${baseUrl}${arquivos.fatura}\n`;
+      mensagem += `📄 Fatura de Energia: ${baseUrl}${arquivos.fatura}\n`;
     }
   }
 
