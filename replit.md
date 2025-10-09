@@ -285,6 +285,12 @@ node server.js
 - ❌ Bloqueia acesso não autorizado com mensagem clara
 
 ### Alterações Recentes
+- **09/10/2025 - 14:05**: 🎨 **PAINEL RC SYSTEM PERSONALIZADO!**
+  - Logo da RC System integrada ao painel master
+  - Design redesenhado com identidade visual RC System
+  - Paleta de cores: Azul #1e5a8e, Vermelho #ff5757, Dourado #d4af37
+  - Gradientes e efeitos modernos aplicados
+  - Interface profissional e elegante
 - **09/10/2025 - 14:00**: 🔒 **SISTEMA DE RESTRIÇÕES CORRIGIDO!**
   - Plano Básico agora é bloqueado do painel admin
   - Sistema de desativação funcionando corretamente
@@ -301,10 +307,83 @@ node server.js
 - **09/10/2025 - 13:12**: Painel Admin + Exportação Excel
 - **09/10/2025 - 10:00**: Sistema criado completo
 
+## 🎨 BRANDING RC SYSTEM
+
+### Identidade Visual
+- **Logo**: `/public/logo-rc-system.png`
+- **Cores principais**:
+  - Azul RC: #1e5a8e (principal, confiança)
+  - Vermelho RC: #ff5757 (destaque, crescimento)
+  - Dourado RC: #d4af37 (premium, valor)
+  - Azul Escuro: #0f3554 (profundidade)
+  - Cinza Escuro: #2c3e50 (texto)
+
+### Elementos de Design
+- Gradientes modernos azul → azul escuro
+- Cards com bordas coloridas (vermelho/azul)
+- Badges com gradiente dourado para plano PRO
+- Efeitos hover e animações suaves
+- Layout responsivo mobile-first
+
+## 💳 SISTEMA DE PAGAMENTOS (Próxima Fase)
+
+### APIs Brasileiras Pesquisadas - PIX e Boleto
+
+#### 🥇 **ASAAS** (Recomendado para Começar)
+- ✅ **Conta 100% GRATUITA** para criar
+- ✅ **Sem mensalidade fixa**
+- ✅ API completa: PIX + Boleto + Cartão
+- ✅ Cobrança automática e recorrente
+- ✅ Webhook para notificações
+- ✅ Documentação em português
+- 💰 **Custos**: Apenas taxa por transação
+- 🔗 **Site**: https://www.asaas.com
+
+#### 🥈 **BANCO INTER**
+- ✅ Conta PJ 100% gratuita e digital
+- ✅ API completa de PIX e Boleto
+- ✅ Portal do desenvolvedor robusto
+- ✅ Integração rápida (15 dias)
+- 💰 **Custos**: Tarifas por transação
+- 🔗 **Site**: https://developers.inter.co
+
+#### 🥉 **EFÍ BANK** (ex-Gerencianet)
+- ✅ Nota A do Banco Central
+- ✅ PIX + Boleto híbrido (Bolix®)
+- ✅ Split de pagamentos
+- ✅ API robusta e completa
+- 💰 **Custos**: Consultar comercial
+- 🔗 **Site**: https://sejaefi.com.br
+
+### Funcionalidades a Implementar
+
+#### 📊 **Painel de Cobranças** (no /dev-admin)
+1. Botão "💸 Gerar Cobrança"
+2. Selecionar cliente e plano
+3. Sistema gera automaticamente:
+   - QR Code PIX (Copia e Cola)
+   - Link do Boleto
+   - Envia por e-mail para cliente
+   
+#### 🔄 **Automação de Pagamentos**
+- Webhook recebe confirmação de pagamento
+- Sistema ativa/renova automaticamente
+- Gera próxima cobrança no mês seguinte
+- Mudança de plano atualiza valor automaticamente
+- Notificação 7 dias antes do vencimento
+
+#### 📧 **E-mails Automáticos**
+- Cobrança gerada (com PIX e Boleto)
+- Lembrete 7 dias antes
+- Lembrete 1 dia antes
+- Confirmação de pagamento
+- Aviso de atraso
+
 ### Próximas Implementações
-- **Branding RC System**: Aguardando logo para personalizar painel master
-- **Pagamentos Automáticos**: Integração com Asaas/Banco Inter para PIX e Boleto
-- **Geração de Cobranças**: Sistema automático de faturamento no dev-admin
+- **Escolher API**: Asaas, Banco Inter ou Efí Bank
+- **Integração Completa**: PIX + Boleto no dev-admin
+- **Automação**: Webhooks e renovação automática
+- **Notificações**: E-mails e avisos de vencimento
 
 ### Preferências do Usuário
 - Interface em Português (PT-BR)
