@@ -34,6 +34,16 @@ function copiarTexto(elementId, mensagem) {
     });
 }
 
+// Função para mostrar/ocultar credenciais
+function toggleCredenciais(elementId) {
+    const elemento = document.getElementById(elementId);
+    if (elemento.style.display === 'none' || elemento.style.display === '') {
+        elemento.style.display = 'block';
+    } else {
+        elemento.style.display = 'none';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     await carregarDados();
     
@@ -130,30 +140,31 @@ function renderizarTenants() {
                 </div>
                 
                 ${tenant.adminCredentials ? `
-                    <div style="background: linear-gradient(135deg, #f97316, #ea580c); color: white; padding: 20px; border-radius: 12px; margin: 20px 0;">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
-                            <span style="font-size: 1.5rem;">🔐</span>
-                            <h4 style="margin: 0; font-size: 1.1rem;">Credenciais do Painel Admin</h4>
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: rgba(255,255,255,0.15); padding: 15px; border-radius: 8px; backdrop-filter: blur(10px);">
-                            <div>
-                                <label style="color: rgba(255,255,255,0.9); font-size: 0.85rem; display: block; margin-bottom: 5px;">👤 Usuário</label>
-                                <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 6px; font-family: 'Courier New', monospace; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                                    <span id="user-${escapeHtml(tenant.id)}">${escapeHtml(tenant.adminCredentials.username)}</span>
-                                    <button onclick="copiarTexto('user-${escapeHtml(tenant.id)}', 'Usuário copiado!')" style="background: rgba(255,255,255,0.3); border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; color: white; font-size: 0.9rem;">📋</button>
+                    <div style="position: relative;">
+                        <button onclick="toggleCredenciais('cred-${escapeHtml(tenant.id)}')" style="position: absolute; top: -45px; right: 0; background: rgba(249, 115, 22, 0.2); border: 1px solid rgba(249, 115, 22, 0.4); padding: 6px 12px; border-radius: 6px; cursor: pointer; color: #f97316; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: all 0.2s;">
+                            🔐 Login
+                        </button>
+                        <div id="cred-${escapeHtml(tenant.id)}" style="display: none; position: absolute; top: -45px; right: 80px; background: white; border: 2px solid #f97316; padding: 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 100; min-width: 280px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-size: 0.8rem; font-weight: 600; color: #f97316;">🔐 Credenciais Admin</span>
+                                <button onclick="toggleCredenciais('cred-${escapeHtml(tenant.id)}')" style="background: none; border: none; cursor: pointer; font-size: 1.2rem; color: #999;">×</button>
+                            </div>
+                            <div style="background: #f9fafb; padding: 8px; border-radius: 4px; margin-bottom: 8px;">
+                                <label style="font-size: 0.7rem; color: #666; display: block; margin-bottom: 3px;">Usuário</label>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span id="user-${escapeHtml(tenant.id)}" style="font-family: 'Courier New', monospace; font-size: 0.85rem; font-weight: 600;">${escapeHtml(tenant.adminCredentials.username)}</span>
+                                    <button onclick="copiarTexto('user-${escapeHtml(tenant.id)}', 'Copiado!')" style="background: #f97316; border: none; padding: 3px 8px; border-radius: 3px; cursor: pointer; color: white; font-size: 0.7rem;">📋</button>
                                 </div>
                             </div>
-                            <div>
-                                <label style="color: rgba(255,255,255,0.9); font-size: 0.85rem; display: block; margin-bottom: 5px;">🔒 Senha</label>
-                                <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 6px; font-family: 'Courier New', monospace; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                                    <span id="pass-${escapeHtml(tenant.id)}">${escapeHtml(tenant.adminCredentials.password)}</span>
-                                    <button onclick="copiarTexto('pass-${escapeHtml(tenant.id)}', 'Senha copiada!')" style="background: rgba(255,255,255,0.3); border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; color: white; font-size: 0.9rem;">📋</button>
+                            <div style="background: #f9fafb; padding: 8px; border-radius: 4px; margin-bottom: 8px;">
+                                <label style="font-size: 0.7rem; color: #666; display: block; margin-bottom: 3px;">Senha</label>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span id="pass-${escapeHtml(tenant.id)}" style="font-family: 'Courier New', monospace; font-size: 0.85rem; font-weight: 600;">${escapeHtml(tenant.adminCredentials.password)}</span>
+                                    <button onclick="copiarTexto('pass-${escapeHtml(tenant.id)}', 'Copiado!')" style="background: #f97316; border: none; padding: 3px 8px; border-radius: 3px; cursor: pointer; color: white; font-size: 0.7rem;">📋</button>
                                 </div>
                             </div>
+                            <a href="${tenant.adminCredentials.loginUrl}" target="_blank" style="display: block; text-align: center; background: #f97316; color: white; padding: 6px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.75rem;">Abrir Login</a>
                         </div>
-                        <a href="${tenant.adminCredentials.loginUrl}" target="_blank" style="display: inline-block; margin-top: 15px; background: white; color: #f97316; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">
-                            🚀 Ir para Login do Admin
-                        </a>
                     </div>
                 ` : ''}
                 
