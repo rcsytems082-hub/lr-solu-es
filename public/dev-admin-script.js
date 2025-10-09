@@ -1,0 +1,198 @@
+let tenants = [];
+let todasIndicacoes = [];
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await carregarDados();
+});
+
+async function carregarDados() {
+    try {
+        const [tenantsRes, indicacoesRes] = await Promise.all([
+            fetch('/api/dev/tenants'),
+            fetch('/api/dev/all-indicacoes')
+        ]);
+        
+        tenants = await tenantsRes.json();
+        todasIndicacoes = await indicacoesRes.json();
+        
+        atualizarEstatisticas();
+        renderizarTenants();
+    } catch (error) {
+        console.error('Erro ao carregar dados:', error);
+    }
+}
+
+function atualizarEstatisticas() {
+    const totalClientes = tenants.length;
+    const clientesAtivos = tenants.filter(t => t.status === 'ativo').length;
+    const clientesPro = tenants.filter(t => t.plano === 'PRO').length;
+    const totalIndicacoes = todasIndicacoes.length;
+    
+    document.getElementById('totalClientes').textContent = totalClientes;
+    document.getElementById('clientesAtivos').textContent = clientesAtivos;
+    document.getElementById('clientesPro').textContent = clientesPro;
+    document.getElementById('totalIndicacoes').textContent = totalIndicacoes;
+}
+
+function renderizarTenants() {
+    const grid = document.getElementById('tenantsGrid');
+    
+    if (tenants.length === 0) {
+        grid.innerHTML = '<p style="text-align: center; color: white;">Nenhum cliente cadastrado</p>';
+        return;
+    }
+    
+    grid.innerHTML = tenants.map(tenant => {
+        const indicacoesTenant = todasIndicacoes.filter(i => i.tenantId === tenant.id).length;
+        const statusBadge = tenant.status === 'ativo' ? 'badge-ativo' : 
+                           tenant.status === 'bloqueado' ? 'badge-bloqueado' : 'badge-inativo';
+        const planoBadge = tenant.plano === 'PRO' ? 'badge-pro' : 'badge-basic';
+        
+        return `
+            <div class="tenant-card">
+                <div class="tenant-header">
+                    <div class="tenant-info">
+                        <h3>${tenant.nome}</h3>
+                        <p style="color: #64748b; font-size: 0.9rem;">${tenant.slug}</p>
+                    </div>
+                    <div class="tenant-badges">
+                        <span class="badge ${planoBadge}">${tenant.plano}</span>
+                        <span class="badge ${statusBadge}">${tenant.status.toUpperCase()}</span>
+                    </div>
+                </div>
+                
+                <div class="tenant-details">
+                    <div class="detail-item">
+                        <label>WhatsApp</label>
+                        <strong>${tenant.whatsapp}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <label>E-mail</label>
+                        <strong>${tenant.email}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <label>Indicações</label>
+                        <strong>${indicacoesTenant}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <label>Expira em</label>
+                        <strong>${new Date(tenant.dataExpiracao).toLocaleDateString('pt-BR')}</strong>
+                    </div>
+                </div>
+                
+                <div class="tenant-actions">
+                    <a href="/admin?tenant=${tenant.slug}" target="_blank" class="btn btn-sm btn-primary">
+                        📊 Ver Admin
+                    </a>
+                    <a href="/?tenant=${tenant.slug}" target="_blank" class="btn btn-sm btn-secondary">
+                        📝 Ver Formulário
+                    </a>
+                    ${tenant.status === 'ativo' ? `
+                        <button onclick="alterarStatus('${tenant.id}', 'bloqueado')" class="btn btn-sm btn-warning">
+                            🔒 Bloquear
+                        </button>
+                        <button onclick="alterarStatus('${tenant.id}', 'inativo')" class="btn btn-sm btn-danger">
+                            ⏸️ Desativar
+                        </button>
+                    ` : `
+                        <button onclick="alterarStatus('${tenant.id}', 'ativo')" class="btn btn-sm btn-success">
+                            ✅ Ativar
+                        </button>
+                    `}
+                    <button onclick="alterarPlano('${tenant.id}')" class="btn btn-sm btn-warning">
+                        🔄 Mudar Plano
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+async function alterarStatus(tenantId, novoStatus) {
+    const confirmacao = confirm(`Tem certeza que deseja alterar o status para ${novoStatus.toUpperCase()}?`);
+    if (!confirmacao) return;
+    
+    try {
+        const response = await fetch('/api/dev/tenant/status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tenantId, status: novoStatus })
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+            alert('Status alterado com sucesso!');
+            await carregarDados();
+        } else {
+            alert('Erro: ' + result.error);
+        }
+    } catch (error) {
+        alert('Erro ao alterar status');
+    }
+}
+
+async function alterarPlano(tenantId) {
+    const tenant = tenants.find(t => t.id === tenantId);
+    const novoPlano = tenant.plano === 'PRO' ? 'BASICO' : 'PRO';
+    
+    const confirmacao = confirm(`Alterar plano de ${tenant.plano} para ${novoPlano}?`);
+    if (!confirmacao) return;
+    
+    try {
+        const response = await fetch('/api/dev/tenant/plano', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tenantId, plano: novoPlano })
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+            alert('Plano alterado com sucesso!');
+            await carregarDados();
+        } else {
+            alert('Erro: ' + result.error);
+        }
+    } catch (error) {
+        alert('Erro ao alterar plano');
+    }
+}
+
+function abrirModalNovo() {
+    document.getElementById('modalNovo').classList.add('active');
+}
+
+function fecharModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+}
+
+async function criarCliente(event) {
+    event.preventDefault();
+    
+    const formData = new FormData(event.target);
+    const dados = {
+        nome: formData.get('nome'),
+        whatsapp: formData.get('whatsapp'),
+        email: formData.get('email'),
+        plano: formData.get('plano')
+    };
+    
+    try {
+        const response = await fetch('/api/dev/tenant/criar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dados)
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+            alert('Cliente criado com sucesso!');
+            fecharModal('modalNovo');
+            event.target.reset();
+            await carregarDados();
+        } else {
+            alert('Erro: ' + result.error);
+        }
+    } catch (error) {
+        alert('Erro ao criar cliente');
+    }
+}
