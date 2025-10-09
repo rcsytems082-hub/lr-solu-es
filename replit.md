@@ -35,7 +35,19 @@ The platform is built on a multi-tenant architecture, allowing a single platform
     - All photos organized by category in forms, admin panel, WhatsApp messages, and emails
     - Up to 10MB per file
 - **Admin Panel (`/admin`)**: Real-time statistics, referral listing, categorized photo viewing with labels, filters, quick actions (WhatsApp, Google Maps link).
-- **Master Developer Admin Panel (`/dev-admin`)**: Centralized control, dashboard with overall statistics, client management (add, activate/deactivate, block, change plan), real-time client info, billing management, and instant billing with "Cobrar Agora" (Charge Now) button that immediately blocks the client and redirects to payment page.
+- **Master Developer Admin Panel (`/dev-admin`)**: 
+    - **Dashboard**: Overall statistics (total clients, active clients, PRO plans, total referrals)
+    - **Client Management**: Add, activate/deactivate, block, change plan
+    - **Billing Management**: Instant billing with "Cobrar Agora" (Charge Now) button
+    - **Logs System**: Complete activity tracking with tabs:
+        - **Clients Tab**: Full client grid with actions
+        - **Logs Tab**: System-wide activity logs with client filtering
+        - **Log Types**: 
+            - ⚠️ Cobrança Iniciada (Billing Started)
+            - 💳 Pagamento PIX Criado (PIX Payment Created)
+            - ✅ Pagamento Confirmado (Payment Confirmed)
+        - **Filtering**: View all logs or filter by specific client
+        - **Details**: Timestamp, action type, client name, payment values, dates
 - **Subscription Plans**:
     - **Basic**: Referral form, WhatsApp/email sending, categorized photo upload, admin panel, billing system.
     - **PRO (Future)**: Includes all Basic features plus Excel/CSV export, advanced statistics, API access, unlimited referrals, custom domain.
@@ -52,7 +64,8 @@ The platform is built on a multi-tenant architecture, allowing a single platform
         - Separate secure page prevents duplicate payment issues
         - Shows "💳 Pagamento via PIX" with QR Code and copy-paste code
         - Real-time verification polling (3s intervals) checks Mercado Pago payment status
-        - Auto-redirect to main app upon payment confirmation
+        - **Smart Redirect**: Returns user to original location after payment (admin panel → admin panel, form → form)
+        - Auto-redirect to correct page upon payment confirmation
         - Professional RC System branding with blue gradient
     - **Blocked Page** (`/blocked.html`): 
         - Shows "💳 Pagamento Pendente" when status is "bloqueado"

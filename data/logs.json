@@ -1,0 +1,27 @@
+{
+  "logs": [
+    {
+      "id": "sasS_jVFFf",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "COBRANCA_INICIADA",
+      "detalhes": {
+        "valorMensal": 1,
+        "dataVencimento": "2025-11-08T16:21:08.095Z"
+      },
+      "timestamp": "2025-10-09T16:30:33.242Z"
+    },
+    {
+      "id": "mAV9bNv4lM",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "acao": "PAGAMENTO_CRIADO",
+      "detalhes": {
+        "paymentId": 129279942924,
+        "valor": 1,
+        "status": "pending"
+      },
+      "timestamp": "2025-10-09T16:30:48.755Z"
+    }
+  ]
+}
