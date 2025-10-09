@@ -74,6 +74,12 @@
                 <option value="Plástico">Plástico</option>
                 <option value="Outro">Outro</option>
             </select>
+            <select id="filtroStatus">
+                <option value="">Todos os Status</option>
+                <option value="pendente">⏳ Pendente</option>
+                <option value="atendido">✅ Atendido</option>
+                <option value="nao_atendido">❌ Não Atendido</option>
+            </select>
         </div>
 
         <!-- Lista de Indicações -->
@@ -85,6 +91,34 @@
         <div id="loading" class="loading">
             <div class="spinner"></div>
             <p>Carregando indicações...</p>
+        </div>
+    </div>
+
+    <!-- Modal de Atendimento -->
+    <div id="modalAtendimento" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="fecharModalAtendimento()">&times;</span>
+            <h2 id="modalTitulo">📋 Registrar Atendimento</h2>
+            
+            <form id="formAtendimento">
+                <input type="hidden" id="atendimentoIndicacaoId">
+                <input type="hidden" id="atendimentoStatus">
+                
+                <div class="form-group" id="grupoResponsavel">
+                    <label for="atendimentoResponsavel">Quem atendeu? *</label>
+                    <input type="text" id="atendimentoResponsavel" placeholder="Ex: João Silva" required>
+                </div>
+                
+                <div class="form-group" id="grupoObservacoes">
+                    <label for="atendimentoObservacoes">Observações *</label>
+                    <textarea id="atendimentoObservacoes" rows="4" placeholder="Ex: Agendada visita técnica para dia 15/11 às 14h" required></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="fecharModalAtendimento()">Cancelar</button>
+                    <button type="submit" class="btn-submit">Salvar</button>
+                </div>
+            </form>
         </div>
     </div>
 

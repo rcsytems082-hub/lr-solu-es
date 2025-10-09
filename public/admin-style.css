@@ -334,6 +334,208 @@ body {
     to { transform: rotate(360deg); }
 }
 
+/* Modal de Atendimento */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    color: var(--cinza-escuro);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: var(--laranja);
+}
+
+.modal h2 {
+    color: var(--laranja);
+    margin-bottom: 25px;
+}
+
+.modal .form-group {
+    margin-bottom: 20px;
+}
+
+.modal label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--cinza-escuro);
+    font-weight: 500;
+}
+
+.modal input,
+.modal textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--cinza-medio);
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    transition: border 0.3s;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    outline: none;
+    border-color: var(--laranja);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.btn-cancel {
+    padding: 12px 30px;
+    background: var(--cinza-medio);
+    color: var(--cinza-escuro);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-cancel:hover {
+    background: #ccc;
+}
+
+.btn-submit {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, var(--laranja), var(--amarelo));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(244, 123, 32, 0.4);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.status-pendente {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.status-atendido {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.status-nao_atendido {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+/* Botões de Status */
+.btn-status {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.btn-status-atendido {
+    background: #10B981;
+    color: white;
+}
+
+.btn-status-atendido:hover {
+    background: #059669;
+}
+
+.btn-status-nao-atendido {
+    background: #EF4444;
+    color: white;
+}
+
+.btn-status-nao-atendido:hover {
+    background: #DC2626;
+}
+
+/* Info de Atendimento */
+.atendimento-info {
+    background: #F3F4F6;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border-left: 4px solid var(--laranja);
+}
+
+.atendimento-info h4 {
+    color: var(--laranja);
+    margin-bottom: 10px;
+}
+
+.atendimento-info p {
+    margin: 5px 0;
+    color: var(--cinza-escuro);
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
     .admin-header {
@@ -351,5 +553,18 @@ body {
 
     .stats-container {
         grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        padding: 25px;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+    
+    .btn-cancel,
+    .btn-submit {
+        width: 100%;
     }
 }

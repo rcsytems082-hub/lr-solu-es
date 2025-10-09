@@ -7,6 +7,7 @@ const tenant = urlParams.get('tenant') || 'lr-solucoes';
 document.addEventListener('DOMContentLoaded', async () => {
     await carregarIndicacoes();
     configurarFiltros();
+    configurarModalAtendimento();
 });
 
 // Carregar indicações da API
@@ -94,10 +95,21 @@ function renderizarIndicacoes(indicacoes) {
         return;
     }
     
-    lista.innerHTML = indicacoes.map(ind => `
+    lista.innerHTML = indicacoes.map(ind => {
+        const status = ind.atendimento?.status || 'pendente';
+        const statusLabels = {
+            'pendente': '⏳ Pendente',
+            'atendido': '✅ Atendido',
+            'nao_atendido': '❌ Não Atendido'
+        };
+        
+        return `
         <div class="indicacao-card">
             <div class="indicacao-header">
-                <span class="indicacao-id">ID: ${ind.id}</span>
+                <div>
+                    <span class="indicacao-id">ID: ${ind.id}</span>
+                    <span class="status-badge status-${status}">${statusLabels[status]}</span>
+                </div>
                 <span class="indicacao-data">📅 ${new Date(ind.timestamp).toLocaleString('pt-BR')}</span>
             </div>
             
@@ -119,6 +131,15 @@ function renderizarIndicacoes(indicacoes) {
                     ${ind.cliente.observacoes !== 'Sem observações' ? `<p><strong>Obs:</strong> ${ind.cliente.observacoes}</p>` : ''}
                 </div>
             </div>
+            
+            ${ind.atendimento && ind.atendimento.status !== 'pendente' ? `
+                <div class="atendimento-info">
+                    <h4>📋 Informações de Atendimento</h4>
+                    <p><strong>Responsável:</strong> ${ind.atendimento.responsavel}</p>
+                    <p><strong>Data:</strong> ${new Date(ind.atendimento.data).toLocaleString('pt-BR')}</p>
+                    <p><strong>Observações:</strong> ${ind.atendimento.observacoes}</p>
+                </div>
+            ` : ''}
             
             ${(ind.arquivos.fotoTelhado || ind.arquivos.fotoPadrao || ind.arquivos.fotoCasa || ind.arquivos.fotoQuadro || ind.arquivos.fotoMedidor || ind.arquivos.fotoArea || (ind.arquivos.fotos && ind.arquivos.fotos.length > 0)) ? `
                 <div class="indicacao-fotos">
@@ -178,6 +199,14 @@ function renderizarIndicacoes(indicacoes) {
             ` : ''}
             
             <div class="indicacao-actions">
+                ${status === 'pendente' ? `
+                    <button class="btn-status btn-status-atendido" onclick="abrirModalAtendimento('${ind.id}', 'atendido')">
+                        ✅ Marcar como Atendido
+                    </button>
+                    <button class="btn-status btn-status-nao-atendido" onclick="abrirModalAtendimento('${ind.id}', 'nao_atendido')">
+                        ❌ Não Atendido
+                    </button>
+                ` : ''}
                 <a href="https://wa.me/55${ind.cliente.telefone.replace(/\D/g, '')}" target="_blank" class="btn-action btn-whatsapp">
                     📱 WhatsApp Cliente
                 </a>
@@ -193,22 +222,25 @@ function renderizarIndicacoes(indicacoes) {
                 ` : ''}
             </div>
         </div>
-    `).join('');
+    `}).join('');
 }
 
 // Configurar filtros
 function configurarFiltros() {
     const filtroNome = document.getElementById('filtroNome');
     const filtroTelhado = document.getElementById('filtroTelhado');
+    const filtroStatus = document.getElementById('filtroStatus');
     
     filtroNome.addEventListener('input', aplicarFiltros);
     filtroTelhado.addEventListener('change', aplicarFiltros);
+    filtroStatus.addEventListener('change', aplicarFiltros);
 }
 
 // Aplicar filtros
 function aplicarFiltros() {
     const filtroNome = document.getElementById('filtroNome').value.toLowerCase();
     const filtroTelhado = document.getElementById('filtroTelhado').value;
+    const filtroStatus = document.getElementById('filtroStatus').value;
     
     let indicacoesFiltradas = todasIndicacoes;
     
@@ -227,7 +259,92 @@ function aplicarFiltros() {
         );
     }
     
+    // Filtrar por status
+    if (filtroStatus) {
+        indicacoesFiltradas = indicacoesFiltradas.filter(ind => {
+            const status = ind.atendimento?.status || 'pendente';
+            return status === filtroStatus;
+        });
+    }
+    
     renderizarIndicacoes(indicacoesFiltradas);
+}
+
+// Configurar Modal de Atendimento
+function configurarModalAtendimento() {
+    const form = document.getElementById('formAtendimento');
+    form.addEventListener('submit', salvarAtendimento);
+}
+
+// Abrir Modal de Atendimento
+function abrirModalAtendimento(indicacaoId, status) {
+    const modal = document.getElementById('modalAtendimento');
+    const titulo = document.getElementById('modalTitulo');
+    const grupoResponsavel = document.getElementById('grupoResponsavel');
+    const grupoObservacoes = document.getElementById('grupoObservacoes');
+    
+    document.getElementById('atendimentoIndicacaoId').value = indicacaoId;
+    document.getElementById('atendimentoStatus').value = status;
+    document.getElementById('atendimentoResponsavel').value = '';
+    document.getElementById('atendimentoObservacoes').value = '';
+    
+    if (status === 'atendido') {
+        titulo.textContent = '✅ Registrar Atendimento';
+        grupoResponsavel.style.display = 'block';
+        grupoObservacoes.style.display = 'block';
+        document.getElementById('atendimentoResponsavel').required = true;
+        document.getElementById('atendimentoObservacoes').required = true;
+    } else {
+        titulo.textContent = '❌ Marcar como Não Atendido';
+        grupoResponsavel.style.display = 'block';
+        grupoObservacoes.querySelector('label').textContent = 'Motivo *';
+        document.getElementById('atendimentoObservacoes').placeholder = 'Ex: Cliente não atende, número errado, desistiu...';
+    }
+    
+    modal.classList.add('show');
+}
+
+// Fechar Modal
+function fecharModalAtendimento() {
+    const modal = document.getElementById('modalAtendimento');
+    modal.classList.remove('show');
+}
+
+// Salvar Atendimento
+async function salvarAtendimento(e) {
+    e.preventDefault();
+    
+    const indicacaoId = document.getElementById('atendimentoIndicacaoId').value;
+    const status = document.getElementById('atendimentoStatus').value;
+    const responsavel = document.getElementById('atendimentoResponsavel').value;
+    const observacoes = document.getElementById('atendimentoObservacoes').value;
+    
+    try {
+        const response = await fetch('/api/atendimento', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                tenant,
+                indicacaoId,
+                status,
+                responsavel,
+                observacoes
+            })
+        });
+        
+        if (response.ok) {
+            fecharModalAtendimento();
+            await carregarIndicacoes();
+            alert('✅ Atendimento registrado com sucesso!');
+        } else {
+            alert('❌ Erro ao salvar atendimento');
+        }
+    } catch (error) {
+        console.error('Erro ao salvar atendimento:', error);
+        alert('❌ Erro ao salvar atendimento');
+    }
 }
 
 // Exportar CSV

@@ -893,6 +893,52 @@ app.post("/api/pagamento/confirmar", (req, res) => {
   }
 });
 
+// API: Registrar atendimento de indicação
+app.post("/api/atendimento", (req, res) => {
+  try {
+    const { tenant, indicacaoId, status, responsavel, observacoes } = req.body;
+    
+    if (!tenant || !indicacaoId || !status) {
+      return res.status(400).json({ success: false, error: "Dados incompletos" });
+    }
+    
+    indicacoesDb.read();
+    const indicacao = indicacoesDb.get("indicacoes")
+      .find({ id: indicacaoId, tenantSlug: tenant })
+      .value();
+    
+    if (!indicacao) {
+      return res.status(404).json({ success: false, error: "Indicação não encontrada" });
+    }
+    
+    // Atualizar indicação com informações de atendimento
+    indicacoesDb.get("indicacoes")
+      .find({ id: indicacaoId })
+      .assign({
+        atendimento: {
+          status: status,
+          responsavel: responsavel || 'Não informado',
+          observacoes: observacoes || 'Sem observações',
+          data: new Date().toISOString()
+        }
+      })
+      .write();
+    
+    console.log(`✅ Atendimento registrado: ${indicacaoId} - Status: ${status}`);
+    
+    res.json({ 
+      success: true, 
+      message: "Atendimento registrado com sucesso",
+      indicacaoId,
+      status
+    });
+    
+  } catch (error) {
+    console.error("❌ Erro ao registrar atendimento:", error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 // API: Criar pagamento PIX via Mercado Pago
 app.post("/api/pagamento/pix/criar", async (req, res) => {
   try {
