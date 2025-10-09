@@ -28,7 +28,10 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 - **Database**: LowDB for JSON data storage, with `tenants.json` for client data and `data/indicacoes.json` for referral data (isolated per tenant).
 - **File Uploads**: Multer for handling file uploads, organized by referral ID and tenant (`/uploads/<id_indicacao>/`).
 - **Unique IDs**: Nanoid for generating unique identifiers.
-- **Email**: Nodemailer for sending customized emails per client.
+- **Email System**: Nodemailer for automated email notifications with HTML templates:
+    - **Confirmation Email**: Sent automatically when referrer submits referral (with referral ID, client data, pending status)
+    - **Status Update Email**: Sent automatically when admin marks attendance (with status, responsible person, observations)
+    - **Professional Templates**: Branded HTML emails with tenant colors, responsive design, status badges (green for attended, red for not attended)
 - **Frontend**: HTML5, CSS3, and Vanilla JavaScript for a modern, responsive interface.
 - **Form Features**: Data capture for referrer and client, robust validations, automatic input masks (phone, CPF/CNPJ).
 - **Automatic Capture**: Geolocation API for latitude/longitude, UTM parameters from URLs, and timestamp of submission.
