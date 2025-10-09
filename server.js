@@ -58,7 +58,10 @@ const storage = multer.diskStorage({
     cb(null, uploadPath);
   },
   filename: (req, file, cb) => {
-    const uniqueName = `${Date.now()}-${file.originalname}`;
+    const ext = path.extname(file.originalname);
+    const nameWithoutExt = path.basename(file.originalname, ext);
+    const safeName = nameWithoutExt.replace(/[^a-zA-Z0-9]/g, '_');
+    const uniqueName = `${Date.now()}-${safeName}${ext}`;
     cb(null, uniqueName);
   },
 });
