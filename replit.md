@@ -29,11 +29,15 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 
 ### Feature Specifications
 - **Referral Submission**: Via WhatsApp (formatted message with `wa.me` link) and/or email.
-- **File Uploads**: Multiple photos (up to 10MB per file), energy bill (image/PDF).
-- **Admin Panel (`/admin`)**: Real-time statistics, referral listing, photo viewing, filters, quick actions (WhatsApp, Google Maps link).
+- **File Uploads**: 
+    - **Categorized Photos** (6 types): Telhado (roof), Padrão de Entrada (main entrance), Fachada da Casa (house facade), Quadro Elétrico (electrical panel), Medidor de Energia (energy meter), Área de Instalação (installation area)
+    - **Energy Bill**: Image or PDF upload
+    - All photos organized by category in forms, admin panel, WhatsApp messages, and emails
+    - Up to 10MB per file
+- **Admin Panel (`/admin`)**: Real-time statistics, referral listing, categorized photo viewing with labels, filters, quick actions (WhatsApp, Google Maps link).
 - **Master Developer Admin Panel (`/dev-admin`)**: Centralized control, dashboard with overall statistics, client management (add, activate/deactivate, block, change plan), real-time client info, and billing management.
 - **Subscription Plans**:
-    - **Basic**: Referral form, WhatsApp/email sending, photo upload, admin panel, billing system.
+    - **Basic**: Referral form, WhatsApp/email sending, categorized photo upload, admin panel, billing system.
     - **PRO (Future)**: Includes all Basic features plus Excel/CSV export, advanced statistics, API access, unlimited referrals, custom domain.
 - **Automated Billing System**: Configurable due dates and monthly values, automatic verification, automatic blocking of services upon expiration, payment page integration.
 
