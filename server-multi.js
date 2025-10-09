@@ -311,27 +311,125 @@ app.get("/api/exportar-csv", middlewareTenant, verificarFeature('exportacaoExcel
     .filter({ tenantId: req.tenant.id })
     .value();
   
-  let csv = "ID,Data,Indicador Nome,Indicador Telefone,Indicador Email,Cliente Nome,Cliente Telefone,Cliente Email,CPF/CNPJ,Tipo Telhado,Observações,Latitude,Longitude,UTM Source,UTM Medium,UTM Campaign\n";
+  // Função para escapar valores CSV corretamente
+  function formatarCampoCSV(valor) {
+    if (valor === null || valor === undefined || valor === '') {
+      return '';
+    }
+    const valorStr = String(valor);
+    // Se contém vírgula, aspas ou quebra de linha, coloca entre aspas
+    if (valorStr.includes(',') || valorStr.includes('"') || valorStr.includes('\n')) {
+      return `"${valorStr.replace(/"/g, '""')}"`;
+    }
+    return valorStr;
+  }
   
-  indicacoes.forEach(ind => {
+  // Cabeçalho organizado em grupos lógicos
+  const cabecalho = [
+    // Dados da Indicação
+    'ID',
+    'Data de Recebimento',
+    'Hora',
+    '',
+    // Dados do Indicador
+    'INDICADOR - Nome',
+    'INDICADOR - Telefone',
+    'INDICADOR - Email',
+    '',
+    // Dados do Cliente
+    'CLIENTE - Nome',
+    'CLIENTE - Telefone',
+    'CLIENTE - Email',
+    'CLIENTE - CPF/CNPJ',
+    '',
+    // Informações Técnicas
+    'Tipo de Telhado',
+    'Observações do Cliente',
+    '',
+    // Localização
+    'Latitude',
+    'Longitude',
+    '',
+    // Marketing (UTM)
+    'UTM Source',
+    'UTM Medium',
+    'UTM Campaign',
+    '',
+    // Status de Atendimento
+    'STATUS DE ATENDIMENTO',
+    'Responsável',
+    'Data do Atendimento',
+    'Observações do Atendimento'
+  ].join(',');
+  
+  let csv = cabecalho + '\n';
+  
+  // Ordenar por data (mais recente primeiro)
+  const indicacoesOrdenadas = indicacoes.sort((a, b) => 
+    new Date(b.timestamp) - new Date(a.timestamp)
+  );
+  
+  indicacoesOrdenadas.forEach(ind => {
+    const dataObj = new Date(ind.timestamp);
+    const data = dataObj.toLocaleDateString('pt-BR');
+    const hora = dataObj.toLocaleTimeString('pt-BR');
+    
+    // Status de atendimento
+    const statusMap = {
+      'agendado': 'Agendado',
+      'realizado': 'Realizado',
+      'nao_atendido': 'Não Atendido'
+    };
+    
+    const statusAtendimento = ind.atendimento?.status 
+      ? statusMap[ind.atendimento.status] || ind.atendimento.status 
+      : 'Pendente';
+    
+    const responsavel = ind.atendimento?.responsavel || '-';
+    
+    const dataAtendimento = ind.atendimento?.dataAtendimento 
+      ? new Date(ind.atendimento.dataAtendimento).toLocaleString('pt-BR')
+      : '-';
+    
+    const obsAtendimento = ind.atendimento?.observacoes || '-';
+    
     const linha = [
-      ind.id,
-      new Date(ind.timestamp).toLocaleString('pt-BR'),
-      ind.indicador.nome,
-      ind.indicador.telefone,
-      ind.indicador.email,
-      ind.cliente.nome,
-      ind.cliente.telefone,
-      ind.cliente.email,
-      ind.cliente.cpfCnpj,
-      ind.cliente.tipoTelhado,
-      `"${ind.cliente.observacoes.replace(/"/g, '""')}"`,
-      ind.localizacao.latitude,
-      ind.localizacao.longitude,
-      ind.utm.source,
-      ind.utm.medium,
-      ind.utm.campaign
+      // Dados da Indicação
+      formatarCampoCSV(ind.id),
+      formatarCampoCSV(data),
+      formatarCampoCSV(hora),
+      '',
+      // Dados do Indicador
+      formatarCampoCSV(ind.indicador.nome),
+      formatarCampoCSV(ind.indicador.telefone),
+      formatarCampoCSV(ind.indicador.email),
+      '',
+      // Dados do Cliente
+      formatarCampoCSV(ind.cliente.nome),
+      formatarCampoCSV(ind.cliente.telefone),
+      formatarCampoCSV(ind.cliente.email),
+      formatarCampoCSV(ind.cliente.cpfCnpj),
+      '',
+      // Informações Técnicas
+      formatarCampoCSV(ind.cliente.tipoTelhado),
+      formatarCampoCSV(ind.cliente.observacoes),
+      '',
+      // Localização
+      formatarCampoCSV(ind.localizacao.latitude),
+      formatarCampoCSV(ind.localizacao.longitude),
+      '',
+      // Marketing
+      formatarCampoCSV(ind.utm.source || '-'),
+      formatarCampoCSV(ind.utm.medium || '-'),
+      formatarCampoCSV(ind.utm.campaign || '-'),
+      '',
+      // Atendimento
+      formatarCampoCSV(statusAtendimento),
+      formatarCampoCSV(responsavel),
+      formatarCampoCSV(dataAtendimento),
+      formatarCampoCSV(obsAtendimento)
     ].join(',');
+    
     csv += linha + '\n';
   });
   
