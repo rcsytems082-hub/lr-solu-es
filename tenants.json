@@ -11,7 +11,7 @@
       "emailPassword": "EMAIL_PASSWORD",
       "dataCriacao": "2025-10-09T00:00:00.000Z",
       "dataExpiracao": "2026-10-09T00:00:00.000Z",
-      "limiteIndicacoes": null,
+      "limiteIndicacoes": -1,
       "features": {
         "formularioBasico": true,
         "whatsappEmail": true,
