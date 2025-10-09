@@ -414,6 +414,134 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .tabs-container {
+            background: white;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: #f1f5f9;
+            color: var(--azul-rc);
+        }
+
+        .tab-btn.active {
+            background: var(--azul-rc);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .select-filter {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #334155;
+            background: white;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logs-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .log-item {
+            padding: 20px;
+            border-left: 4px solid #e2e8f0;
+            margin-bottom: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .log-item:hover {
+            background: #f1f5f9;
+            transform: translateX(5px);
+        }
+
+        .log-item.COBRANCA_INICIADA {
+            border-left-color: var(--warning);
+        }
+
+        .log-item.PAGAMENTO_CRIADO {
+            border-left-color: var(--azul-rc);
+        }
+
+        .log-item.PAGAMENTO_CONFIRMADO {
+            border-left-color: var(--success);
+        }
+
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .log-acao {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #334155;
+        }
+
+        .log-timestamp {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .log-cliente {
+            display: inline-block;
+            background: var(--azul-rc);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .log-detalhes {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .log-empty {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
     </style>
 </head>
 <body>
@@ -447,14 +575,38 @@
             </div>
         </div>
 
-        <div class="actions-bar">
-            <button class="btn btn-primary" onclick="abrirModalNovo()">
-                ➕ Adicionar Novo Cliente
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="trocarAba('clientes')">
+                👥 Clientes
+            </button>
+            <button class="tab-btn" onclick="trocarAba('logs')">
+                📋 Logs do Sistema
             </button>
         </div>
 
-        <div class="tenants-grid" id="tenantsGrid">
-            <!-- Será preenchido via JavaScript -->
+        <div id="tabClientes" class="tab-content active">
+            <div class="actions-bar">
+                <button class="btn btn-primary" onclick="abrirModalNovo()">
+                    ➕ Adicionar Novo Cliente
+                </button>
+            </div>
+
+            <div class="tenants-grid" id="tenantsGrid">
+                <!-- Será preenchido via JavaScript -->
+            </div>
+        </div>
+
+        <div id="tabLogs" class="tab-content">
+            <div class="actions-bar">
+                <select id="filtroLogs" onchange="carregarLogs()" class="select-filter">
+                    <option value="">🔍 Todos os Clientes</option>
+                    <!-- Será preenchido via JavaScript -->
+                </select>
+            </div>
+
+            <div class="logs-container" id="logsContainer">
+                <!-- Será preenchido via JavaScript -->
+            </div>
         </div>
     </div>
 

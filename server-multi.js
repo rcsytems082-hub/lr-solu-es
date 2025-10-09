@@ -544,6 +544,23 @@ app.get("/api/dev/all-indicacoes", (req, res) => {
   res.json(indicacoes);
 });
 
+// API: Listar logs do sistema
+app.get("/api/dev/logs", (req, res) => {
+  const { tenantSlug } = req.query;
+  
+  let logs = logsDb.get("logs").value();
+  
+  // Filtrar por tenant se especificado
+  if (tenantSlug) {
+    logs = logs.filter(log => log.tenantSlug === tenantSlug);
+  }
+  
+  // Ordenar por data (mais recentes primeiro)
+  logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  
+  res.json(logs);
+});
+
 // API: Criar novo tenant
 app.post("/api/dev/tenant/criar", (req, res) => {
   try {

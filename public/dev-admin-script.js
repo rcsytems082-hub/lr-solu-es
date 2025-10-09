@@ -17,6 +17,7 @@ async function carregarDados() {
         
         atualizarEstatisticas();
         renderizarTenants();
+        popularFiltroLogs();
     } catch (error) {
         console.error('Erro ao carregar dados:', error);
     }
@@ -261,5 +262,97 @@ async function editarCobranca(tenantId, dataAtual, valorAtual) {
         }
     } catch (error) {
         alert('Erro ao atualizar cobrança');
+    }
+}
+
+function trocarAba(aba) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    
+    event.target.classList.add('active');
+    
+    if (aba === 'clientes') {
+        document.getElementById('tabClientes').classList.add('active');
+    } else if (aba === 'logs') {
+        document.getElementById('tabLogs').classList.add('active');
+        carregarLogs();
+    }
+}
+
+function popularFiltroLogs() {
+    const select = document.getElementById('filtroLogs');
+    const opcoesTenants = tenants.map(t => 
+        `<option value="${t.slug}">${t.nome}</option>`
+    ).join('');
+    
+    select.innerHTML = `
+        <option value="">🔍 Todos os Clientes</option>
+        ${opcoesTenants}
+    `;
+}
+
+async function carregarLogs() {
+    const filtro = document.getElementById('filtroLogs').value;
+    const container = document.getElementById('logsContainer');
+    
+    try {
+        const url = filtro ? `/api/dev/logs?tenantSlug=${filtro}` : '/api/dev/logs';
+        const response = await fetch(url);
+        const logs = await response.json();
+        
+        if (logs.length === 0) {
+            container.innerHTML = '<div class="log-empty">📋 Nenhum log encontrado</div>';
+            return;
+        }
+        
+        container.innerHTML = logs.map(log => {
+            const data = new Date(log.timestamp);
+            const dataFormatada = data.toLocaleString('pt-BR');
+            
+            let acaoTexto = '';
+            let detalhesHTML = '';
+            
+            if (log.acao === 'COBRANCA_INICIADA') {
+                acaoTexto = '⚠️ Cobrança Iniciada';
+                detalhesHTML = `
+                    Valor: R$ ${log.detalhes.valorMensal?.toFixed(2) || '0.00'}<br>
+                    Vencimento: ${new Date(log.detalhes.dataVencimento).toLocaleDateString('pt-BR')}
+                `;
+            } else if (log.acao === 'PAGAMENTO_CRIADO') {
+                acaoTexto = '💳 Pagamento PIX Criado';
+                detalhesHTML = `
+                    ID: ${log.detalhes.paymentId}<br>
+                    Valor: R$ ${log.detalhes.valor?.toFixed(2) || '0.00'}<br>
+                    Status: ${log.detalhes.status}
+                `;
+            } else if (log.acao === 'PAGAMENTO_CONFIRMADO') {
+                acaoTexto = '✅ Pagamento Confirmado';
+                detalhesHTML = `
+                    Valor Pago: R$ ${log.detalhes.valorPago?.toFixed(2) || '0.00'}<br>
+                    Nova Validade: ${new Date(log.detalhes.novaDataVencimento).toLocaleDateString('pt-BR')}
+                `;
+            } else {
+                acaoTexto = log.acao;
+                detalhesHTML = JSON.stringify(log.detalhes);
+            }
+            
+            const tenant = tenants.find(t => t.slug === log.tenantSlug);
+            const nomeCliente = tenant ? tenant.nome : log.tenantSlug;
+            
+            return `
+                <div class="log-item ${log.acao}">
+                    <div class="log-header">
+                        <div class="log-acao">${acaoTexto}</div>
+                        <div class="log-timestamp">${dataFormatada}</div>
+                    </div>
+                    <div class="log-cliente">${nomeCliente}</div>
+                    <div class="log-detalhes">${detalhesHTML}</div>
+                </div>
+            `;
+        }).join('');
+        
+    } catch (error) {
+        console.error('Erro ao carregar logs:', error);
+        container.innerHTML = '<div class="log-empty">❌ Erro ao carregar logs</div>';
     }
 }
