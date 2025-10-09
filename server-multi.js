@@ -84,11 +84,15 @@ function verificarStatusTenant(req, res, next) {
   const tenantSlug = req.query.tenant || "lr-solucoes";
   const tenant = getTenantBySlug(tenantSlug);
   
+  console.log(`[VERIFICAÇÃO] Tenant: ${tenantSlug}, Status: ${tenant ? tenant.status : 'NOT_FOUND'}`);
+  
   if (!tenant) {
+    console.log(`[REDIRECT] Tenant não encontrado, redirecionando...`);
     return res.redirect(`/blocked.html?tenant=${tenantSlug}&error=notfound`);
   }
   
   if (tenant.status !== "ativo") {
+    console.log(`[REDIRECT] Status não ativo (${tenant.status}), redirecionando para blocked.html...`);
     return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=${tenant.status}&valor=${tenant.valorMensal || 0}`);
   }
   
@@ -98,6 +102,7 @@ function verificarStatusTenant(req, res, next) {
   dataVencimento.setHours(0, 0, 0, 0);
   
   if (dataVencimento < hoje) {
+    console.log(`[REDIRECT] Data vencida, redirecionando...`);
     tenantsDb.get("tenants")
       .find({ id: tenant.id })
       .assign({ status: "inativo" })
@@ -106,6 +111,7 @@ function verificarStatusTenant(req, res, next) {
     return res.redirect(`/blocked.html?tenant=${tenantSlug}&status=vencido&valor=${tenant.valorMensal || 0}`);
   }
   
+  console.log(`[OK] Status ativo, continuando...`);
   next();
 }
 

@@ -6,6 +6,7 @@ const tenantsDb = low(adapter);
 tenantsDb.defaults({ tenants: [] }).write();
 
 function getTenantBySlug(slug) {
+  tenantsDb.read(); // Force reload from file
   return tenantsDb.get("tenants").find({ slug }).value();
 }
 
