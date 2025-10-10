@@ -1725,9 +1725,17 @@ function formatarMensagem(indicacao, tenant, host) {
   return mensagem;
 }
 
+// ========== ROTAS PERSONALIZADAS DOMÍNIO ==========
+
+// Rota personalizada para admin LR Soluções
+app.get('/admlr', (req, res) => {
+  res.redirect('/admin?tenant=lr-solucoes');
+});
+
 // Iniciar servidor
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Sistema Multi-Tenant rodando em http://0.0.0.0:${PORT}`);
   console.log(`👥 Tenants cadastrados: ${tenantsDb.get("tenants").value().length}`);
   console.log(`📊 Painel Desenvolvedor: /dev-admin`);
+  console.log(`🔗 Rota personalizada: /admlr → /admin?tenant=lr-solucoes`);
 });
