@@ -93,6 +93,75 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 - **URL Structure**: Tenant-specific URLs for forms and admin panels (e.g., `/?tenant=SLUG_CLIENTE`, `/admin?tenant=SLUG_CLIENTE`).
 - **Middleware**: For verifying account status, expiration dates, and plan-specific features.
 
+## Future Projects
+
+### Sistema de Gestão de Equipes LR Soluções (PLANEJADO)
+**Objetivo**: Sistema completo para controle e acompanhamento de equipes de campo em tempo real
+
+**Funcionalidades para EQUIPES (Funcionários):**
+- Login individual por equipe (Equipe 1, 2, 3...)
+- Registro diário de atividades:
+  - Local do serviço (endereço)
+  - Tipo de serviço (instalação, manutenção, etc.)
+  - Horário início/fim
+  - Materiais utilizados
+  - Fotos do serviço (antes/depois)
+  - Observações
+- Localização GPS automática em tempo real
+- Check-in/Check-out nos locais de serviço
+- Lista de tarefas do dia
+
+**Funcionalidades para GERENTE/DONO:**
+- Dashboard completo com:
+  - Mapa com localização de todas as equipes em tempo real
+  - Relatório de produtividade por equipe
+  - Horas trabalhadas por equipe
+  - Serviços concluídos vs pendentes
+  - Gráficos de desempenho
+- Relatórios:
+  - Diário (o que cada equipe fez hoje)
+  - Semanal (resumo da semana)
+  - Mensal (performance do mês)
+  - Export para Excel/PDF
+- Gestão de tarefas:
+  - Criar tarefas para equipes
+  - Acompanhar andamento em tempo real
+  - Aprovar/reprovar serviços
+- Notificações automáticas:
+  - Quando equipe finaliza serviço
+  - Quando tem atraso
+  - Alertas importantes
+
+**Recursos Extras:**
+- 📸 Galeria de fotos dos serviços realizados
+- 💰 Controle de materiais gastos por equipe
+- 📊 Ranking de equipes (gamificação)
+- 🔔 Notificações push no celular
+- 📱 Interface mobile-friendly (funciona perfeitamente no celular)
+- 🗓️ Calendário de serviços agendados
+- 🗺️ Integração com Google Maps para rotas
+
+**Arquitetura Planejada:**
+- Sistema Multi-Tenant (aproveitando estrutura atual)
+- Login hierárquico (Gerente → Supervisor → Equipes)
+- Banco de dados: PostgreSQL (para maior escalabilidade)
+- Frontend: React ou Vue.js para interface mais dinâmica
+- Mobile: Progressive Web App (PWA) para funcionar offline
+- Notificações: Firebase Cloud Messaging
+- Mapas: Google Maps API para localização em tempo real
+
+**Banco de Dados:**
+- Tabela de usuários (equipes + gerentes + supervisores)
+- Tabela de serviços (registros diários completos)
+- Tabela de localizações (histórico GPS)
+- Tabela de materiais (estoque e consumo)
+- Tabela de fotos (galeria organizada)
+- Tabela de tarefas (agendamento e controle)
+
+**Hosting Futuro:** Sistema planejado para ser hospedado em servidor local (XAMPP) no escritório, com abertura de portas para acesso público e redundância em VPS na nuvem.
+
+---
+
 ## External Dependencies
 - **Node.js**: Backend runtime environment.
 - **Express**: Web framework for Node.js.
