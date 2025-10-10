@@ -162,6 +162,54 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 
 ---
 
+### Servidor Próprio - Node.js (PLANEJADO FUTURO)
+**Objetivo**: Criar pacote completo de instalação para hospedar o sistema atual de indicações em servidor próprio no escritório
+
+**Motivação do Cliente**: 
+- Reduzir custos mensais de hospedagem
+- Ter controle total sobre a infraestrutura
+- Preparar para hospedar múltiplos clientes no futuro
+- Aprendizado e autonomia
+
+**O que será entregue**:
+- ✅ Sistema completo empacotado (todos os arquivos + dependências)
+- ✅ Script de instalação automática (npm install + configuração)
+- ✅ Documentação passo a passo detalhada
+- ✅ Configuração Node.js + PM2 (manter sistema sempre rodando)
+- ✅ Configuração Nginx (gerenciar domínios e SSL)
+- ✅ Instruções para configuração de roteador (abertura de portas 80/443)
+- ✅ Instruções para configurar DNS dinâmico ou IP fixo
+- ✅ Guia de configuração de domínio personalizado
+- ✅ Script de backup automático
+
+**Hardware Recomendado**:
+- Computador dedicado (sempre ligado 24/7)
+- Mínimo: 4GB RAM, processador dual-core
+- Sistema operacional: Windows Server ou Linux Ubuntu Server
+- Internet estável com boa velocidade de upload
+
+**Software Necessário**:
+- Node.js (substitui XAMPP - sistema usa Node.js, não PHP)
+- PM2 (process manager - mantém sistema rodando mesmo após reinicialização)
+- Nginx (reverse proxy - gerencia domínios e SSL)
+- Certbot (SSL gratuito via Let's Encrypt)
+
+**Custos Estimados**:
+- Computador: R$ 1.500-3.000 (uma vez)
+- Energia 24/7: ~R$ 50-100/mês
+- IP fixo (opcional): ~R$ 30-50/mês
+- **Total inicial**: ~R$ 1.500-3.000 + R$ 50-150/mês operacional
+
+**Comparação com Replit**:
+- Replit atual: $0/mês (créditos Core cobrem Reserved VM de $20)
+- Servidor próprio: Investimento inicial + custos operacionais
+- Vantagem Replit: Sem manutenção, SSL automático, sempre online
+- Vantagem Servidor Próprio: Controle total, escalabilidade ilimitada, hospedar múltiplos clientes
+
+**Status**: Aguardando solicitação do cliente para iniciar preparação
+
+---
+
 ## External Dependencies
 - **Node.js**: Backend runtime environment.
 - **Express**: Web framework for Node.js.
