@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial - Sistema de Gestão de Equipes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #F47B20, #FFD700);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header h2 {
+            font-size: 22px;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+        
+        .header .subtitle {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .intro {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #F47B20;
+        }
+        
+        .intro p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #F47B20, #FFD700);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .plan-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .plan-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        .plan-card.premium {
+            border-color: #FFD700;
+            background: linear-gradient(135deg, rgba(244, 123, 32, 0.05), rgba(255, 215, 0, 0.05));
+            position: relative;
+        }
+        
+        .plan-card.premium::before {
+            content: "⭐ RECOMENDADO";
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #FFD700;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .plan-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F47B20;
+        }
+        
+        .plan-header h3 {
+            font-size: 24px;
+            color: #F47B20;
+            margin-bottom: 8px;
+        }
+        
+        .plan-header .tagline {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .feature-list li.premium-feature::before {
+            content: "⭐";
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(244, 123, 32, 0.1), rgba(255, 215, 0, 0.1));
+            border-left: 5px solid #FFD700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .highlight-box h4 {
+            color: #F47B20;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .benefit-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #F47B20;
+        }
+        
+        .benefit-item h5 {
+            color: #F47B20;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .benefit-item p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #000, #333);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .cta-section h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .cta-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 3px solid #FFD700;
+            text-align: center;
+            color: #666;
+        }
+        
+        .footer p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .footer .contact {
+            font-weight: 600;
+            color: #F47B20;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        
+        @media print {
+            body { background: white; }
+            .container { max-width: 100%; padding: 15mm; }
+            .section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 PROPOSTA COMERCIAL</h1>
+            <h2>Sistema de Gestão de Equipes de Campo</h2>
+            <div class="subtitle">Solução completa para controle e produtividade</div>
+        </div>
+
+        <div class="intro">
+            <p><strong>Prezado(a) Gestor(a) da LR Soluções Elétricas,</strong></p>
+            <br>
+            <p>Apresentamos uma solução inovadora desenvolvida especialmente para empresas que trabalham com equipes externas. Nosso sistema permite controle total em tempo real de todas as atividades, localização das equipes, relatórios automáticos e muito mais.</p>
+            <br>
+            <p>Com esta ferramenta, você terá visão completa do que cada equipe está fazendo, onde está, quanto tempo levou em cada serviço e poderá tomar decisões baseadas em dados reais.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>🎯</span>
+                <span>O PROBLEMA QUE RESOLVEMOS</span>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h5>❌ Falta de Controle</h5>
+                    <p>Não saber onde as equipes estão ou o que estão fazendo em tempo real</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>❌ Comunicação Ineficiente</h5>
+                    <p>Perder tempo com ligações para saber status dos serviços</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>❌ Relatórios Manuais</h5>
+                    <p>Dificuldade em gerar relatórios de produtividade e custos</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>❌ Desperdício de Materiais</h5>
+                    <p>Falta de controle sobre materiais utilizados por equipe</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>📦</span>
+                <span>PLANOS DISPONÍVEIS</span>
+            </div>
+
+            <div class="plan-comparison">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>PLANO BÁSICO</h3>
+                        <p class="tagline">Essencial para começar</p>
+                    </div>
+                    <ul class="feature-list">
+                        <li><strong>Login por Equipe:</strong> Cada equipe tem seu acesso individual</li>
+                        <li><strong>Registro de Serviços:</strong> Cadastro de atividades diárias com horários</li>
+                        <li><strong>Upload de Fotos:</strong> Antes e depois de cada serviço</li>
+                        <li><strong>Dashboard do Gerente:</strong> Visão geral das operações</li>
+                        <li><strong>Relatórios Básicos:</strong> Diários e semanais em PDF</li>
+                        <li><strong>Lista de Tarefas:</strong> Agendar serviços para equipes</li>
+                        <li><strong>Controle de Materiais:</strong> Registro de materiais usados</li>
+                        <li><strong>Interface Mobile:</strong> Funciona perfeitamente no celular</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card premium">
+                    <div class="plan-header">
+                        <h3>PLANO PREMIUM</h3>
+                        <p class="tagline">Máxima eficiência e controle</p>
+                    </div>
+                    <ul class="feature-list">
+                        <li><strong>Tudo do Plano Básico +</strong></li>
+                        <li class="premium-feature"><strong>GPS em Tempo Real:</strong> Localização ao vivo de todas as equipes no mapa</li>
+                        <li class="premium-feature"><strong>Navegação Automática:</strong> Gerente adiciona endereço do serviço, técnico recebe botão para abrir Google Maps direto</li>
+                        <li class="premium-feature"><strong>Check-in/Check-out Automático:</strong> Sistema registra entrada/saída dos locais</li>
+                        <li class="premium-feature"><strong>Notificações Push:</strong> Alertas instantâneos no celular quando equipe finaliza ou atrasa</li>
+                        <li class="premium-feature"><strong>Relatórios Avançados:</strong> Mensais, personalizados, gráficos e exportação Excel</li>
+                        <li class="premium-feature"><strong>Ranking de Equipes:</strong> Gamificação com pontuação e medalhas</li>
+                        <li class="premium-feature"><strong>Modo Offline:</strong> Funciona sem internet e sincroniza depois</li>
+                        <li class="premium-feature"><strong>Galeria de Fotos:</strong> Arquivo completo organizado por serviço</li>
+                        <li class="premium-feature"><strong>Calendário Visual:</strong> Agenda mensal/semanal de todos os serviços</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>🗺️</span>
+                <span>DESTAQUE: NAVEGAÇÃO GPS INTELIGENTE (PREMIUM)</span>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Como Funciona:</h4>
+                <p><strong>1. GERENTE/RESPONSÁVEL:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Cria o serviço no sistema</li>
+                    <li>Clica em "Adicionar Localização"</li>
+                    <li>Digita o endereço ou marca no mapa</li>
+                    <li>Atribui para uma equipe</li>
+                </ul>
+                
+                <p style="margin-top: 15px;"><strong>2. TÉCNICO/EQUIPE:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Recebe notificação do novo serviço</li>
+                    <li>Abre a tarefa no celular</li>
+                    <li>Vê o endereço completo</li>
+                    <li>Clica no botão <strong>"🗺️ NAVEGAR"</strong></li>
+                    <li>Google Maps abre automaticamente com a rota traçada</li>
+                </ul>
+                
+                <p style="margin-top: 15px; padding: 12px; background: white; border-radius: 5px; border: 2px solid #4CAF50;">
+                    <strong>✅ RESULTADO:</strong> Zero perda de tempo procurando endereço, equipe chega mais rápido, mais serviços por dia!
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>✨</span>
+                <span>BENEFÍCIOS PARA SUA EMPRESA</span>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h5>📊 Controle Total</h5>
+                    <p>Saiba exatamente o que cada equipe está fazendo a qualquer momento</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>⏱️ Economia de Tempo</h5>
+                    <p>Pare de ligar para equipes perguntando status - veja tudo no painel</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>💰 Redução de Custos</h5>
+                    <p>Controle materiais, horas extras e desperdícios</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>📈 Mais Produtividade</h5>
+                    <p>Equipes organizadas atendem mais clientes por dia</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>🎯 Decisões Inteligentes</h5>
+                    <p>Relatórios reais para decisões estratégicas baseadas em dados</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>🏆 Vantagem Competitiva</h5>
+                    <p>Tecnologia profissional que poucos concorrentes possuem</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>📱 Mobilidade Total</h5>
+                    <p>Sistema funciona perfeitamente em qualquer celular ou tablet</p>
+                </div>
+                <div class="benefit-item">
+                    <h5>🔐 Segurança</h5>
+                    <p>Dados protegidos com backup automático diário</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span>🎬</span>
+                <span>COMO COMEÇAR</span>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; margin-top: 20px;">
+                <h4 style="color: #F47B20; margin-bottom: 20px; font-size: 18px;">Processo Simples em 3 Etapas:</h4>
+                
+                <div style="display: grid; gap: 20px;">
+                    <div style="display: flex; gap: 15px; align-items: start;">
+                        <div style="background: #F47B20; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">1</div>
+                        <div>
+                            <h5 style="color: #000; margin-bottom: 8px;">Escolha seu Plano</h5>
+                            <p style="color: #666;">Básico para começar ou Premium para máxima eficiência</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; align-items: start;">
+                        <div style="background: #F47B20; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">2</div>
+                        <div>
+                            <h5 style="color: #000; margin-bottom: 8px;">Configuração</h5>
+                            <p style="color: #666;">Criamos as equipes, configuramos tudo e treinamos sua equipe</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; align-items: start;">
+                        <div style="background: #F47B20; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">3</div>
+                        <div>
+                            <h5 style="color: #000; margin-bottom: 8px;">Comece a Usar</h5>
+                            <p style="color: #666;">Em poucos dias, sistema 100% operacional e sua equipe produzindo mais!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>🚀 Pronto para Transformar sua Gestão?</h3>
+            <p>Entre em contato conosco para agendar uma demonstração personalizada.<br>Vamos mostrar o sistema funcionando e tirar todas as suas dúvidas!</p>
+            <p style="margin-top: 20px; font-size: 18px;"><strong>Investimento adaptado ao seu negócio.</strong></p>
+        </div>
+
+        <div class="footer">
+            <p><strong>Proposta elaborada por RC Systems</strong></p>
+            <p>Desenvolvimento de Soluções Tecnológicas para Gestão Empresarial</p>
+            <p class="contact">📧 Contato disponível mediante solicitação</p>
+            <p style="margin-top: 20px; font-size: 12px; color: #999;">Este documento é confidencial e destinado exclusivamente à LR Soluções Elétricas</p>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
