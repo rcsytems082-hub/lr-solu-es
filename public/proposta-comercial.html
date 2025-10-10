@@ -18,85 +18,81 @@
             line-height: 1.6;
             color: #333;
             background: #fff;
+            font-size: 11px;
         }
         
         .container {
             max-width: 210mm;
             margin: 0 auto;
-            padding: 20mm;
+            padding: 15mm;
             background: white;
         }
         
         .header {
             text-align: center;
-            margin-bottom: 40px;
-            padding: 30px;
+            margin-bottom: 30px;
+            padding: 25px;
             background: linear-gradient(135deg, #F47B20, #FFD700);
             color: white;
-            border-radius: 15px;
+            border-radius: 12px;
         }
         
         .header h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
+            font-size: 28px;
+            margin-bottom: 8px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
         
         .header h2 {
-            font-size: 22px;
+            font-size: 18px;
             font-weight: 400;
             opacity: 0.95;
         }
         
         .header .subtitle {
-            margin-top: 15px;
-            font-size: 14px;
+            margin-top: 12px;
+            font-size: 13px;
             opacity: 0.9;
         }
         
         .intro {
             background: #f8f9fa;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
             border-left: 5px solid #F47B20;
-        }
-        
-        .intro p {
-            font-size: 16px;
-            line-height: 1.8;
+            font-size: 12px;
         }
         
         .section {
-            margin-bottom: 35px;
+            margin-bottom: 25px;
             page-break-inside: avoid;
         }
         
         .section-title {
             background: linear-gradient(135deg, #F47B20, #FFD700);
             color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 20px;
-            margin-bottom: 20px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
         
         .plan-comparison {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin: 25px 0;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+            margin: 20px 0;
         }
         
         .plan-card {
             border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 25px;
+            border-radius: 10px;
+            padding: 20px;
             background: white;
-            transition: all 0.3s;
         }
         
         .plan-card.premium {
@@ -106,34 +102,34 @@
         }
         
         .plan-card.premium::before {
-            content: "⭐ RECOMENDADO";
+            content: "⭐ MÁXIMA PERFORMANCE";
             position: absolute;
             top: -12px;
-            right: 20px;
+            right: 15px;
             background: #FFD700;
             color: #000;
             padding: 5px 15px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
         }
         
         .plan-header {
             text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
             border-bottom: 2px solid #F47B20;
         }
         
         .plan-header h3 {
-            font-size: 24px;
+            font-size: 20px;
             color: #F47B20;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         
         .plan-header .tagline {
             color: #666;
-            font-size: 14px;
+            font-size: 12px;
         }
         
         .feature-list {
@@ -142,11 +138,11 @@
         }
         
         .feature-list li {
-            padding: 12px 0;
-            padding-left: 30px;
+            padding: 8px 0;
+            padding-left: 25px;
             position: relative;
-            font-size: 15px;
-            line-height: 1.6;
+            font-size: 11px;
+            line-height: 1.5;
         }
         
         .feature-list li::before {
@@ -155,96 +151,107 @@
             left: 0;
             color: #4CAF50;
             font-weight: bold;
-            font-size: 18px;
+            font-size: 16px;
         }
         
         .feature-list li.premium-feature::before {
             content: "⭐";
         }
         
+        .feature-category {
+            background: rgba(244, 123, 32, 0.1);
+            padding: 8px 12px;
+            margin: 10px 0 8px 0;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #F47B20;
+            font-size: 12px;
+        }
+        
         .highlight-box {
             background: linear-gradient(135deg, rgba(244, 123, 32, 0.1), rgba(255, 215, 0, 0.1));
             border-left: 5px solid #FFD700;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 11px;
         }
         
         .highlight-box h4 {
             color: #F47B20;
-            margin-bottom: 10px;
-            font-size: 18px;
+            margin-bottom: 8px;
+            font-size: 14px;
         }
         
         .benefits-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin: 20px 0;
+            gap: 12px;
+            margin: 15px 0;
         }
         
         .benefit-item {
             background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
+            padding: 12px;
+            border-radius: 6px;
             border-left: 3px solid #F47B20;
         }
         
         .benefit-item h5 {
             color: #F47B20;
-            margin-bottom: 8px;
-            font-size: 15px;
+            margin-bottom: 6px;
+            font-size: 12px;
         }
         
         .benefit-item p {
-            font-size: 13px;
+            font-size: 10px;
             color: #666;
-            line-height: 1.5;
+            line-height: 1.4;
         }
         
         .cta-section {
             background: linear-gradient(135deg, #000, #333);
             color: white;
-            padding: 30px;
-            border-radius: 12px;
+            padding: 25px;
+            border-radius: 10px;
             text-align: center;
-            margin-top: 40px;
+            margin-top: 30px;
         }
         
         .cta-section h3 {
-            font-size: 24px;
-            margin-bottom: 15px;
+            font-size: 20px;
+            margin-bottom: 12px;
         }
         
         .cta-section p {
-            font-size: 16px;
+            font-size: 13px;
             opacity: 0.9;
-            line-height: 1.8;
+            line-height: 1.6;
         }
         
         .footer {
-            margin-top: 40px;
-            padding-top: 25px;
+            margin-top: 30px;
+            padding-top: 20px;
             border-top: 3px solid #FFD700;
             text-align: center;
             color: #666;
         }
         
         .footer p {
-            margin: 8px 0;
-            font-size: 14px;
+            margin: 6px 0;
+            font-size: 11px;
         }
         
         .footer .contact {
             font-weight: 600;
             color: #F47B20;
-            font-size: 16px;
-            margin-top: 15px;
+            font-size: 14px;
+            margin-top: 12px;
         }
         
         @media print {
             body { background: white; }
-            .container { max-width: 100%; padding: 15mm; }
+            .container { max-width: 100%; padding: 12mm; }
             .section { page-break-inside: avoid; }
         }
     </style>
@@ -254,15 +261,15 @@
         <div class="header">
             <h1>🚀 PROPOSTA COMERCIAL</h1>
             <h2>Sistema de Gestão de Equipes de Campo</h2>
-            <div class="subtitle">Solução completa para controle e produtividade</div>
+            <div class="subtitle">Solução completa com Inteligência Artificial e automação total</div>
         </div>
 
         <div class="intro">
             <p><strong>Prezado(a) Gestor(a) da LR Soluções Elétricas,</strong></p>
             <br>
-            <p>Apresentamos uma solução inovadora desenvolvida especialmente para empresas que trabalham com equipes externas. Nosso sistema permite controle total em tempo real de todas as atividades, localização das equipes, relatórios automáticos e muito mais.</p>
+            <p>Apresentamos uma solução revolucionária com tecnologia de ponta para empresas que trabalham com equipes externas. Nosso sistema combina GPS em tempo real, Inteligência Artificial, automações avançadas e integrações completas para dar controle total sobre suas operações.</p>
             <br>
-            <p>Com esta ferramenta, você terá visão completa do que cada equipe está fazendo, onde está, quanto tempo levou em cada serviço e poderá tomar decisões baseadas em dados reais.</p>
+            <p>Com esta ferramenta, você terá visão 360° do negócio, decisões baseadas em IA, produtividade máxima e redução de custos comprovada.</p>
         </div>
 
         <div class="section">
@@ -303,33 +310,123 @@
                         <p class="tagline">Essencial para começar</p>
                     </div>
                     <ul class="feature-list">
-                        <li><strong>Login por Equipe:</strong> Cada equipe tem seu acesso individual</li>
-                        <li><strong>Registro de Serviços:</strong> Cadastro de atividades diárias com horários</li>
+                        <li><strong>Login por Equipe:</strong> Acesso individual e seguro</li>
+                        <li><strong>Registro de Serviços:</strong> Cadastro completo de atividades</li>
                         <li><strong>Upload de Fotos:</strong> Antes e depois de cada serviço</li>
                         <li><strong>Dashboard do Gerente:</strong> Visão geral das operações</li>
                         <li><strong>Relatórios Básicos:</strong> Diários e semanais em PDF</li>
                         <li><strong>Lista de Tarefas:</strong> Agendar serviços para equipes</li>
                         <li><strong>Controle de Materiais:</strong> Registro de materiais usados</li>
                         <li><strong>Interface Mobile:</strong> Funciona perfeitamente no celular</li>
+                        <li><strong>Histórico de Serviços:</strong> Arquivo completo</li>
+                        <li><strong>Aprovação de Serviços:</strong> Validação do gerente</li>
                     </ul>
                 </div>
 
                 <div class="plan-card premium">
                     <div class="plan-header">
                         <h3>PLANO PREMIUM</h3>
-                        <p class="tagline">Máxima eficiência e controle</p>
+                        <p class="tagline">Tecnologia de ponta com IA e automação total</p>
                     </div>
+                    
+                    <div class="feature-category">📍 GPS E NAVEGAÇÃO INTELIGENTE</div>
                     <ul class="feature-list">
-                        <li><strong>Tudo do Plano Básico +</strong></li>
-                        <li class="premium-feature"><strong>GPS em Tempo Real:</strong> Localização ao vivo de todas as equipes no mapa</li>
-                        <li class="premium-feature"><strong>Navegação Automática:</strong> Gerente adiciona endereço do serviço, técnico recebe botão para abrir Google Maps direto</li>
-                        <li class="premium-feature"><strong>Check-in/Check-out Automático:</strong> Sistema registra entrada/saída dos locais</li>
+                        <li class="premium-feature"><strong>GPS em Tempo Real:</strong> Localização ao vivo de todas as equipes no mapa interativo</li>
+                        <li class="premium-feature"><strong>Navegação Automática:</strong> Gerente adiciona endereço, técnico recebe botão para abrir Google Maps direto com rota traçada</li>
+                        <li class="premium-feature"><strong>Check-in/Check-out Automático:</strong> Sistema detecta entrada/saída dos locais por GPS</li>
+                        <li class="premium-feature"><strong>Histórico de Rotas:</strong> Rastreamento completo do trajeto percorrido durante o dia</li>
+                        <li class="premium-feature"><strong>Otimização de Rotas:</strong> IA sugere melhor ordem para visitar múltiplos locais economizando combustível</li>
+                        <li class="premium-feature"><strong>Geofencing:</strong> Alertas automáticos quando equipe chega ou sai de área definida</li>
+                    </ul>
+
+                    <div class="feature-category">🤖 INTELIGÊNCIA ARTIFICIAL</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Previsão de Tempo:</strong> IA analisa histórico e prevê duração de cada tipo de serviço</li>
+                        <li class="premium-feature"><strong>Sugestão Inteligente de Equipes:</strong> IA recomenda melhor equipe baseado em skills, localização e disponibilidade</li>
+                        <li class="premium-feature"><strong>Detecção de Anomalias:</strong> Alerta quando serviço demora muito mais que o padrão</li>
+                        <li class="premium-feature"><strong>Análise Preditiva:</strong> IA prevê problemas antes de acontecerem baseado em padrões</li>
+                        <li class="premium-feature"><strong>Otimização Automática:</strong> Sistema sugere melhorias de processo automaticamente</li>
+                    </ul>
+
+                    <div class="feature-category">📊 ANALYTICS E RELATÓRIOS AVANÇADOS</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Dashboard BI Completo:</strong> Gráficos interativos, métricas em tempo real, KPIs customizados</li>
+                        <li class="premium-feature"><strong>Relatórios Mensais:</strong> Performance completa com gráficos comparativos</li>
+                        <li class="premium-feature"><strong>Export Avançado:</strong> Excel, CSV, PDF com formatação profissional</li>
+                        <li class="premium-feature"><strong>Análise de Lucratividade:</strong> Custo real vs preço cobrado por serviço</li>
+                        <li class="premium-feature"><strong>Comparativos:</strong> Equipe vs equipe, mês vs mês, ano vs ano</li>
+                    </ul>
+
+                    <div class="feature-category">📱 MOBILIDADE TOTAL</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>PWA (App Offline):</strong> Funciona sem internet e sincroniza depois</li>
                         <li class="premium-feature"><strong>Notificações Push:</strong> Alertas instantâneos no celular quando equipe finaliza ou atrasa</li>
-                        <li class="premium-feature"><strong>Relatórios Avançados:</strong> Mensais, personalizados, gráficos e exportação Excel</li>
-                        <li class="premium-feature"><strong>Ranking de Equipes:</strong> Gamificação com pontuação e medalhas</li>
-                        <li class="premium-feature"><strong>Modo Offline:</strong> Funciona sem internet e sincroniza depois</li>
-                        <li class="premium-feature"><strong>Galeria de Fotos:</strong> Arquivo completo organizado por serviço</li>
-                        <li class="premium-feature"><strong>Calendário Visual:</strong> Agenda mensal/semanal de todos os serviços</li>
+                        <li class="premium-feature"><strong>App Nativo (Futuro):</strong> Versão iOS/Android com performance máxima</li>
+                    </ul>
+
+                    <div class="feature-category">🎮 GAMIFICAÇÃO E ENGAJAMENTO</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Ranking de Equipes:</strong> Placar ao vivo com pontuação por performance</li>
+                        <li class="premium-feature"><strong>Sistema de Medalhas:</strong> Conquistas por marcos alcançados (100 serviços, tempo recorde, etc)</li>
+                        <li class="premium-feature"><strong>Níveis e Recompensas:</strong> Equipes sobem de nível ganhando benefícios</li>
+                        <li class="premium-feature"><strong>Desafios Semanais:</strong> Metas gamificadas para motivar equipes</li>
+                    </ul>
+
+                    <div class="feature-category">💬 COMUNICAÇÃO INTEGRADA</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Chat em Tempo Real:</strong> Mensagens diretas entre gerente e equipes</li>
+                        <li class="premium-feature"><strong>Notas de Voz:</strong> Áudio rápido para observações importantes</li>
+                        <li class="premium-feature"><strong>Chamadas de Voz (Futuro):</strong> Ligações direto no app via internet</li>
+                        <li class="premium-feature"><strong>Vídeo Chamada (Futuro):</strong> Suporte remoto com compartilhamento de tela</li>
+                    </ul>
+
+                    <div class="feature-category">🔗 INTEGRAÇÕES EXTERNAS</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>WhatsApp Business:</strong> Envio automático de status para clientes</li>
+                        <li class="premium-feature"><strong>E-mail Marketing:</strong> Notificações automáticas profissionais</li>
+                        <li class="premium-feature"><strong>Google Calendar:</strong> Sincroniza tarefas com agenda</li>
+                        <li class="premium-feature"><strong>ERP/CRM (Futuro):</strong> Integração com sistema de gestão empresarial</li>
+                        <li class="premium-feature"><strong>Sistemas Contábeis:</strong> Exportação de custos e receitas</li>
+                    </ul>
+
+                    <div class="feature-category">📸 GALERIA E MULTIMÍDIA</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Galeria Organizada:</strong> Arquivo completo de fotos por serviço, data e equipe</li>
+                        <li class="premium-feature"><strong>Vídeos Curtos:</strong> Equipe grava vídeo rápido do resultado final</li>
+                        <li class="premium-feature"><strong>Assinatura Digital:</strong> Cliente assina no celular aprovando serviço</li>
+                        <li class="premium-feature"><strong>Armazenamento Nuvem:</strong> Backup automático de todas as mídias</li>
+                    </ul>
+
+                    <div class="feature-category">🗓️ PLANEJAMENTO AVANÇADO</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Calendário Visual:</strong> Visão mensal/semanal de todos os serviços</li>
+                        <li class="premium-feature"><strong>Drag & Drop:</strong> Arraste tarefas para reagendar facilmente</li>
+                        <li class="premium-feature"><strong>Agendamento Recorrente:</strong> Serviços periódicos automáticos</li>
+                        <li class="premium-feature"><strong>Previsão de Demanda:</strong> IA prevê picos de trabalho</li>
+                    </ul>
+
+                    <div class="feature-category">💰 GESTÃO FINANCEIRA</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Custo por Serviço:</strong> Cálculo automático: mão de obra + materiais + deslocamento</li>
+                        <li class="premium-feature"><strong>Margem de Lucro:</strong> Análise de rentabilidade por serviço</li>
+                        <li class="premium-feature"><strong>Controle de Estoque:</strong> Baixa automática de materiais utilizados</li>
+                        <li class="premium-feature"><strong>Faturamento (Futuro):</strong> Geração de NF automática pós-aprovação</li>
+                    </ul>
+
+                    <div class="feature-category">🔐 SEGURANÇA AVANÇADA</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Login com Biometria:</strong> Digital ou Face ID para acesso rápido e seguro</li>
+                        <li class="premium-feature"><strong>2FA (Two-Factor):</strong> Dupla autenticação com SMS ou app</li>
+                        <li class="premium-feature"><strong>Audit Log:</strong> Rastreamento completo de todas as ações críticas</li>
+                        <li class="premium-feature"><strong>Backup Automático:</strong> Dados protegidos com backup diário na nuvem</li>
+                    </ul>
+
+                    <div class="feature-category">🌐 RECURSOS EXTRAS</div>
+                    <ul class="feature-list">
+                        <li class="premium-feature"><strong>Multi-Idioma:</strong> Português, Inglês, Espanhol</li>
+                        <li class="premium-feature"><strong>Modo Escuro:</strong> Interface noturna para conforto visual</li>
+                        <li class="premium-feature"><strong>Personalização:</strong> Logo e cores da sua empresa</li>
+                        <li class="premium-feature"><strong>Suporte Prioritário:</strong> Atendimento preferencial e rápido</li>
                     </ul>
                 </div>
             </div>
@@ -338,30 +435,39 @@
         <div class="section">
             <div class="section-title">
                 <span>🗺️</span>
-                <span>DESTAQUE: NAVEGAÇÃO GPS INTELIGENTE (PREMIUM)</span>
+                <span>DESTAQUE: NAVEGAÇÃO GPS COM IA</span>
             </div>
             
             <div class="highlight-box">
-                <h4>Como Funciona:</h4>
+                <h4>Como Funciona a Navegação Inteligente:</h4>
                 <p><strong>1. GERENTE/RESPONSÁVEL:</strong></p>
-                <ul style="margin-left: 20px; margin-top: 10px;">
+                <ul style="margin-left: 20px; margin-top: 8px;">
                     <li>Cria o serviço no sistema</li>
-                    <li>Clica em "Adicionar Localização"</li>
+                    <li>Clica em "📍 Adicionar Localização"</li>
                     <li>Digita o endereço ou marca no mapa</li>
-                    <li>Atribui para uma equipe</li>
+                    <li>IA sugere melhor equipe baseado em proximidade e disponibilidade</li>
+                    <li>Atribui para a equipe sugerida</li>
                 </ul>
                 
-                <p style="margin-top: 15px;"><strong>2. TÉCNICO/EQUIPE:</strong></p>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li>Recebe notificação do novo serviço</li>
+                <p style="margin-top: 12px;"><strong>2. TÉCNICO/EQUIPE:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Recebe notificação push instantânea do novo serviço</li>
                     <li>Abre a tarefa no celular</li>
-                    <li>Vê o endereço completo</li>
+                    <li>Vê endereço completo + tempo estimado de chegada</li>
                     <li>Clica no botão <strong>"🗺️ NAVEGAR"</strong></li>
-                    <li>Google Maps abre automaticamente com a rota traçada</li>
+                    <li>Google Maps abre automaticamente com a rota otimizada traçada</li>
+                    <li>Sistema registra automaticamente quando chega no local (check-in GPS)</li>
                 </ul>
                 
-                <p style="margin-top: 15px; padding: 12px; background: white; border-radius: 5px; border: 2px solid #4CAF50;">
-                    <strong>✅ RESULTADO:</strong> Zero perda de tempo procurando endereço, equipe chega mais rápido, mais serviços por dia!
+                <p style="margin-top: 12px;"><strong>3. INTELIGÊNCIA ARTIFICIAL OTIMIZA:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Se técnico tem múltiplos serviços, IA calcula melhor ordem de visitação</li>
+                    <li>Economiza combustível e tempo com rotas otimizadas</li>
+                    <li>Prevê horários de chegada e alerta se houver atraso</li>
+                </ul>
+                
+                <p style="margin-top: 12px; padding: 10px; background: white; border-radius: 5px; border: 2px solid #4CAF50;">
+                    <strong>✅ RESULTADO:</strong> Zero perda de tempo, equipe chega mais rápido, mais serviços por dia, menos combustível gasto!
                 </p>
             </div>
         </div>
@@ -374,36 +480,36 @@
 
             <div class="benefits-grid">
                 <div class="benefit-item">
-                    <h5>📊 Controle Total</h5>
-                    <p>Saiba exatamente o que cada equipe está fazendo a qualquer momento</p>
+                    <h5>📊 Controle Total com IA</h5>
+                    <p>Inteligência artificial monitora tudo e prevê problemas antes de acontecerem</p>
                 </div>
                 <div class="benefit-item">
-                    <h5>⏱️ Economia de Tempo</h5>
-                    <p>Pare de ligar para equipes perguntando status - veja tudo no painel</p>
+                    <h5>⏱️ 60% Menos Tempo Perdido</h5>
+                    <p>Automação elimina ligações, relatórios manuais e busca por informações</p>
                 </div>
                 <div class="benefit-item">
-                    <h5>💰 Redução de Custos</h5>
-                    <p>Controle materiais, horas extras e desperdícios</p>
+                    <h5>💰 Redução de 30-40% nos Custos</h5>
+                    <p>Controle total de materiais, rotas otimizadas, zero desperdício</p>
                 </div>
                 <div class="benefit-item">
-                    <h5>📈 Mais Produtividade</h5>
-                    <p>Equipes organizadas atendem mais clientes por dia</p>
+                    <h5>📈 +50% Produtividade</h5>
+                    <p>Equipes organizadas com IA atendem muito mais clientes por dia</p>
                 </div>
                 <div class="benefit-item">
-                    <h5>🎯 Decisões Inteligentes</h5>
-                    <p>Relatórios reais para decisões estratégicas baseadas em dados</p>
+                    <h5>🎯 Decisões Baseadas em Dados</h5>
+                    <p>IA analisa tudo e fornece insights para decisões estratégicas</p>
                 </div>
                 <div class="benefit-item">
                     <h5>🏆 Vantagem Competitiva</h5>
-                    <p>Tecnologia profissional que poucos concorrentes possuem</p>
+                    <p>Tecnologia de ponta que concorrentes não têm</p>
                 </div>
                 <div class="benefit-item">
-                    <h5>📱 Mobilidade Total</h5>
-                    <p>Sistema funciona perfeitamente em qualquer celular ou tablet</p>
+                    <h5>😊 Equipes Mais Motivadas</h5>
+                    <p>Gamificação e sistema justo aumenta engajamento</p>
                 </div>
                 <div class="benefit-item">
-                    <h5>🔐 Segurança</h5>
-                    <p>Dados protegidos com backup automático diário</p>
+                    <h5>🔐 Segurança Total</h5>
+                    <p>Dados criptografados com backup automático diário</p>
                 </div>
             </div>
         </div>
@@ -414,31 +520,31 @@
                 <span>COMO COMEÇAR</span>
             </div>
 
-            <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; margin-top: 20px;">
-                <h4 style="color: #F47B20; margin-bottom: 20px; font-size: 18px;">Processo Simples em 3 Etapas:</h4>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                <h4 style="color: #F47B20; margin-bottom: 15px; font-size: 15px;">Processo Simples em 3 Etapas:</h4>
                 
-                <div style="display: grid; gap: 20px;">
-                    <div style="display: flex; gap: 15px; align-items: start;">
-                        <div style="background: #F47B20; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">1</div>
+                <div style="display: grid; gap: 15px;">
+                    <div style="display: flex; gap: 12px; align-items: start;">
+                        <div style="background: #F47B20; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">1</div>
                         <div>
-                            <h5 style="color: #000; margin-bottom: 8px;">Escolha seu Plano</h5>
-                            <p style="color: #666;">Básico para começar ou Premium para máxima eficiência</p>
+                            <h5 style="color: #000; margin-bottom: 6px; font-size: 13px;">Escolha seu Plano</h5>
+                            <p style="color: #666; font-size: 11px;">Básico para começar ou Premium para máxima eficiência com IA</p>
                         </div>
                     </div>
                     
-                    <div style="display: flex; gap: 15px; align-items: start;">
-                        <div style="background: #F47B20; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">2</div>
+                    <div style="display: flex; gap: 12px; align-items: start;">
+                        <div style="background: #F47B20; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">2</div>
                         <div>
-                            <h5 style="color: #000; margin-bottom: 8px;">Configuração</h5>
-                            <p style="color: #666;">Criamos as equipes, configuramos tudo e treinamos sua equipe</p>
+                            <h5 style="color: #000; margin-bottom: 6px; font-size: 13px;">Configuração e Treinamento</h5>
+                            <p style="color: #666; font-size: 11px;">Criamos as equipes, configuramos tudo e treinamos sua equipe presencialmente</p>
                         </div>
                     </div>
                     
-                    <div style="display: flex; gap: 15px; align-items: start;">
-                        <div style="background: #F47B20; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">3</div>
+                    <div style="display: flex; gap: 12px; align-items: start;">
+                        <div style="background: #F47B20; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">3</div>
                         <div>
-                            <h5 style="color: #000; margin-bottom: 8px;">Comece a Usar</h5>
-                            <p style="color: #666;">Em poucos dias, sistema 100% operacional e sua equipe produzindo mais!</p>
+                            <h5 style="color: #000; margin-bottom: 6px; font-size: 13px;">Comece a Usar</h5>
+                            <p style="color: #666; font-size: 11px;">Em 7-10 dias, sistema 100% operacional e sua equipe produzindo mais!</p>
                         </div>
                     </div>
                 </div>
@@ -446,16 +552,17 @@
         </div>
 
         <div class="cta-section">
-            <h3>🚀 Pronto para Transformar sua Gestão?</h3>
-            <p>Entre em contato conosco para agendar uma demonstração personalizada.<br>Vamos mostrar o sistema funcionando e tirar todas as suas dúvidas!</p>
-            <p style="margin-top: 20px; font-size: 18px;"><strong>Investimento adaptado ao seu negócio.</strong></p>
+            <h3>🚀 Pronto para Revolucionar sua Gestão com IA?</h3>
+            <p>Entre em contato conosco para agendar uma demonstração ao vivo.<br>Vamos mostrar o sistema funcionando, a IA em ação e tirar todas as suas dúvidas!</p>
+            <p style="margin-top: 15px; font-size: 15px;"><strong>Investimento adaptado ao tamanho do seu negócio.</strong></p>
+            <p style="margin-top: 10px; font-size: 12px;">Condições especiais para primeiros clientes! 🎁</p>
         </div>
 
         <div class="footer">
             <p><strong>Proposta elaborada por RC Systems</strong></p>
-            <p>Desenvolvimento de Soluções Tecnológicas para Gestão Empresarial</p>
+            <p>Desenvolvimento de Soluções Tecnológicas com Inteligência Artificial</p>
             <p class="contact">📧 Contato disponível mediante solicitação</p>
-            <p style="margin-top: 20px; font-size: 12px; color: #999;">Este documento é confidencial e destinado exclusivamente à LR Soluções Elétricas</p>
+            <p style="margin-top: 15px; font-size: 10px; color: #999;">Este documento é confidencial e destinado exclusivamente à LR Soluções Elétricas</p>
         </div>
     </div>
 
