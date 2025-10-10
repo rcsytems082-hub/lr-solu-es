@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo - Servidor LR Soluções</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .toc h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .toc a:hover {
+            color: #764ba2;
+            padding-left: 10px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            scroll-margin-top: 20px;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section h3 {
+            color: #2a5298;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success strong {
+            color: #155724;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info strong {
+            color: #0c5460;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .code-block .comment {
+            color: #6c757d;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .step-title {
+            display: inline-block;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .diagram {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            font-family: monospace;
+            line-height: 2;
+        }
+
+        .requirements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .requirement-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .requirement-card h4 {
+            color: #1e3c72;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .command {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        .screenshot-placeholder {
+            background: #f8f9fa;
+            border: 3px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 60px;
+            text-align: center;
+            margin: 20px 0;
+            color: #6c757d;
+            font-size: 1.1em;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox {
+            width: 25px;
+            height: 25px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .print-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+
+        .print-button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Guia Completo de Instalação</h1>
+            <p>Servidor LR Soluções Elétricas</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Armazenamento Local + Hospedagem Web</p>
+        </div>
+
+        <div class="content">
+            <button class="print-button" onclick="window.print()">🖨️ Imprimir este Guia</button>
+
+            <div class="toc">
+                <h2>📋 Índice</h2>
+                <ul>
+                    <li><a href="#introducao">1. Introdução e Visão Geral</a></li>
+                    <li><a href="#requisitos">2. Requisitos de Hardware e Software</a></li>
+                    <li><a href="#downloads">3. Downloads Necessários</a></li>
+                    <li><a href="#ubuntu">4. Instalação do Ubuntu Server</a></li>
+                    <li><a href="#configuracao-inicial">5. Configuração Inicial do Servidor</a></li>
+                    <li><a href="#nextcloud">6. Instalação do Nextcloud (Arquivos Locais)</a></li>
+                    <li><a href="#nodejs">7. Instalação do Node.js e Ferramentas</a></li>
+                    <li><a href="#sistema">8. Instalação do Sistema de Indicações</a></li>
+                    <li><a href="#nginx">9. Configuração do Nginx</a></li>
+                    <li><a href="#roteador">10. Configuração do Roteador</a></li>
+                    <li><a href="#dominio">11. Configuração do Domínio</a></li>
+                    <li><a href="#ssl">12. Configuração de SSL (HTTPS)</a></li>
+                    <li><a href="#manutencao">13. Manutenção e Backups</a></li>
+                    <li><a href="#troubleshooting">14. Resolução de Problemas</a></li>
+                </ul>
+            </div>
+
+            <!-- SEÇÃO 1: INTRODUÇÃO -->
+            <div class="section" id="introducao">
+                <h2>1. Introdução e Visão Geral</h2>
+                
+                <div class="info">
+                    <strong>📌 Objetivo deste Guia</strong>
+                    Este guia vai te ensinar, passo a passo, como transformar o servidor Dell da LR Soluções em um servidor profissional com duas funções:
+                    <ul style="margin-top: 10px;">
+                        <li>📁 <strong>Nextcloud</strong>: Armazenamento de arquivos APENAS na rede local (seguro)</li>
+                        <li>🌐 <strong>Hospedagem Web</strong>: Sistema de Indicações acessível pela internet</li>
+                    </ul>
+                </div>
+
+                <h3>🎯 Arquitetura Final do Servidor</h3>
+                <div class="diagram">
+                    <pre>
+╔═══════════════════════════════════════════════════════════╗
+║          SERVIDOR DELL - LR SOLUÇÕES ELÉTRICAS            ║
+║                Ubuntu Server 22.04 LTS                    ║
+╠═══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  📁 NEXTCLOUD (Arquivos)        🌐 APLICAÇÕES WEB         ║
+║  ├─ Vendas/                     ├─ Sistema de Indicações ║
+║  ├─ Projetos/                   ├─ Gestão de Equipes     ║
+║  ├─ Clientes/                   └─ Futuros Sistemas      ║
+║  └─ Documentos/                                           ║
+║                                                           ║
+║  🔒 ACESSO:                      🔒 ACESSO:               ║
+║  APENAS REDE LOCAL              INTERNET PÚBLICA          ║
+║  (192.168.1.100)                (indicacoeslr.com.br)     ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+                    </pre>
+                </div>
+
+                <h3>⏱️ Tempo Estimado de Instalação</h3>
+                <table>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Tempo</th>
+                        <th>Dificuldade</th>
+                    </tr>
+                    <tr>
+                        <td>Instalação do Ubuntu Server</td>
+                        <td>30 minutos</td>
+                        <td>⭐⭐⭐ Fácil</td>
+                    </tr>
+                    <tr>
+                        <td>Configuração Inicial</td>
+                        <td>20 minutos</td>
+                        <td>⭐⭐⭐ Fácil</td>
+                    </tr>
+                    <tr>
+                        <td>Instalação Nextcloud</td>
+                        <td>15 minutos</td>
+                        <td>⭐⭐⭐ Fácil</td>
+                    </tr>
+                    <tr>
+                        <td>Instalação Node.js e Ferramentas</td>
+                        <td>25 minutos</td>
+                        <td>⭐⭐ Médio</td>
+                    </tr>
+                    <tr>
+                        <td>Configuração Sistema de Indicações</td>
+                        <td>30 minutos</td>
+                        <td>⭐⭐ Médio</td>
+                    </tr>
+                    <tr>
+                        <td>Configuração Roteador e Domínio</td>
+                        <td>40 minutos</td>
+                        <td>⭐ Difícil</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TOTAL</strong></td>
+                        <td><strong>2h30min - 3h</strong></td>
+                        <td></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- SEÇÃO 2: REQUISITOS -->
+            <div class="section" id="requisitos">
+                <h2>2. Requisitos de Hardware e Software</h2>
+
+                <h3>💻 Hardware Necessário</h3>
+                <div class="requirements">
+                    <div class="requirement-card">
+                        <h4>🖥️ Servidor Dell</h4>
+                        <p><strong>Processador:</strong> Intel/AMD com 2+ núcleos</p>
+                        <p><strong>RAM:</strong> Mínimo 4GB (Recomendado 8GB+)</p>
+                        <p><strong>Disco:</strong> 500GB+ (SSD preferível)</p>
+                        <p><strong>Rede:</strong> Ethernet Gigabit</p>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h4>🌐 Roteador</h4>
+                        <p><strong>Necessário:</strong> Acesso administrativo</p>
+                        <p><strong>Função:</strong> Abrir portas 80/443</p>
+                        <p><strong>Recomendado:</strong> IP fixo ou No-IP</p>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h4>💻 PC de Instalação</h4>
+                        <p><strong>SO:</strong> Windows/Mac/Linux</p>
+                        <p><strong>USB:</strong> Pendrive 8GB+</p>
+                        <p><strong>Software:</strong> Rufus (criar USB bootável)</p>
+                        <p><strong>Acesso:</strong> Monitor + teclado para servidor</p>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ IMPORTANTE - Leia antes de começar!</strong>
+                    <ul>
+                        <li>O servidor Dell ficará SEMPRE LIGADO 24/7</li>
+                        <li>Conecte o servidor com cabo de rede (não use Wi-Fi)</li>
+                        <li>Configure uma fonte de energia estável (no-break recomendado)</li>
+                        <li>Faça backup de dados importantes antes de começar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: DOWNLOADS -->
+            <div class="section" id="downloads">
+                <h2>3. Downloads Necessários</h2>
+
+                <h3>📥 Arquivos para Download</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Ubuntu Server 22.04 LTS</span>
+                    <p style="margin-top: 15px;"><strong>Link:</strong> https://ubuntu.com/download/server</p>
+                    <p><strong>Arquivo:</strong> ubuntu-22.04.x-live-server-amd64.iso</p>
+                    <p><strong>Tamanho:</strong> ~2GB</p>
+                    <div class="command">Clique em "Download Ubuntu Server 22.04.x LTS"</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Rufus (Criar USB Bootável)</span>
+                    <p style="margin-top: 15px;"><strong>Link:</strong> https://rufus.ie/</p>
+                    <p><strong>Arquivo:</strong> rufus-x.xx.exe</p>
+                    <p><strong>Tamanho:</strong> ~1MB</p>
+                    <div class="command">Download direto na página inicial</div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">PuTTY (Acesso SSH no Windows)</span>
+                    <p style="margin-top: 15px;"><strong>Link:</strong> https://www.putty.org/</p>
+                    <p><strong>Arquivo:</strong> putty-xx-installer.msi</p>
+                    <p><strong>Tamanho:</strong> ~3MB</p>
+                    <div class="info">
+                        <strong>💡 Dica</strong>
+                        Se você usa Mac ou Linux, não precisa do PuTTY (já tem SSH nativo no Terminal)
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h3 style="margin-bottom: 20px;">✅ Checklist de Downloads</h3>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <span>Ubuntu Server 22.04 LTS ISO baixado</span>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <span>Rufus instalado no PC</span>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <span>PuTTY instalado (Windows) ou Terminal pronto (Mac/Linux)</span>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <span>Pendrive 8GB+ formatado e pronto</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 4: UBUNTU -->
+            <div class="section" id="ubuntu">
+                <h2>4. Instalação do Ubuntu Server</h2>
+
+                <div class="warning">
+                    <strong>⚠️ ATENÇÃO!</strong>
+                    Esta instalação vai APAGAR TODOS OS DADOS do servidor Dell. Faça backup se necessário!
+                </div>
+
+                <h3>Passo 1: Criar USB Bootável</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Abrir Rufus</span>
+                    <p style="margin-top: 15px;">1. Conecte o pendrive no PC</p>
+                    <p>2. Abra o Rufus</p>
+                    <p>3. Selecione o pendrive em "Dispositivo"</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Tela do Rufus mostrando seleção do pendrive]
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Selecionar ISO do Ubuntu</span>
+                    <p style="margin-top: 15px;">1. Clique em "SELECIONAR"</p>
+                    <p>2. Navegue até a pasta de Downloads</p>
+                    <p>3. Selecione o arquivo: ubuntu-22.04.x-live-server-amd64.iso</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Selecionando o arquivo ISO no Rufus]
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Iniciar Gravação</span>
+                    <p style="margin-top: 15px;">1. Clique em "INICIAR"</p>
+                    <p>2. Se aparecer alguma mensagem, clique "OK"</p>
+                    <p>3. Aguarde 5-10 minutos (depende da velocidade do USB)</p>
+                    <p>4. Quando concluir, aparecerá "PRONTO"</p>
+                    <div class="success">
+                        <strong>✅ Sucesso!</strong>
+                        Pendrive bootável criado! Pode fechar o Rufus.
+                    </div>
+                </div>
+
+                <h3>Passo 2: Instalar Ubuntu no Servidor Dell</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Preparar o Servidor</span>
+                    <p style="margin-top: 15px;">1. Conecte monitor e teclado no servidor Dell</p>
+                    <p>2. Conecte o cabo de rede (Ethernet) no servidor</p>
+                    <p>3. Conecte o pendrive USB no servidor</p>
+                    <p>4. Ligue o servidor</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Bootar pelo USB</span>
+                    <p style="margin-top: 15px;">1. Quando o servidor ligar, pressione <strong>F12</strong> ou <strong>F2</strong> (depende do modelo Dell)</p>
+                    <p>2. Aparecerá o "Boot Menu"</p>
+                    <p>3. Selecione o USB (pode aparecer como "USB Storage" ou marca do pendrive)</p>
+                    <p>4. Pressione Enter</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Boot Menu da Dell mostrando USB]
+                    </div>
+                    <div class="info">
+                        <strong>💡 Dica</strong>
+                        Se não aparecer o Boot Menu, entre na BIOS (F2) e mude a ordem de boot para USB primeiro.
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Iniciar Instalação do Ubuntu</span>
+                    <p style="margin-top: 15px;">1. Aguarde carregar (tela preta com texto)</p>
+                    <p>2. Primeira tela: Selecione idioma <strong>"English"</strong> (mais estável)</p>
+                    <p>3. Pressione Enter</p>
+                    <div class="warning">
+                        <strong>⚠️ Importante</strong>
+                        Use as setas do teclado para navegar e Enter para confirmar. Não precisa de mouse.
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Configurar Teclado</span>
+                    <p style="margin-top: 15px;">1. Layout: Selecione <strong>"Portuguese (Brazil)"</strong></p>
+                    <p>2. Variant: Deixe <strong>"Portuguese (Brazil)"</strong></p>
+                    <p>3. Navegue até "Done" e pressione Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Tipo de Instalação</span>
+                    <p style="margin-top: 15px;">1. Selecione: <strong>"Ubuntu Server"</strong></p>
+                    <p>2. NÃO selecione "Ubuntu Server (minimized)"</p>
+                    <p>3. Done → Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Configuração de Rede (IMPORTANTE!)</span>
+                    <p style="margin-top: 15px;">Aqui vamos configurar o <strong>IP FIXO</strong> do servidor:</p>
+                    
+                    <p style="margin-top: 15px;"><strong>1.</strong> Na tela de Network, você verá algo como:</p>
+                    <div class="code-block">
+eth0    192.168.1.xxx/24 (DHCP)
+                    </div>
+
+                    <p><strong>2.</strong> Pressione <strong>Espaço</strong> na interface eth0 para editar</p>
+                    <p><strong>3.</strong> Selecione: <strong>"Edit IPv4"</strong></p>
+                    <p><strong>4.</strong> Mude de "Automatic (DHCP)" para <strong>"Manual"</strong></p>
+                    
+                    <p style="margin-top: 15px;"><strong>5.</strong> Preencha com estes valores:</p>
+                    <div class="code-block">
+Subnet:         192.168.1.0/24
+Address:        192.168.1.100      <span class="comment">← IP do servidor (pode ser outro entre 2-254)</span>
+Gateway:        192.168.1.1        <span class="comment">← IP do roteador (geralmente .1)</span>
+Name servers:   8.8.8.8,8.8.4.4   <span class="comment">← DNS do Google</span>
+Search domains: (deixe vazio)
+                    </div>
+
+                    <div class="warning">
+                        <strong>⚠️ ATENÇÃO - Configure IP Fixo!</strong>
+                        <p>O IP <strong>192.168.1.100</strong> será o endereço do servidor na sua rede.</p>
+                        <p>Anote este IP! Você vai usar ele para acessar o servidor.</p>
+                        <p>Se sua rede usa outro padrão (ex: 192.168.0.x), ajuste os números!</p>
+                    </div>
+
+                    <p><strong>6.</strong> Navegue até "Save" e pressione Enter</p>
+                    <p><strong>7.</strong> Done → Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Proxy</span>
+                    <p style="margin-top: 15px;">1. Deixe vazio</p>
+                    <p>2. Done → Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <span class="step-title">Mirror (Servidor de Downloads)</span>
+                    <p style="margin-top: 15px;">1. Deixe o padrão</p>
+                    <p>2. Done → Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">9</span>
+                    <span class="step-title">Storage (Disco)</span>
+                    <p style="margin-top: 15px;">1. Selecione: <strong>"Use an entire disk"</strong></p>
+                    <p>2. Selecione o disco principal (geralmente o maior)</p>
+                    <p>3. Deixe marcado "Set up this disk as an LVM group"</p>
+                    <p>4. Done → Enter</p>
+                    <p>5. Na próxima tela, Done → Enter novamente</p>
+                    <p>6. Aparecerá confirmação: <strong>"Continue"</strong> → Enter</p>
+                    <div class="warning">
+                        <strong>⚠️ Última chance!</strong>
+                        Ao confirmar, TODOS os dados do disco serão apagados!
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">10</span>
+                    <span class="step-title">Perfil de Usuário (IMPORTANTE!)</span>
+                    <p style="margin-top: 15px;">Crie o usuário administrador do servidor:</p>
+                    <div class="code-block">
+Your name:          LR Solucoes
+Your server's name: lr-server
+Pick a username:    lradmin
+Choose a password:  <span class="comment">← Crie uma senha FORTE e ANOTE!</span>
+Confirm password:   <span class="comment">← Repita a senha</span>
+                    </div>
+                    <div class="warning">
+                        <strong>⚠️ MUITO IMPORTANTE!</strong>
+                        <p><strong>ANOTE estas informações:</strong></p>
+                        <p>IP do servidor: <strong>192.168.1.100</strong></p>
+                        <p>Usuário: <strong>lradmin</strong></p>
+                        <p>Senha: <strong>[sua senha]</strong></p>
+                        <p>Você vai precisar deles para acessar o servidor!</p>
+                    </div>
+                    <p>Done → Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">11</span>
+                    <span class="step-title">Ubuntu Pro</span>
+                    <p style="margin-top: 15px;">1. Não marque nada (Skip for now)</p>
+                    <p>2. Done → Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">12</span>
+                    <span class="step-title">SSH Setup</span>
+                    <p style="margin-top: 15px;">1. Marque (pressione Espaço): <strong>[X] Install OpenSSH server</strong></p>
+                    <p>2. NÃO marque "Import SSH identity"</p>
+                    <p>3. Done → Enter</p>
+                    <div class="info">
+                        <strong>💡 O que é SSH?</strong>
+                        SSH permite que você acesse o servidor remotamente pelo seu PC, sem precisar de monitor conectado no servidor.
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">13</span>
+                    <span class="step-title">Featured Server Snaps</span>
+                    <p style="margin-top: 15px;">1. NÃO marque nada</p>
+                    <p>2. Done → Enter</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">14</span>
+                    <span class="step-title">Aguardar Instalação</span>
+                    <p style="margin-top: 15px;">1. Aguarde 10-20 minutos (instalação e atualizações)</p>
+                    <p>2. Quando aparecer: <strong>"Reboot Now"</strong>, pressione Enter</p>
+                    <p>3. Se pedir para remover o USB, remova e pressione Enter</p>
+                    <p>4. O servidor vai reiniciar</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Tela de instalação em progresso mostrando barra de progresso]
+                    </div>
+                </div>
+
+                <div class="success">
+                    <strong>🎉 Ubuntu Server Instalado com Sucesso!</strong>
+                    <p>Após reiniciar, você verá uma tela preta com um prompt de login.</p>
+                    <p>Pode desconectar o monitor e teclado agora - vamos acessar remotamente pelo SSH!</p>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 5: CONFIGURAÇÃO INICIAL -->
+            <div class="section" id="configuracao-inicial">
+                <h2>5. Configuração Inicial do Servidor</h2>
+
+                <h3>Acessar o Servidor via SSH</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Testar Conexão</span>
+                    <p style="margin-top: 15px;">Do seu PC, teste se consegue acessar o servidor:</p>
+                    
+                    <p><strong>No Windows (CMD ou PowerShell):</strong></p>
+                    <div class="code-block">
+ping 192.168.1.100
+                    </div>
+
+                    <p><strong>Se funcionar, você verá:</strong></p>
+                    <div class="code-block">
+Reply from 192.168.1.100: bytes=32 time<1ms TTL=64
+                    </div>
+
+                    <div class="success">
+                        <strong>✅ Servidor está online!</strong>
+                        Pode prosseguir para o próximo passo.
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Conectar via SSH</span>
+                    
+                    <p style="margin-top: 15px;"><strong>No Windows - Usar PuTTY:</strong></p>
+                    <p>1. Abra o PuTTY</p>
+                    <p>2. Em "Host Name", digite: <strong>192.168.1.100</strong></p>
+                    <p>3. Port: <strong>22</strong></p>
+                    <p>4. Connection type: <strong>SSH</strong></p>
+                    <p>5. Clique em "Open"</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Tela do PuTTY com configurações de conexão]
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>No Mac/Linux - Usar Terminal:</strong></p>
+                    <div class="code-block">
+ssh lradmin@192.168.1.100
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>Na primeira conexão:</strong></p>
+                    <p>Aparecerá uma mensagem sobre "host authenticity"</p>
+                    <p>Digite: <strong>yes</strong> e pressione Enter</p>
+
+                    <p style="margin-top: 15px;"><strong>Digite a senha:</strong></p>
+                    <p>Digite a senha que você criou (NÃO aparece nada enquanto digita, é normal!)</p>
+                    <p>Pressione Enter</p>
+
+                    <div class="success">
+                        <strong>✅ Conectado com sucesso!</strong>
+                        Você verá algo como: <strong>lradmin@lr-server:~$</strong>
+                    </div>
+                </div>
+
+                <h3>Atualizar o Sistema</h3>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Atualizar Pacotes</span>
+                    <p style="margin-top: 15px;">Execute os comandos abaixo (copie e cole no terminal SSH):</p>
+                    
+                    <div class="code-block">
+sudo apt update
+                    </div>
+                    <p>Digite sua senha quando pedir</p>
+                    <p>Aguarde carregar a lista de atualizações</p>
+
+                    <div class="code-block">
+sudo apt upgrade -y
+                    </div>
+                    <p>Aguarde 5-10 minutos (vai baixar e instalar atualizações)</p>
+
+                    <div class="info">
+                        <strong>💡 O que significam esses comandos?</strong>
+                        <p><strong>sudo</strong> = executar como administrador</p>
+                        <p><strong>apt</strong> = gerenciador de pacotes do Ubuntu</p>
+                        <p><strong>update</strong> = atualizar lista de pacotes disponíveis</p>
+                        <p><strong>upgrade</strong> = instalar atualizações</p>
+                        <p><strong>-y</strong> = confirmar tudo automaticamente</p>
+                    </div>
+                </div>
+
+                <h3>Instalar Ferramentas Básicas</h3>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Instalar Utilitários</span>
+                    <div class="code-block">
+sudo apt install -y curl wget git nano ufw net-tools
+                    </div>
+                    <p>Aguarde 2-3 minutos</p>
+                </div>
+
+                <h3>Configurar Firewall</h3>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Configurar UFW (Firewall)</span>
+                    <p style="margin-top: 15px;">Execute estes comandos um por um:</p>
+
+                    <div class="code-block">
+<span class="comment"># Permitir SSH (para não perder acesso)</span>
+sudo ufw allow 22
+
+<span class="comment"># Permitir HTTP (sites)</span>
+sudo ufw allow 80
+
+<span class="comment"># Permitir HTTPS (sites com SSL)</span>
+sudo ufw allow 443
+
+<span class="comment"># Ativar firewall</span>
+sudo ufw enable
+                    </div>
+
+                    <p>Quando perguntar se quer continuar, digite: <strong>y</strong> e Enter</p>
+
+                    <div class="success">
+                        <strong>✅ Firewall configurado!</strong>
+                        Portas 22, 80 e 443 abertas.
+                    </div>
+                </div>
+
+                <h3>Verificar Configurações</h3>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Verificar IP</span>
+                    <div class="code-block">
+ip addr show
+                    </div>
+                    <p>Procure por <strong>inet 192.168.1.100</strong> - confirma que o IP fixo está correto</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Verificar Internet</span>
+                    <div class="code-block">
+ping -c 3 google.com
+                    </div>
+                    <p>Se aparecer "3 packets transmitted, 3 received" = Internet OK!</p>
+                </div>
+
+                <div class="success">
+                    <strong>🎉 Configuração Inicial Completa!</strong>
+                    <p>Servidor atualizado, ferramentas instaladas, firewall configurado!</p>
+                    <p>Próximo passo: Instalar Nextcloud</p>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 6: NEXTCLOUD -->
+            <div class="section" id="nextcloud">
+                <h2>6. Instalação do Nextcloud (Arquivos Locais)</h2>
+
+                <div class="info">
+                    <strong>📁 O que é Nextcloud?</strong>
+                    <p>Nextcloud é como um "Dropbox próprio" da empresa. A equipe pode salvar arquivos, fotos de projetos, documentos - tudo fica no servidor Dell, não na nuvem.</p>
+                    <p><strong>ACESSO:</strong> Apenas na rede local (192.168.1.100) - mais seguro!</p>
+                </div>
+
+                <h3>Instalação Rápida via Snap</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Instalar Nextcloud</span>
+                    <div class="code-block">
+sudo snap install nextcloud
+                    </div>
+                    <p>Aguarde 3-5 minutos (vai baixar ~500MB)</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Criar Usuário Admin</span>
+                    <div class="code-block">
+sudo nextcloud.manual-install admin SenhaForte2024
+                    </div>
+                    <div class="warning">
+                        <strong>⚠️ ANOTE!</strong>
+                        <p>Usuário: <strong>admin</strong></p>
+                        <p>Senha: <strong>SenhaForte2024</strong> (ou a que você escolher)</p>
+                        <p>Você vai usar isso para acessar o Nextcloud!</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Configurar Domínio Confiável</span>
+                    <div class="code-block">
+sudo nextcloud.occ config:system:set trusted_domains 1 --value=192.168.1.100
+                    </div>
+                    <p>Isso permite acessar o Nextcloud pelo IP do servidor</p>
+                </div>
+
+                <h3>Acessar o Nextcloud</h3>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Abrir no Navegador</span>
+                    <p style="margin-top: 15px;">Do seu PC (conectado na mesma rede):</p>
+                    <p>1. Abra o navegador (Chrome, Firefox, etc)</p>
+                    <p>2. Digite na barra de endereço:</p>
+                    <div class="command">
+http://192.168.1.100
+                    </div>
+                    <p>3. Pressione Enter</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Tela de login do Nextcloud]
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Fazer Login</span>
+                    <p style="margin-top: 15px;">1. Usuário: <strong>admin</strong></p>
+                    <p>2. Senha: <strong>SenhaForte2024</strong> (ou a que você definiu)</p>
+                    <p>3. Clique em "Log in"</p>
+                    <div class="success">
+                        <strong>🎉 Nextcloud funcionando!</strong>
+                        Você verá a interface do Nextcloud com uma tela de boas-vindas.
+                    </div>
+                </div>
+
+                <h3>Configurar Pastas para Equipes</h3>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Criar Estrutura de Pastas</span>
+                    <p style="margin-top: 15px;">No Nextcloud (interface web):</p>
+                    <p>1. Clique no ícone "+" (canto superior esquerdo)</p>
+                    <p>2. "Nova pasta"</p>
+                    <p>3. Crie estas pastas:</p>
+                    <ul style="margin-top: 10px; margin-left: 30px;">
+                        <li>📁 <strong>Vendas</strong> - Para equipe de vendas</li>
+                        <li>📁 <strong>Projetos</strong> - Para projetistas</li>
+                        <li>📁 <strong>Clientes</strong> - Organizar por cliente</li>
+                        <li>📁 <strong>Documentos</strong> - Documentos gerais</li>
+                        <li>📁 <strong>Fotos</strong> - Fotos de obras/instalações</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Criar Usuários da Equipe</span>
+                    <p style="margin-top: 15px;">1. Clique no "A" (canto superior direito) → Settings</p>
+                    <p>2. No menu esquerdo: <strong>Users</strong></p>
+                    <p>3. Clique em "+ New user"</p>
+                    <p>4. Crie usuários para cada membro da equipe:</p>
+                    <div class="code-block">
+Username: vendedor1
+Display name: João (Vendedor)
+Password: [defina senha]
+Group: Vendas (criar grupo novo)
+                    </div>
+                    <p>5. Repita para outros membros (projetista1, gerente1, etc)</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <span class="step-title">Compartilhar Pastas</span>
+                    <p style="margin-top: 15px;">1. Volte para "Files"</p>
+                    <p>2. Clique nos 3 pontinhos ao lado da pasta "Vendas"</p>
+                    <p>3. "Details" → Aba "Sharing"</p>
+                    <p>4. Digite o grupo "Vendas" e selecione</p>
+                    <p>5. Defina permissões (pode editar, pode criar, etc)</p>
+                    <p>6. Repita para outras pastas e grupos</p>
+                </div>
+
+                <h3>Apps Mobile (Opcional)</h3>
+
+                <div class="info">
+                    <strong>📱 Acessar do Celular</strong>
+                    <p>A equipe pode acessar os arquivos pelo celular:</p>
+                    <p>1. Baixe o app "Nextcloud" (Play Store ou App Store)</p>
+                    <p>2. Ao abrir, digite:</p>
+                    <p>• Server: <strong>http://192.168.1.100</strong></p>
+                    <p>• Username: <strong>[usuário da pessoa]</strong></p>
+                    <p>• Password: <strong>[senha da pessoa]</strong></p>
+                    <p><strong>IMPORTANTE:</strong> Só funciona dentro da rede Wi-Fi do escritório!</p>
+                </div>
+
+                <div class="success">
+                    <strong>✅ Nextcloud Configurado!</strong>
+                    <p>Armazenamento de arquivos funcionando apenas na rede local (seguro!).</p>
+                    <p>Equipe pode acessar de qualquer PC/celular conectado na rede do escritório.</p>
+                </div>
+            </div>
+
+            <!-- CONTINUA... (Vou criar as próximas seções) -->
+            
+            <div class="section" id="nodejs">
+                <h2>7. Instalação do Node.js e Ferramentas</h2>
+
+                <div class="info">
+                    <strong>🔧 O que vamos instalar?</strong>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>Node.js</strong> - Necessário para rodar o sistema de indicações</li>
+                        <li><strong>PM2</strong> - Mantém o sistema sempre rodando (mesmo após reinicialização)</li>
+                        <li><strong>Nginx</strong> - Gerencia domínios e faz proxy</li>
+                        <li><strong>PostgreSQL</strong> - Banco de dados (opcional, sistema usa JSON)</li>
+                    </ul>
+                </div>
+
+                <h3>Instalar Node.js 20</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Adicionar Repositório do Node.js</span>
+                    <div class="code-block">
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+                    </div>
+                    <p>Aguarde 1-2 minutos</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Instalar Node.js</span>
+                    <div class="code-block">
+sudo apt install -y nodejs
+                    </div>
+                    <p>Aguarde 2-3 minutos</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Verificar Instalação</span>
+                    <div class="code-block">
+node --version
+npm --version
+                    </div>
+                    <p>Deve aparecer algo como:</p>
+                    <div class="code-block">
+v20.x.x
+10.x.x
+                    </div>
+                    <div class="success">
+                        <strong>✅ Node.js instalado!</strong>
+                    </div>
+                </div>
+
+                <h3>Instalar PM2</h3>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Instalar PM2 Globalmente</span>
+                    <div class="code-block">
+sudo npm install -g pm2
+                    </div>
+                    <p>Aguarde 1-2 minutos</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Configurar PM2 para Iniciar Automaticamente</span>
+                    <div class="code-block">
+pm2 startup
+                    </div>
+                    <p>Vai aparecer um comando começando com "sudo env..."</p>
+                    <p><strong>COPIE</strong> esse comando completo e <strong>EXECUTE</strong> ele</p>
+                    <div class="info">
+                        <strong>💡 O que faz?</strong>
+                        Isso garante que quando o servidor reiniciar, o PM2 (e seus aplicativos) iniciam automaticamente.
+                    </div>
+                </div>
+
+                <h3>Instalar Nginx</h3>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Instalar Nginx</span>
+                    <div class="code-block">
+sudo apt install -y nginx
+                    </div>
+                    <p>Aguarde 1-2 minutos</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Iniciar e Habilitar Nginx</span>
+                    <div class="code-block">
+sudo systemctl enable nginx
+sudo systemctl start nginx
+sudo systemctl status nginx
+                    </div>
+                    <p>Deve aparecer "active (running)" em verde</p>
+                    <p>Pressione <strong>q</strong> para sair</p>
+                </div>
+
+                <h3>Instalar PostgreSQL (Opcional)</h3>
+
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <span class="step-title">Instalar PostgreSQL</span>
+                    <p style="margin-top: 15px;">O sistema atual usa JSON, mas para futuras expansões:</p>
+                    <div class="code-block">
+sudo apt install -y postgresql postgresql-contrib
+                    </div>
+                    <p>Aguarde 2-3 minutos</p>
+                </div>
+
+                <div class="success">
+                    <strong>🎉 Todas as Ferramentas Instaladas!</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>✅ Node.js 20</li>
+                        <li>✅ PM2 (process manager)</li>
+                        <li>✅ Nginx (web server)</li>
+                        <li>✅ PostgreSQL (banco de dados)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONTINUA NA PRÓXIMA PARTE... -->
+
+        </div>
+
+        <div class="footer">
+            <p><strong>📚 Guia de Instalação - Servidor LR Soluções Elétricas</strong></p>
+            <p>Desenvolvido por RC Systems</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Este guia continua nas próximas seções...</p>
+        </div>
+    </div>
+</body>
+</html>
