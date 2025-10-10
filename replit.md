@@ -206,7 +206,41 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 - Vantagem Replit: Sem manutenção, SSL automático, sempre online
 - Vantagem Servidor Próprio: Controle total, escalabilidade ilimitada, hospedar múltiplos clientes
 
-**Status**: Aguardando solicitação do cliente para iniciar preparação
+**Status**: ✅ GUIA COMPLETO CRIADO!
+
+**Arquivo HTML:** `/public/guia-instalacao-servidor.html`
+
+**Conteúdo (14 Seções Completas):**
+1. ✅ Introdução e Visão Geral
+2. ✅ Requisitos de Hardware e Software
+3. ✅ Downloads Necessários (Ubuntu, Rufus, PuTTY)
+4. ✅ Instalação do Ubuntu Server (muito detalhada com cada passo)
+5. ✅ Configuração Inicial do Servidor (SSH, atualizações, firewall)
+6. ✅ Instalação do Nextcloud (arquivos locais apenas)
+7. ✅ Instalação do Node.js e Ferramentas (Node, PM2, Nginx, PostgreSQL)
+8. ✅ Instalação do Sistema de Indicações
+9. ✅ Configuração do Nginx (proxy reverso)
+10. ✅ Configuração do Roteador (port forwarding 80/443)
+11. ✅ Configuração do Domínio (DNS no Hostinger)
+12. ✅ Configuração de SSL/HTTPS (Let's Encrypt gratuito)
+13. ✅ Manutenção e Backups (comandos PM2, backup automático)
+14. ✅ Resolução de Problemas (troubleshooting completo)
+
+**Recursos do Guia:**
+- Design profissional responsivo
+- Passos numerados com explicações detalhadas
+- Caixas coloridas (avisos, sucesso, informações)
+- Códigos prontos para copiar/colar
+- Placeholders para screenshots
+- Diagramas de arquitetura
+- Checklists
+- Tabelas comparativas
+- Índice navegável
+- Botão de impressão
+- Scroll suave
+- Totalmente ilustrativo
+
+**Acesso:** https://lr-solucoes-rcsytems082.replit.app/guia-instalacao-servidor.html
 
 ---
 

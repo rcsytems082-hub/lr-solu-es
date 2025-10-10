@@ -1198,15 +1198,1089 @@ sudo apt install -y postgresql postgresql-contrib
                 </div>
             </div>
 
-            <!-- CONTINUA NA PRÓXIMA PARTE... -->
+            <!-- SEÇÃO 8: INSTALAÇÃO DO SISTEMA -->
+            <div class="section" id="sistema">
+                <h2>8. Instalação do Sistema de Indicações</h2>
+
+                <div class="info">
+                    <strong>📦 O que vamos fazer?</strong>
+                    <p>Vamos transferir todo o sistema de indicações que está no Replit para o servidor Dell.</p>
+                    <p>O sistema ficará acessível pela internet através do domínio indicacoeslr.com.br</p>
+                </div>
+
+                <h3>Preparar Pacote do Sistema</h3>
+
+                <div class="warning">
+                    <strong>⚠️ ANTES DE COMEÇAR</strong>
+                    <p>Eu (Agent) vou criar um pacote completo com todos os arquivos do sistema.</p>
+                    <p>Você vai baixar este pacote e transferir para o servidor.</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Criar Diretório para Aplicações</span>
+                    <p style="margin-top: 15px;">No servidor (SSH):</p>
+                    <div class="code-block">
+sudo mkdir -p /var/www/apps
+sudo chown -R $USER:$USER /var/www/apps
+cd /var/www/apps
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Transferir Arquivos do Sistema</span>
+                    <p style="margin-top: 15px;"><strong>Opção A - Usando Git (Recomendado):</strong></p>
+                    <div class="code-block">
+<span class="comment"># Caso você tenha colocado o sistema no GitHub</span>
+git clone https://github.com/seu-usuario/indicacoes-lr.git
+cd indicacoes-lr
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Opção B - Transferir via SCP (do seu PC):</strong></p>
+                    <p>No seu PC, na pasta do projeto:</p>
+                    <div class="code-block">
+<span class="comment"># Comprimir o projeto</span>
+zip -r indicacoes-lr.zip . -x "node_modules/*" -x ".git/*"
+
+<span class="comment"># Enviar para o servidor</span>
+scp indicacoes-lr.zip lradmin@192.168.1.100:/var/www/apps/
+
+<span class="comment"># No servidor, descompactar</span>
+cd /var/www/apps
+unzip indicacoes-lr.zip -d indicacoes-lr
+cd indicacoes-lr
+                    </div>
+
+                    <div class="info">
+                        <strong>💡 Melhor Opção</strong>
+                        <p>Eu posso criar um script de download direto que baixa tudo automaticamente!</p>
+                        <p>Quando você pedir, eu preparo um comando único que faz tudo.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Instalar Dependências</span>
+                    <div class="code-block">
+cd /var/www/apps/indicacoes-lr
+npm install
+                    </div>
+                    <p>Aguarde 2-3 minutos (vai baixar todos os pacotes necessários)</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Configurar Variáveis de Ambiente</span>
+                    <div class="code-block">
+nano .env
+                    </div>
+                    <p>Adicione estas configurações:</p>
+                    <div class="code-block">
+PORT=5000
+NODE_ENV=production
+SESSION_SECRET=lr-solucoes-secret-2025-production
+
+<span class="comment"># Se usar Mercado Pago</span>
+MERCADOPAGO_ACCESS_TOKEN=seu_token_aqui
+
+<span class="comment"># Se usar email</span>
+EMAIL_USER=contato@lrsolucoes.com
+EMAIL_PASS=sua_senha_email
+                    </div>
+                    <p>Salvar: <strong>Ctrl + O</strong>, Enter, <strong>Ctrl + X</strong></p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Testar o Sistema</span>
+                    <div class="code-block">
+node server-multi.js
+                    </div>
+                    <p>Se aparecer: <strong>"🚀 Sistema Multi-Tenant rodando em http://0.0.0.0:5000"</strong></p>
+                    <div class="success">
+                        <strong>✅ Sistema funcionando!</strong>
+                        Pressione Ctrl + C para parar (vamos usar PM2 em seguida)
+                    </div>
+                </div>
+
+                <h3>Configurar PM2 (Manter Sistema Sempre Rodando)</h3>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Iniciar com PM2</span>
+                    <div class="code-block">
+pm2 start server-multi.js --name "indicacoes-lr"
+                    </div>
+                    <p>Sistema iniciado e rodando em background!</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Salvar Configuração PM2</span>
+                    <div class="code-block">
+pm2 save
+                    </div>
+                    <p>Agora o sistema vai iniciar automaticamente quando o servidor reiniciar</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <span class="step-title">Verificar Status</span>
+                    <div class="code-block">
+pm2 list
+pm2 logs indicacoes-lr --lines 50
+                    </div>
+                    <p>Deve mostrar o sistema rodando (status: online)</p>
+                    <p>Pressione <strong>Ctrl + C</strong> para sair dos logs</p>
+                </div>
+
+                <div class="success">
+                    <strong>🎉 Sistema de Indicações Instalado!</strong>
+                    <p>Sistema rodando na porta 5000 internamente.</p>
+                    <p>Próximo passo: Configurar Nginx para expor na internet.</p>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 9: NGINX -->
+            <div class="section" id="nginx">
+                <h2>9. Configuração do Nginx</h2>
+
+                <div class="info">
+                    <strong>🌐 O que é Nginx?</strong>
+                    <p>Nginx funciona como um "porteiro" do servidor. Ele recebe as requisições da internet e encaminha para o sistema correto.</p>
+                    <p><strong>Função:</strong> Redirecionar indicacoeslr.com.br → Sistema na porta 5000</p>
+                </div>
+
+                <h3>Configurar Site no Nginx</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Criar Arquivo de Configuração</span>
+                    <div class="code-block">
+sudo nano /etc/nginx/sites-available/indicacoes-lr
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Adicionar Configuração</span>
+                    <p style="margin-top: 15px;">Cole este conteúdo no arquivo:</p>
+                    <div class="code-block">
+server {
+    listen 80;
+    server_name indicacoeslr.com.br www.indicacoeslr.com.br;
+
+    <span class="comment"># Logs</span>
+    access_log /var/log/nginx/indicacoes-lr-access.log;
+    error_log /var/log/nginx/indicacoes-lr-error.log;
+
+    <span class="comment"># Proxy para o Node.js (porta 5000)</span>
+    location / {
+        proxy_pass http://localhost:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+        
+        <span class="comment"># Timeout (para uploads grandes)</span>
+        proxy_read_timeout 300;
+        proxy_connect_timeout 300;
+        proxy_send_timeout 300;
+    }
+
+    <span class="comment"># Upload de arquivos (até 50MB)</span>
+    client_max_body_size 50M;
+}
+                    </div>
+                    <p>Salvar: <strong>Ctrl + O</strong>, Enter, <strong>Ctrl + X</strong></p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Ativar Site</span>
+                    <div class="code-block">
+sudo ln -s /etc/nginx/sites-available/indicacoes-lr /etc/nginx/sites-enabled/
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Remover Site Padrão</span>
+                    <div class="code-block">
+sudo rm /etc/nginx/sites-enabled/default
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Testar Configuração</span>
+                    <div class="code-block">
+sudo nginx -t
+                    </div>
+                    <p>Deve aparecer: <strong>"syntax is ok"</strong> e <strong>"test is successful"</strong></p>
+                    <div class="success">
+                        <strong>✅ Configuração correta!</strong>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Reiniciar Nginx</span>
+                    <div class="code-block">
+sudo systemctl restart nginx
+sudo systemctl status nginx
+                    </div>
+                    <p>Deve aparecer "active (running)" em verde</p>
+                    <p>Pressione <strong>q</strong> para sair</p>
+                </div>
+
+                <h3>Ajustar Nextcloud (Porta 8080)</h3>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Mudar Porta do Nextcloud</span>
+                    <p style="margin-top: 15px;">Como Nginx está usando porta 80, vamos mover Nextcloud para 8080:</p>
+                    <div class="code-block">
+sudo snap set nextcloud ports.http=8080
+sudo snap restart nextcloud
+                    </div>
+                    <p>Agora Nextcloud ficará em: <strong>http://192.168.1.100:8080</strong></p>
+                </div>
+
+                <div class="success">
+                    <strong>✅ Nginx Configurado!</strong>
+                    <p><strong>Nextcloud (apenas rede local):</strong> http://192.168.1.100:8080</p>
+                    <p><strong>Sistema de Indicações (internet):</strong> Aguardando configuração do roteador e domínio</p>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 10: ROTEADOR -->
+            <div class="section" id="roteador">
+                <h2>10. Configuração do Roteador</h2>
+
+                <div class="info">
+                    <strong>🌐 Por que configurar o roteador?</strong>
+                    <p>Para o sistema ficar acessível pela internet, precisamos:</p>
+                    <ul style="margin-top: 10px;">
+                        <li>Abrir portas 80 (HTTP) e 443 (HTTPS)</li>
+                        <li>Redirecionar essas portas para o servidor (192.168.1.100)</li>
+                    </ul>
+                </div>
+
+                <h3>Descobrir IP do Roteador</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Encontrar IP do Roteador</span>
+                    <p style="margin-top: 15px;">No servidor ou no seu PC:</p>
+                    <div class="code-block">
+ip route | grep default
+                    </div>
+                    <p>Vai aparecer algo como: <strong>default via 192.168.1.1</strong></p>
+                    <p>O IP do roteador é: <strong>192.168.1.1</strong> (geralmente)</p>
+                </div>
+
+                <h3>Acessar Painel do Roteador</h3>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Entrar no Roteador</span>
+                    <p style="margin-top: 15px;">Do seu PC:</p>
+                    <p>1. Abra o navegador</p>
+                    <p>2. Digite: <strong>http://192.168.1.1</strong></p>
+                    <p>3. Pressione Enter</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Tela de login do roteador]
+                    </div>
+                    <p>4. Faça login (usuário/senha geralmente está no roteador)</p>
+                    <div class="info">
+                        <strong>💡 Usuário/Senha Padrão (depende da marca):</strong>
+                        <p><strong>TP-Link:</strong> admin / admin</p>
+                        <p><strong>D-Link:</strong> admin / admin ou vazio</p>
+                        <p><strong>Intelbras:</strong> admin / admin</p>
+                        <p><strong>Huawei:</strong> admin / admin</p>
+                        <p>Se não funcionar, veja a etiqueta do roteador!</p>
+                    </div>
+                </div>
+
+                <h3>Configurar Port Forwarding</h3>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Encontrar Menu de Port Forwarding</span>
+                    <p style="margin-top: 15px;">Procure por um destes menus (depende da marca):</p>
+                    <ul style="margin-left: 30px; margin-top: 10px;">
+                        <li><strong>Port Forwarding</strong></li>
+                        <li><strong>Virtual Server</strong></li>
+                        <li><strong>Redirecionamento de Portas</strong></li>
+                        <li><strong>NAT → Port Forwarding</strong></li>
+                        <li><strong>Avançado → Virtual Server</strong></li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Adicionar Regra Porta 80 (HTTP)</span>
+                    <p style="margin-top: 15px;">Crie uma nova regra com estas informações:</p>
+                    <table>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Valor</th>
+                        </tr>
+                        <tr>
+                            <td>Nome / Descrição</td>
+                            <td>HTTP - Sistema Indicações</td>
+                        </tr>
+                        <tr>
+                            <td>Porta Externa / WAN Port</td>
+                            <td>80</td>
+                        </tr>
+                        <tr>
+                            <td>Porta Interna / LAN Port</td>
+                            <td>80</td>
+                        </tr>
+                        <tr>
+                            <td>IP Interno / LAN IP</td>
+                            <td>192.168.1.100</td>
+                        </tr>
+                        <tr>
+                            <td>Protocolo</td>
+                            <td>TCP ou TCP/UDP</td>
+                        </tr>
+                        <tr>
+                            <td>Status</td>
+                            <td>Habilitado / Enabled</td>
+                        </tr>
+                    </table>
+                    <p>Salve a configuração</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Adicionar Regra Porta 443 (HTTPS)</span>
+                    <p style="margin-top: 15px;">Crie outra regra para SSL:</p>
+                    <table>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Valor</th>
+                        </tr>
+                        <tr>
+                            <td>Nome / Descrição</td>
+                            <td>HTTPS - Sistema Indicações</td>
+                        </tr>
+                        <tr>
+                            <td>Porta Externa / WAN Port</td>
+                            <td>443</td>
+                        </tr>
+                        <tr>
+                            <td>Porta Interna / LAN Port</td>
+                            <td>443</td>
+                        </tr>
+                        <tr>
+                            <td>IP Interno / LAN IP</td>
+                            <td>192.168.1.100</td>
+                        </tr>
+                        <tr>
+                            <td>Protocolo</td>
+                            <td>TCP ou TCP/UDP</td>
+                        </tr>
+                        <tr>
+                            <td>Status</td>
+                            <td>Habilitado / Enabled</td>
+                        </tr>
+                    </table>
+                    <p>Salve a configuração</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Reiniciar Roteador (Opcional)</span>
+                    <p style="margin-top: 15px;">Alguns roteadores precisam reiniciar para aplicar:</p>
+                    <p>Procure opção "Reiniciar" ou "Reboot" no menu</p>
+                    <p>Aguarde 2-3 minutos para voltar</p>
+                </div>
+
+                <h3>Descobrir IP Público</h3>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Ver IP Público da Internet</span>
+                    <p style="margin-top: 15px;">Do servidor ou PC:</p>
+                    <div class="code-block">
+curl ifconfig.me
+                    </div>
+                    <p>Vai aparecer um IP como: <strong>201.xxx.xxx.xxx</strong></p>
+                    <div class="warning">
+                        <strong>⚠️ ANOTE ESTE IP!</strong>
+                        <p>Este é o IP público do escritório. Você vai precisar dele para configurar o domínio!</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <span class="step-title">Testar Acesso Externo</span>
+                    <p style="margin-top: 15px;">Do seu celular (usando 4G/5G, NÃO Wi-Fi):</p>
+                    <p>1. Abra o navegador</p>
+                    <p>2. Digite: <strong>http://SEU_IP_PUBLICO</strong></p>
+                    <p>3. Deve carregar o sistema de indicações!</p>
+                    <div class="success">
+                        <strong>✅ Servidor acessível pela internet!</strong>
+                        Portas abertas e funcionando!
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ IP Dinâmico vs IP Fixo</strong>
+                    <p>A maioria das operadoras muda seu IP público periodicamente (IP Dinâmico).</p>
+                    <p><strong>Soluções:</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>Opção 1:</strong> Contratar IP Fixo com a operadora (~R$ 30-50/mês)</li>
+                        <li><strong>Opção 2:</strong> Usar No-IP (serviço gratuito de DNS dinâmico)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 11: DOMÍNIO -->
+            <div class="section" id="dominio">
+                <h2>11. Configuração do Domínio</h2>
+
+                <div class="info">
+                    <strong>🌐 Apontando o Domínio</strong>
+                    <p>Vamos configurar indicacoeslr.com.br para apontar para o servidor Dell no escritório.</p>
+                </div>
+
+                <h3>Configurar DNS no Hostinger</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Acessar Painel do Hostinger</span>
+                    <p style="margin-top: 15px;">1. Acesse: <strong>https://www.hostinger.com.br</strong></p>
+                    <p>2. Faça login</p>
+                    <p>3. Vá em: <strong>Domínios → indicacoeslr.com.br → DNS</strong></p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Configurar Registro A</span>
+                    <p style="margin-top: 15px;">Procure por registros do tipo "A" e configure:</p>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Nome / Host</th>
+                            <th>Aponta para / IP</th>
+                            <th>TTL</th>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>@ (ou deixe vazio)</td>
+                            <td>SEU_IP_PUBLICO</td>
+                            <td>3600</td>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>www</td>
+                            <td>SEU_IP_PUBLICO</td>
+                            <td>3600</td>
+                        </tr>
+                    </table>
+                    <div class="warning">
+                        <strong>⚠️ Substituir SEU_IP_PUBLICO</strong>
+                        <p>Use o IP público que você anotou no passo anterior (ex: 201.xxx.xxx.xxx)</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Remover Outros Registros A</span>
+                    <p style="margin-top: 15px;">Se houver outros registros A apontando para IPs diferentes:</p>
+                    <p>Delete-os para evitar conflitos</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Salvar Alterações</span>
+                    <p style="margin-top: 15px;">Clique em "Salvar" ou "Save Changes"</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Aguardar Propagação DNS</span>
+                    <p style="margin-top: 15px;">A propagação pode levar de 5 minutos a 48 horas</p>
+                    <p>Geralmente funciona em 30 minutos a 2 horas</p>
+                    <div class="info">
+                        <strong>💡 Testar Propagação</strong>
+                        <p>Enquanto aguarda, você pode testar em: <strong>https://dnschecker.org</strong></p>
+                        <p>Digite seu domínio e veja se o IP correto aparece em várias regiões</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Testar Domínio</span>
+                    <p style="margin-top: 15px;">Após algumas horas, teste:</p>
+                    <p>1. Abra o navegador</p>
+                    <p>2. Digite: <strong>http://indicacoeslr.com.br</strong></p>
+                    <p>3. Deve carregar o sistema!</p>
+                    <div class="success">
+                        <strong>✅ Domínio funcionando!</strong>
+                        Sistema acessível pelo domínio personalizado!
+                    </div>
+                </div>
+
+                <h3>IP Dinâmico - Configurar No-IP (Opcional)</h3>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <span class="step-title">Se seu IP muda (IP Dinâmico)</span>
+                    <p style="margin-top: 15px;">Caso não tenha IP fixo contratado:</p>
+                    
+                    <p><strong>1. Criar conta No-IP:</strong></p>
+                    <p>• Acesse: <strong>https://www.noip.com</strong></p>
+                    <p>• Crie conta grátis</p>
+                    <p>• Crie hostname: <strong>lrsolucoes.ddns.net</strong> (exemplo)</p>
+
+                    <p style="margin-top: 15px;"><strong>2. Instalar cliente No-IP no servidor:</strong></p>
+                    <div class="code-block">
+cd /usr/local/src
+sudo wget https://www.noip.com/client/linux/noip-duc-linux.tar.gz
+sudo tar xf noip-duc-linux.tar.gz
+cd noip-2.1.9-1
+sudo make install
+                    </div>
+
+                    <p><strong>3. Configurar:</strong></p>
+                    <div class="code-block">
+sudo /usr/local/bin/noip2 -C
+                    </div>
+                    <p>Digite email e senha do No-IP</p>
+
+                    <p style="margin-top: 15px;"><strong>4. No Hostinger, use CNAME:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Nome</th>
+                            <th>Aponta para</th>
+                        </tr>
+                        <tr>
+                            <td>CNAME</td>
+                            <td>@</td>
+                            <td>lrsolucoes.ddns.net</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 12: SSL -->
+            <div class="section" id="ssl">
+                <h2>12. Configuração de SSL (HTTPS)</h2>
+
+                <div class="info">
+                    <strong>🔒 Por que SSL?</strong>
+                    <p>SSL (HTTPS) criptografa a conexão, tornando o site seguro.</p>
+                    <p>Navegadores modernos mostram "Não seguro" em sites sem HTTPS.</p>
+                    <p><strong>Vamos usar Let's Encrypt (SSL GRÁTIS!)</strong></p>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ Pré-requisito</strong>
+                    <p>O domínio DEVE estar apontando para o servidor e funcionando!</p>
+                    <p>Teste primeiro: http://indicacoeslr.com.br deve abrir o sistema.</p>
+                </div>
+
+                <h3>Instalar Certbot</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Instalar Certbot</span>
+                    <div class="code-block">
+sudo apt install -y certbot python3-certbot-nginx
+                    </div>
+                    <p>Aguarde 1-2 minutos</p>
+                </div>
+
+                <h3>Gerar Certificado SSL</h3>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Obter Certificado</span>
+                    <div class="code-block">
+sudo certbot --nginx -d indicacoeslr.com.br -d www.indicacoeslr.com.br
+                    </div>
+                    
+                    <p style="margin-top: 15px;"><strong>Vai pedir algumas informações:</strong></p>
+                    
+                    <p><strong>Email:</strong> Digite seu email (para avisos de renovação)</p>
+                    <p><strong>Termos:</strong> Digite <strong>Y</strong> para aceitar</p>
+                    <p><strong>Compartilhar email:</strong> Digite <strong>N</strong></p>
+                    <p><strong>Redirect HTTP → HTTPS:</strong> Digite <strong>2</strong> (redirecionar tudo para HTTPS)</p>
+
+                    <div class="success">
+                        <strong>✅ Certificado SSL instalado!</strong>
+                        <p>O Certbot configurou tudo automaticamente no Nginx!</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Testar HTTPS</span>
+                    <p style="margin-top: 15px;">1. Abra o navegador</p>
+                    <p>2. Digite: <strong>https://indicacoeslr.com.br</strong></p>
+                    <p>3. Deve aparecer o cadeado 🔒 na barra de endereço!</p>
+                    <div class="screenshot-placeholder">
+                        📸 [IMAGEM: Navegador mostrando cadeado verde e HTTPS]
+                    </div>
+                </div>
+
+                <h3>Renovação Automática</h3>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Testar Renovação</span>
+                    <div class="code-block">
+sudo certbot renew --dry-run
+                    </div>
+                    <p>Se aparecer "Congratulations", a renovação automática está OK!</p>
+                    <div class="info">
+                        <strong>💡 Renovação Automática</strong>
+                        <p>Certificados Let's Encrypt são válidos por 90 dias.</p>
+                        <p>O Certbot renova automaticamente antes de expirar (não precisa fazer nada!).</p>
+                    </div>
+                </div>
+
+                <div class="success">
+                    <strong>🎉 HTTPS Configurado!</strong>
+                    <p>Site totalmente seguro com SSL gratuito!</p>
+                    <p><strong>https://indicacoeslr.com.br</strong> funcionando! 🔒</p>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 13: MANUTENÇÃO -->
+            <div class="section" id="manutencao">
+                <h2>13. Manutenção e Backups</h2>
+
+                <h3>Comandos Úteis do PM2</h3>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Gerenciar Sistema</span>
+                    <div class="code-block">
+<span class="comment"># Ver status de todos os apps</span>
+pm2 list
+
+<span class="comment"># Ver logs em tempo real</span>
+pm2 logs indicacoes-lr
+
+<span class="comment"># Ver últimas 100 linhas</span>
+pm2 logs indicacoes-lr --lines 100
+
+<span class="comment"># Reiniciar sistema</span>
+pm2 restart indicacoes-lr
+
+<span class="comment"># Parar sistema</span>
+pm2 stop indicacoes-lr
+
+<span class="comment"># Iniciar sistema</span>
+pm2 start indicacoes-lr
+
+<span class="comment"># Ver uso de CPU/RAM</span>
+pm2 monit
+                    </div>
+                </div>
+
+                <h3>Atualizar Sistema</h3>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Atualizar Código</span>
+                    <div class="code-block">
+<span class="comment"># Ir para pasta do sistema</span>
+cd /var/www/apps/indicacoes-lr
+
+<span class="comment"># Fazer backup antes</span>
+cd ..
+tar -czf backup-indicacoes-$(date +%Y%m%d).tar.gz indicacoes-lr
+
+<span class="comment"># Atualizar (se usar Git)</span>
+cd indicacoes-lr
+git pull
+
+<span class="comment"># Reinstalar dependências (se houver mudanças)</span>
+npm install
+
+<span class="comment"># Reiniciar com PM2</span>
+pm2 restart indicacoes-lr
+                    </div>
+                </div>
+
+                <h3>Backup Automático</h3>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Criar Script de Backup</span>
+                    <div class="code-block">
+sudo nano /usr/local/bin/backup-sistema.sh
+                    </div>
+                    
+                    <p>Cole este conteúdo:</p>
+                    <div class="code-block">
+#!/bin/bash
+DATA=$(date +%Y%m%d_%H%M%S)
+BACKUP_DIR="/home/lradmin/backups"
+
+<span class="comment"># Criar pasta de backups</span>
+mkdir -p $BACKUP_DIR
+
+<span class="comment"># Backup do sistema</span>
+tar -czf $BACKUP_DIR/sistema-$DATA.tar.gz /var/www/apps/indicacoes-lr
+
+<span class="comment"># Backup do Nextcloud</span>
+sudo snap save nextcloud > $BACKUP_DIR/nextcloud-$DATA.txt
+
+<span class="comment"># Limpar backups com mais de 30 dias</span>
+find $BACKUP_DIR -name "*.tar.gz" -mtime +30 -delete
+
+echo "Backup concluído: $DATA"
+                    </div>
+
+                    <p>Salvar e tornar executável:</p>
+                    <div class="code-block">
+sudo chmod +x /usr/local/bin/backup-sistema.sh
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Agendar Backup Diário</span>
+                    <div class="code-block">
+sudo crontab -e
+                    </div>
+                    
+                    <p>Adicione esta linha no final:</p>
+                    <div class="code-block">
+<span class="comment"># Backup diário às 3h da manhã</span>
+0 3 * * * /usr/local/bin/backup-sistema.sh
+                    </div>
+                    <p>Salvar: Ctrl + O, Enter, Ctrl + X</p>
+                </div>
+
+                <h3>Monitoramento</h3>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">Ver Uso de Recursos</span>
+                    <div class="code-block">
+<span class="comment"># CPU, RAM, Disco</span>
+htop
+
+<span class="comment"># Espaço em disco</span>
+df -h
+
+<span class="comment"># RAM disponível</span>
+free -h
+
+<span class="comment"># Processos do Node.js</span>
+ps aux | grep node
+                    </div>
+                </div>
+
+                <h3>Atualizar Ubuntu</h3>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <span class="step-title">Manter Sistema Atualizado</span>
+                    <div class="code-block">
+<span class="comment"># Atualizar lista de pacotes</span>
+sudo apt update
+
+<span class="comment"># Atualizar pacotes</span>
+sudo apt upgrade -y
+
+<span class="comment"># Limpar pacotes antigos</span>
+sudo apt autoremove -y
+                    </div>
+                    <p>Faça isso mensalmente!</p>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 14: TROUBLESHOOTING -->
+            <div class="section" id="troubleshooting">
+                <h2>14. Resolução de Problemas</h2>
+
+                <h3>Problema: Sistema não carrega</h3>
+
+                <div class="step">
+                    <span class="step-title">Verificar se PM2 está rodando</span>
+                    <div class="code-block">
+pm2 list
+                    </div>
+                    <p>Se aparecer "stopped" ou "errored":</p>
+                    <div class="code-block">
+pm2 logs indicacoes-lr --lines 50
+pm2 restart indicacoes-lr
+                    </div>
+                </div>
+
+                <h3>Problema: Domínio não funciona</h3>
+
+                <div class="step">
+                    <span class="step-title">Verificar DNS</span>
+                    <div class="code-block">
+<span class="comment"># Ver se domínio aponta para o IP correto</span>
+nslookup indicacoeslr.com.br
+
+<span class="comment"># Ver IP público atual</span>
+curl ifconfig.me
+                    </div>
+                    <p>Os IPs devem ser iguais!</p>
+                </div>
+
+                <h3>Problema: Portas não abertas</h3>
+
+                <div class="step">
+                    <span class="step-title">Verificar Firewall</span>
+                    <div class="code-block">
+<span class="comment"># Ver portas abertas</span>
+sudo ufw status
+
+<span class="comment"># Se 80/443 não estão abertas:</span>
+sudo ufw allow 80
+sudo ufw allow 443
+sudo ufw reload
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-title">Verificar Nginx</span>
+                    <div class="code-block">
+<span class="comment"># Status do Nginx</span>
+sudo systemctl status nginx
+
+<span class="comment"># Se não estiver rodando:</span>
+sudo systemctl start nginx
+
+<span class="comment"># Testar configuração</span>
+sudo nginx -t
+
+<span class="comment"># Ver logs de erro</span>
+sudo tail -f /var/log/nginx/error.log
+                    </div>
+                </div>
+
+                <h3>Problema: SSL não funciona</h3>
+
+                <div class="step">
+                    <span class="step-title">Verificar Certificado</span>
+                    <div class="code-block">
+<span class="comment"># Listar certificados</span>
+sudo certbot certificates
+
+<span class="comment"># Renovar manualmente</span>
+sudo certbot renew
+
+<span class="comment"># Reconfigurar</span>
+sudo certbot --nginx -d indicacoeslr.com.br
+                    </div>
+                </div>
+
+                <h3>Problema: Servidor lento</h3>
+
+                <div class="step">
+                    <span class="step-title">Verificar Recursos</span>
+                    <div class="code-block">
+<span class="comment"># Ver uso de CPU/RAM</span>
+htop
+
+<span class="comment"># Ver processos que mais consomem</span>
+top
+
+<span class="comment"># Reiniciar PM2</span>
+pm2 restart all
+
+<span class="comment"># Limpar cache</span>
+sudo apt clean
+                    </div>
+                </div>
+
+                <h3>Problema: Upload de arquivos falha</h3>
+
+                <div class="step">
+                    <span class="step-title">Aumentar Limite de Upload</span>
+                    <div class="code-block">
+<span class="comment"># Editar config do Nginx</span>
+sudo nano /etc/nginx/sites-available/indicacoes-lr
+                    </div>
+                    <p>Adicione ou aumente:</p>
+                    <div class="code-block">
+client_max_body_size 100M;  <span class="comment">← Aumentar para 100MB</span>
+                    </div>
+                    <div class="code-block">
+sudo nginx -t
+sudo systemctl restart nginx
+                    </div>
+                </div>
+
+                <h3>Problema: Nextcloud não abre</h3>
+
+                <div class="step">
+                    <span class="step-title">Verificar Nextcloud</span>
+                    <div class="code-block">
+<span class="comment"># Ver status</span>
+sudo snap services nextcloud
+
+<span class="comment"># Reiniciar</span>
+sudo snap restart nextcloud
+
+<span class="comment"># Ver logs</span>
+sudo snap logs nextcloud
+                    </div>
+                </div>
+
+                <h3>Comandos de Emergência</h3>
+
+                <div class="step">
+                    <span class="step-title">Reiniciar Tudo</span>
+                    <div class="code-block">
+<span class="comment"># Reiniciar Nginx</span>
+sudo systemctl restart nginx
+
+<span class="comment"># Reiniciar todos os apps PM2</span>
+pm2 restart all
+
+<span class="comment"># Reiniciar Nextcloud</span>
+sudo snap restart nextcloud
+
+<span class="comment"># Reiniciar servidor (último recurso!)</span>
+sudo reboot
+                    </div>
+                </div>
+
+                <div class="info">
+                    <strong>📞 Suporte</strong>
+                    <p>Se nada funcionar, entre em contato com RC Systems!</p>
+                    <p>Sempre tenha em mãos:</p>
+                    <ul style="margin-top: 10px;">
+                        <li>Mensagens de erro (copie os logs)</li>
+                        <li>O que você estava fazendo quando deu erro</li>
+                        <li>Resultados dos comandos de verificação</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONCLUSÃO -->
+            <div class="section">
+                <h2>🎉 Instalação Completa!</h2>
+
+                <div class="success">
+                    <strong>✅ Parabéns! Servidor Configurado com Sucesso!</strong>
+                    <p style="margin-top: 15px;">Você agora tem:</p>
+                    <ul style="margin-top: 10px;">
+                        <li>✅ Ubuntu Server 22.04 instalado e configurado</li>
+                        <li>✅ Nextcloud para arquivos da equipe (rede local)</li>
+                        <li>✅ Sistema de Indicações online</li>
+                        <li>✅ Domínio personalizado funcionando</li>
+                        <li>✅ SSL/HTTPS ativo (seguro)</li>
+                        <li>✅ Backup automático configurado</li>
+                        <li>✅ PM2 mantendo sistema sempre rodando</li>
+                    </ul>
+                </div>
+
+                <h3>📋 Informações Importantes (Guarde!)</h3>
+
+                <div class="checklist">
+                    <h4 style="margin-bottom: 15px;">Credenciais e Acessos:</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <p><strong>Servidor SSH:</strong></p>
+                        <p>• IP: 192.168.1.100</p>
+                        <p>• Usuário: lradmin</p>
+                        <p>• Senha: [sua senha]</p>
+                        <br>
+                        <p><strong>Nextcloud (Arquivos):</strong></p>
+                        <p>• URL: http://192.168.1.100:8080</p>
+                        <p>• Usuário: admin</p>
+                        <p>• Senha: [sua senha]</p>
+                        <br>
+                        <p><strong>Sistema de Indicações:</strong></p>
+                        <p>• URL Pública: https://indicacoeslr.com.br</p>
+                        <p>• Admin: https://indicacoeslr.com.br/admlr</p>
+                        <br>
+                        <p><strong>Painel Dev:</strong></p>
+                        <p>• Usuário: RC-Systems</p>
+                        <p>• Senha: @AdmRC-Systems</p>
+                    </div>
+                </div>
+
+                <h3>🔄 Rotina de Manutenção Recomendada</h3>
+
+                <table>
+                    <tr>
+                        <th>Frequência</th>
+                        <th>Tarefa</th>
+                        <th>Comando</th>
+                    </tr>
+                    <tr>
+                        <td>Diária</td>
+                        <td>Verificar se sistema está online</td>
+                        <td>pm2 list</td>
+                    </tr>
+                    <tr>
+                        <td>Semanal</td>
+                        <td>Ver logs de erros</td>
+                        <td>pm2 logs --err --lines 50</td>
+                    </tr>
+                    <tr>
+                        <td>Mensal</td>
+                        <td>Atualizar Ubuntu</td>
+                        <td>sudo apt update && sudo apt upgrade</td>
+                    </tr>
+                    <tr>
+                        <td>Mensal</td>
+                        <td>Verificar backups</td>
+                        <td>ls -lh ~/backups/</td>
+                    </tr>
+                    <tr>
+                        <td>Trimestral</td>
+                        <td>Verificar espaço em disco</td>
+                        <td>df -h</td>
+                    </tr>
+                </table>
+
+                <div class="info">
+                    <strong>💡 Próximos Passos (Futuro)</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Adicionar mais tenants ao sistema multi-tenant</li>
+                        <li>Implementar Sistema de Gestão de Equipes</li>
+                        <li>Configurar monitoramento automático</li>
+                        <li>Expandir capacidade de armazenamento</li>
+                    </ul>
+                </div>
+            </div>
 
         </div>
 
         <div class="footer">
-            <p><strong>📚 Guia de Instalação - Servidor LR Soluções Elétricas</strong></p>
+            <p><strong>📚 Guia Completo de Instalação - Servidor LR Soluções Elétricas</strong></p>
             <p>Desenvolvido por RC Systems</p>
-            <p style="margin-top: 10px; font-size: 0.9em;">Este guia continua nas próximas seções...</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">© 2025 - Todos os direitos reservados</p>
+            <p style="margin-top: 5px; font-size: 0.85em;">Versão 1.0 - Outubro 2025</p>
         </div>
     </div>
+
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
