@@ -22,6 +22,24 @@ const PORT = 5000;
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// ========== ROTAS PERSONALIZADAS DOMÍNIO (ANTES DO STATIC) ==========
+
+// Rota raiz - redireciona para formulário LR Soluções
+app.get('/', (req, res) => {
+  // Se já tem tenant na query, deixa passar normal
+  if (req.query.tenant) {
+    return res.sendFile(path.join(__dirname, "public", "index.html"));
+  }
+  // Se não tem tenant, redireciona para LR Soluções
+  res.redirect('/?tenant=lr-solucoes');
+});
+
+// Rota personalizada para admin LR Soluções
+app.get('/admlr', (req, res) => {
+  res.redirect('/admin?tenant=lr-solucoes');
+});
+
 app.use(express.static("public"));
 
 // Configurar sessões
@@ -1725,17 +1743,12 @@ function formatarMensagem(indicacao, tenant, host) {
   return mensagem;
 }
 
-// ========== ROTAS PERSONALIZADAS DOMÍNIO ==========
-
-// Rota personalizada para admin LR Soluções
-app.get('/admlr', (req, res) => {
-  res.redirect('/admin?tenant=lr-solucoes');
-});
-
 // Iniciar servidor
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Sistema Multi-Tenant rodando em http://0.0.0.0:${PORT}`);
   console.log(`👥 Tenants cadastrados: ${tenantsDb.get("tenants").value().length}`);
   console.log(`📊 Painel Desenvolvedor: /dev-admin`);
-  console.log(`🔗 Rota personalizada: /admlr → /admin?tenant=lr-solucoes`);
+  console.log(`🔗 Rotas personalizadas domínio:`);
+  console.log(`   / → /?tenant=lr-solucoes (Formulário LR)`);
+  console.log(`   /admlr → /admin?tenant=lr-solucoes (Admin LR)`);
 });
