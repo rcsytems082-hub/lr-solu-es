@@ -58,6 +58,36 @@
         "corSecundaria": "#FFD700",
         "logoUrl": "/logo.png"
       }
+    },
+    {
+      "id": "44J7QKVeFMiw",
+      "nome": "joão cell",
+      "slug": "joao-cell",
+      "plano": "BASICO",
+      "status": "ativo",
+      "whatsapp": "82996023428",
+      "email": "rafaelsites13@gmail.com",
+      "emailPassword": "EMAIL_PASSWORD",
+      "dataCriacao": "2025-10-10T09:10:51.200Z",
+      "dataExpiracao": "2026-10-10T09:10:51.200Z",
+      "dataVencimento": "2025-11-09T09:10:51.200Z",
+      "limiteIndicacoes": 100,
+      "valorMensal": 0,
+      "features": {
+        "formularioBasico": true,
+        "whatsappEmail": true,
+        "uploadFotos": true,
+        "painelAdmin": true,
+        "exportacaoExcel": false,
+        "estatisticas": false,
+        "api": false,
+        "dominioPersonalizado": false
+      },
+      "customizacao": {
+        "corPrimaria": "#F47B20",
+        "corSecundaria": "#FFD700",
+        "logoUrl": "/logo.png"
+      }
     }
   ]
 }
