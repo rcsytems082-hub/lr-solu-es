@@ -1,3 +1,84 @@
 {
-  "indicacoes": []
+  "indicacoes": [
+    {
+      "id": "oVvYTPU-cA",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-11T09:10:25.887Z",
+      "indicador": {
+        "nome": "Rafael Rocha de Campos ",
+        "telefone": "(82) 99919-3777",
+        "email": "rrc4@aluno.ifal.edu.br"
+      },
+      "cliente": {
+        "nome": "Cliente teste Lr soluções ",
+        "telefone": "(82) 12345-6789",
+        "email": "Não informado",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Fibrocimento",
+        "observacoes": "Cliente de teste "
+      },
+      "localizacao": {
+        "latitude": "-9.646182220099812",
+        "longitude": "-36.683737713434176"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/oVvYTPU-cA/1760173794952-IMG_0071.jpeg",
+        "fotoPadrao": "/uploads/lr-solucoes/oVvYTPU-cA/1760173802338-IMG_0382.jpeg",
+        "fotoCasa": "/uploads/lr-solucoes/oVvYTPU-cA/1760173806149-09089679_B1AE_4CBD_A011_F59B88FCF195.jpeg",
+        "fotoQuadro": "/uploads/lr-solucoes/oVvYTPU-cA/1760173814817-IMG_0066.jpeg",
+        "fotoMedidor": null,
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/oVvYTPU-cA/1760173821740-IMG_0920.jpeg"
+      }
+    },
+    {
+      "id": "KKD-cchNnE",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-11T20:35:56.676Z",
+      "indicador": {
+        "nome": "Roberval jose de campos",
+        "telefone": "(82) 99915-1373",
+        "email": "rafaelsites13@gmail.com"
+      },
+      "cliente": {
+        "nome": "rafael ",
+        "telefone": "(82) 99919-3777",
+        "email": "Não informado",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Fibrocimento",
+        "observacoes": "cliente "
+      },
+      "localizacao": {
+        "latitude": "-9.7503",
+        "longitude": "-36.6594"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/KKD-cchNnE/1760214955395-Captura_de_tela_2025_07_10_145822.png",
+        "fotoPadrao": "/uploads/lr-solucoes/KKD-cchNnE/1760214955801-Captura_de_tela_2025_08_10_064302.png",
+        "fotoCasa": "/uploads/lr-solucoes/KKD-cchNnE/1760214955999-Captura_de_tela_2025_08_23_172656.png",
+        "fotoQuadro": null,
+        "fotoMedidor": null,
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/KKD-cchNnE/1760214956670-Captura_de_tela_2025_08_20_131618.png"
+      },
+      "atendimento": {
+        "status": "atendido",
+        "responsavel": "Matheus ",
+        "observacoes": "marcou atendedimento dia 26/10",
+        "data": "2025-10-11T20:38:13.204Z"
+      }
+    }
+  ]
 }
