@@ -3,6 +3,13 @@
 ## Overview
 This project is a multi-tenant SaaS platform for managing professional referral systems, initially developed for LR Soluções Elétricas but designed to be scalable for multiple businesses. It allows for managing various clients with different subscription plans (Basic/PRO), offering a centralized control panel (Master Panel) and isolated systems for each tenant. The platform automates lead capture, referral submission via WhatsApp and email, and includes features like file uploads, geolocation, and UTM parameter tracking. The business vision is to provide a robust, scalable solution for companies to manage their referral programs efficiently, with future potential for advanced analytics and payment integrations.
 
+## Recent Changes & Important Notes
+- **Custom Domain**: The domain is **indicaçõeslr.com** (international .com TLD, NOT .com.br)
+- **Hosting**: System deployed on Replit Reserved VM - remains online 24/7 even when user's PC is off
+- **DNS Status**: Configured via Hostinger, currently in verification status (can take 15min-48h)
+- **Custom Routes**: Root domain auto-opens LR form, /admlr opens admin panel directly
+- **Admin Credentials**: Username: equipedevendaslr | Password: admlrrc (must be displayed discreetly in corner popup)
+
 ## User Preferences
 - Interface em Português (PT-BR)
 - Design inspirado em landing pages modernas

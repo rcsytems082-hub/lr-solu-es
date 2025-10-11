@@ -403,7 +403,7 @@
 ║                                                           ║
 ║  🔒 ACESSO:                      🔒 ACESSO:               ║
 ║  APENAS REDE LOCAL              INTERNET PÚBLICA          ║
-║  (192.168.1.100)                (indicacoeslr.com.br)     ║
+║  (192.168.1.100)                (indicaçõeslr.com)     ║
 ║                                                           ║
 ╚═══════════════════════════════════════════════════════════╝
                     </pre>
@@ -1205,7 +1205,7 @@ sudo apt install -y postgresql postgresql-contrib
                 <div class="info">
                     <strong>📦 O que vamos fazer?</strong>
                     <p>Vamos transferir todo o sistema de indicações que está no Replit para o servidor Dell.</p>
-                    <p>O sistema ficará acessível pela internet através do domínio indicacoeslr.com.br</p>
+                    <p>O sistema ficará acessível pela internet através do domínio indicaçõeslr.com</p>
                 </div>
 
                 <h3>Preparar Pacote do Sistema</h3>
@@ -1349,7 +1349,7 @@ pm2 logs indicacoes-lr --lines 50
                 <div class="info">
                     <strong>🌐 O que é Nginx?</strong>
                     <p>Nginx funciona como um "porteiro" do servidor. Ele recebe as requisições da internet e encaminha para o sistema correto.</p>
-                    <p><strong>Função:</strong> Redirecionar indicacoeslr.com.br → Sistema na porta 5000</p>
+                    <p><strong>Função:</strong> Redirecionar indicaçõeslr.com → Sistema na porta 5000</p>
                 </div>
 
                 <h3>Configurar Site no Nginx</h3>
@@ -1369,7 +1369,7 @@ sudo nano /etc/nginx/sites-available/indicacoes-lr
                     <div class="code-block">
 server {
     listen 80;
-    server_name indicacoeslr.com.br www.indicacoeslr.com.br;
+    server_name indicaçõeslr.com www.indicaçõeslr.com;
 
     <span class="comment"># Logs</span>
     access_log /var/log/nginx/indicacoes-lr-access.log;
@@ -1651,7 +1651,7 @@ curl ifconfig.me
 
                 <div class="info">
                     <strong>🌐 Apontando o Domínio</strong>
-                    <p>Vamos configurar indicacoeslr.com.br para apontar para o servidor Dell no escritório.</p>
+                    <p>Vamos configurar indicaçõeslr.com para apontar para o servidor Dell no escritório.</p>
                 </div>
 
                 <h3>Configurar DNS no Hostinger</h3>
@@ -1661,7 +1661,7 @@ curl ifconfig.me
                     <span class="step-title">Acessar Painel do Hostinger</span>
                     <p style="margin-top: 15px;">1. Acesse: <strong>https://www.hostinger.com.br</strong></p>
                     <p>2. Faça login</p>
-                    <p>3. Vá em: <strong>Domínios → indicacoeslr.com.br → DNS</strong></p>
+                    <p>3. Vá em: <strong>Domínios → indicaçõeslr.com → DNS</strong></p>
                 </div>
 
                 <div class="step">
@@ -1724,7 +1724,7 @@ curl ifconfig.me
                     <span class="step-title">Testar Domínio</span>
                     <p style="margin-top: 15px;">Após algumas horas, teste:</p>
                     <p>1. Abra o navegador</p>
-                    <p>2. Digite: <strong>http://indicacoeslr.com.br</strong></p>
+                    <p>2. Digite: <strong>http://indicaçõeslr.com</strong></p>
                     <p>3. Deve carregar o sistema!</p>
                     <div class="success">
                         <strong>✅ Domínio funcionando!</strong>
@@ -1789,7 +1789,7 @@ sudo /usr/local/bin/noip2 -C
                 <div class="warning">
                     <strong>⚠️ Pré-requisito</strong>
                     <p>O domínio DEVE estar apontando para o servidor e funcionando!</p>
-                    <p>Teste primeiro: http://indicacoeslr.com.br deve abrir o sistema.</p>
+                    <p>Teste primeiro: http://indicaçõeslr.com deve abrir o sistema.</p>
                 </div>
 
                 <h3>Instalar Certbot</h3>
@@ -1809,7 +1809,7 @@ sudo apt install -y certbot python3-certbot-nginx
                     <span class="step-number">2</span>
                     <span class="step-title">Obter Certificado</span>
                     <div class="code-block">
-sudo certbot --nginx -d indicacoeslr.com.br -d www.indicacoeslr.com.br
+sudo certbot --nginx -d indicaçõeslr.com -d www.indicaçõeslr.com
                     </div>
                     
                     <p style="margin-top: 15px;"><strong>Vai pedir algumas informações:</strong></p>
@@ -1829,7 +1829,7 @@ sudo certbot --nginx -d indicacoeslr.com.br -d www.indicacoeslr.com.br
                     <span class="step-number">3</span>
                     <span class="step-title">Testar HTTPS</span>
                     <p style="margin-top: 15px;">1. Abra o navegador</p>
-                    <p>2. Digite: <strong>https://indicacoeslr.com.br</strong></p>
+                    <p>2. Digite: <strong>https://indicaçõeslr.com</strong></p>
                     <p>3. Deve aparecer o cadeado 🔒 na barra de endereço!</p>
                     <div class="screenshot-placeholder">
                         📸 [IMAGEM: Navegador mostrando cadeado verde e HTTPS]
@@ -1855,7 +1855,7 @@ sudo certbot renew --dry-run
                 <div class="success">
                     <strong>🎉 HTTPS Configurado!</strong>
                     <p>Site totalmente seguro com SSL gratuito!</p>
-                    <p><strong>https://indicacoeslr.com.br</strong> funcionando! 🔒</p>
+                    <p><strong>https://indicaçõeslr.com</strong> funcionando! 🔒</p>
                 </div>
             </div>
 
@@ -2031,7 +2031,7 @@ pm2 restart indicacoes-lr
                     <span class="step-title">Verificar DNS</span>
                     <div class="code-block">
 <span class="comment"># Ver se domínio aponta para o IP correto</span>
-nslookup indicacoeslr.com.br
+nslookup indicaçõeslr.com
 
 <span class="comment"># Ver IP público atual</span>
 curl ifconfig.me
@@ -2083,7 +2083,7 @@ sudo certbot certificates
 sudo certbot renew
 
 <span class="comment"># Reconfigurar</span>
-sudo certbot --nginx -d indicacoeslr.com.br
+sudo certbot --nginx -d indicaçõeslr.com
                     </div>
                 </div>
 
@@ -2205,8 +2205,8 @@ sudo reboot
                         <p>• Senha: [sua senha]</p>
                         <br>
                         <p><strong>Sistema de Indicações:</strong></p>
-                        <p>• URL Pública: https://indicacoeslr.com.br</p>
-                        <p>• Admin: https://indicacoeslr.com.br/admlr</p>
+                        <p>• URL Pública: https://indicaçõeslr.com</p>
+                        <p>• Admin: https://indicaçõeslr.com/admlr</p>
                         <br>
                         <p><strong>Painel Dev:</strong></p>
                         <p>• Usuário: RC-Systems</p>
