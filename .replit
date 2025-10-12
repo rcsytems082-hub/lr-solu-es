@@ -38,5 +38,5 @@ localPort = 46431
 externalPort = 3000
 
 [deployment]
-run = ["sh", "-c", "node server-multi.js"]
-deploymentTarget = "gce"
+run = ["node", "server-multi.js"]
+deploymentTarget = "vm"
