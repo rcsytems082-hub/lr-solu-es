@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto: Sistema de Gestão de Equipes - LR Soluções Elétricas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFD700;
+        }
+        
+        .header h1 {
+            color: #000;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            color: #F47B20;
+            font-size: 20px;
+            font-weight: 400;
+        }
+        
+        .header .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #F47B20, #FFD700);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subsection {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .subsection h4 {
+            color: #F47B20;
+            font-size: 16px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #FFD700;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        ul li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .highlight-box {
+            background: #fff9e6;
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .feature-card h5 {
+            color: #F47B20;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .tech-stack {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .tech-stack h4 {
+            color: #000;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #FFD700;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .icon {
+            font-size: 20px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                max-width: 100%;
+                padding: 15mm;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        .objective-box {
+            background: linear-gradient(135deg, rgba(244, 123, 32, 0.1), rgba(255, 215, 0, 0.1));
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #FFD700;
+        }
+        
+        .objective-box h3 {
+            color: #F47B20;
+            margin-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table th {
+            background: #F47B20;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 PROJETO COMPLETO</h1>
+            <h2>Sistema de Gestão de Equipes</h2>
+            <div class="subtitle">LR Soluções Elétricas | Desenvolvido por RC Systems</div>
+        </div>
+
+        <div class="objective-box">
+            <h3>🎯 OBJETIVO DO PROJETO</h3>
+            <p>Desenvolver um sistema completo de gestão e controle de equipes de campo em tempo real, permitindo ao gerente e proprietário da LR Soluções Elétricas acompanhar todas as atividades, serviços executados, localização das equipes, relatórios de produtividade e controle total das operações diárias.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">👥</span>
+                <span>1. FUNCIONALIDADES PARA EQUIPES (Funcionários)</span>
+            </div>
+            
+            <div class="subsection">
+                <h4>Interface Simplificada - 3 Passos Rápidos</h4>
+                <ul>
+                    <li><strong>Login Individual:</strong> Cada equipe tem seu acesso único (Equipe 1, Equipe 2, Equipe 3, etc.)</li>
+                    <li><strong>Botão "Iniciar Serviço":</strong> Um toque para começar o registro</li>
+                    <li><strong>Botão "Finalizar Serviço":</strong> Encerra e envia relatório automático</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4>Registro Diário de Atividades</h4>
+                <ul>
+                    <li><strong>Local do Serviço:</strong> Endereço completo (digitação ou GPS automático)</li>
+                    <li><strong>Tipo de Serviço:</strong> Instalação, Manutenção, Reparo, Inspeção, etc.</li>
+                    <li><strong>Horário Início/Fim:</strong> Marcação automática de tempo</li>
+                    <li><strong>Materiais Utilizados:</strong> Lista de materiais com quantidades</li>
+                    <li><strong>Fotos do Serviço:</strong> Antes/Durante/Depois (galeria organizada)</li>
+                    <li><strong>Observações:</strong> Campo livre para anotações importantes</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4>Recursos Automáticos</h4>
+                <ul>
+                    <li><strong>GPS em Tempo Real:</strong> Localização automática da equipe</li>
+                    <li><strong>Check-in/Check-out:</strong> Marcação de entrada/saída nos locais</li>
+                    <li><strong>Lista de Tarefas:</strong> Serviços agendados para o dia</li>
+                    <li><strong>Modo Offline:</strong> Funciona sem internet e sincroniza depois</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📈</span>
+                <span>2. FUNCIONALIDADES PARA GERENTE/DONO</span>
+            </div>
+
+            <div class="subsection">
+                <h4>Dashboard Completo - Visão 360°</h4>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>🗺️ Mapa ao Vivo</h5>
+                        <p>Localização de todas as equipes em tempo real no mapa interativo</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>📊 Produtividade</h5>
+                        <p>Relatórios detalhados por equipe com gráficos visuais</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>⏱️ Horas Trabalhadas</h5>
+                        <p>Controle de jornada e horas extras por equipe</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>✅ Serviços Realizados</h5>
+                        <p>Contagem de serviços concluídos vs pendentes</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>📈 Gráficos</h5>
+                        <p>Desempenho, tendências e comparativos</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>🔔 Notificações</h5>
+                        <p>Alertas automáticos de eventos importantes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4>Sistema de Relatórios</h4>
+                <table>
+                    <tr>
+                        <th>Tipo de Relatório</th>
+                        <th>Informações Incluídas</th>
+                        <th>Formato</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Relatório Diário</strong></td>
+                        <td>O que cada equipe fez hoje, tempo gasto, materiais usados</td>
+                        <td>PDF / Excel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relatório Semanal</strong></td>
+                        <td>Resumo da semana, produtividade, comparativos</td>
+                        <td>PDF / Excel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relatório Mensal</strong></td>
+                        <td>Performance do mês, análises detalhadas</td>
+                        <td>PDF / Excel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relatório Personalizado</strong></td>
+                        <td>Período customizado, filtros por equipe/serviço</td>
+                        <td>PDF / Excel</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="subsection">
+                <h4>Gestão de Tarefas</h4>
+                <ul>
+                    <li><strong>Criar Tarefas:</strong> Agendar serviços para equipes específicas</li>
+                    <li><strong>Acompanhar Andamento:</strong> Status em tempo real (não iniciado, em andamento, concluído)</li>
+                    <li><strong>Aprovar/Reprovar:</strong> Validação de serviços executados</li>
+                    <li><strong>Reatribuir:</strong> Transferir tarefas entre equipes</li>
+                    <li><strong>Priorizar:</strong> Marcar urgências e prioridades</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4>Notificações Automáticas</h4>
+                <ul>
+                    <li>🟢 <strong>Serviço Finalizado:</strong> Quando equipe conclui tarefa</li>
+                    <li>🔴 <strong>Atraso Detectado:</strong> Quando serviço passa do prazo</li>
+                    <li>⚠️ <strong>Alertas Importantes:</strong> Problemas, emergências, observações críticas</li>
+                    <li>📍 <strong>Check-in/Check-out:</strong> Entrada e saída de locais</li>
+                    <li>📊 <strong>Relatórios Prontos:</strong> Quando relatório é gerado</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">🚀</span>
+                <span>3. RECURSOS EXTRAS PREMIUM</span>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h5>📸 Galeria de Fotos</h5>
+                    <p>Arquivo completo de fotos de todos os serviços organizadas por data, equipe e tipo</p>
+                </div>
+                <div class="feature-card">
+                    <h5>💰 Controle de Materiais</h5>
+                    <p>Rastreamento de materiais gastos por equipe, controle por serviço, estoque</p>
+                </div>
+                <div class="feature-card">
+                    <h5>📊 Ranking de Equipes</h5>
+                    <p>Gamificação com pontuação, medalhas e competição saudável</p>
+                </div>
+                <div class="feature-card">
+                    <h5>🔔 Notificações Push</h5>
+                    <p>Alertas instantâneos no celular mesmo com app fechado</p>
+                </div>
+                <div class="feature-card">
+                    <h5>📱 Mobile-Friendly</h5>
+                    <p>Interface 100% otimizada para celular (PWA - funciona offline)</p>
+                </div>
+                <div class="feature-card">
+                    <h5>🗓️ Calendário de Serviços</h5>
+                    <p>Visualização mensal/semanal de todos os serviços agendados</p>
+                </div>
+                <div class="feature-card">
+                    <h5>🗺️ Google Maps</h5>
+                    <p>Integração para rotas otimizadas e navegação GPS</p>
+                </div>
+                <div class="feature-card">
+                    <h5>📥 Export Completo</h5>
+                    <p>Exportação de dados em Excel, PDF e CSV</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">🏗️</span>
+                <span>4. ARQUITETURA TÉCNICA</span>
+            </div>
+
+            <div class="tech-stack">
+                <h4>Stack Tecnológica</h4>
+                <ul>
+                    <li><strong>Backend:</strong> Node.js + Express (API RESTful)</li>
+                    <li><strong>Frontend:</strong> React ou Vue.js (interface dinâmica e responsiva)</li>
+                    <li><strong>Banco de Dados:</strong> PostgreSQL (escalável e robusto)</li>
+                    <li><strong>Mobile:</strong> Progressive Web App (PWA) - funciona offline</li>
+                    <li><strong>Mapas:</strong> Google Maps API (localização em tempo real)</li>
+                    <li><strong>Notificações:</strong> Firebase Cloud Messaging (push notifications)</li>
+                    <li><strong>Armazenamento:</strong> AWS S3 ou Cloudinary (fotos e arquivos)</li>
+                    <li><strong>Autenticação:</strong> JWT + bcrypt (segurança de login)</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4>Estrutura Multi-Tenant</h4>
+                <div class="highlight-box">
+                    <p>O sistema aproveitará a arquitetura multi-tenant já existente, permitindo que LR Soluções e futuros clientes tenham sistemas isolados com a mesma base de código.</p>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4>Hierarquia de Acesso</h4>
+                <table>
+                    <tr>
+                        <th>Nível</th>
+                        <th>Permissões</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Gerente/Dono</strong></td>
+                        <td>Acesso total: dashboard, relatórios, gestão de equipes, aprovações</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supervisor</strong></td>
+                        <td>Visualização de equipes, relatórios, aprovação de serviços</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Equipes</strong></td>
+                        <td>Registro de serviços, check-in/out, upload de fotos, tarefas</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">💾</span>
+                <span>5. BANCO DE DADOS</span>
+            </div>
+
+            <div class="subsection">
+                <h4>Tabelas Principais</h4>
+                <ul>
+                    <li><strong>usuarios:</strong> Dados de login (equipes, gerentes, supervisores)</li>
+                    <li><strong>servicos:</strong> Registros completos de todos os serviços</li>
+                    <li><strong>localizacoes:</strong> Histórico GPS de movimentação das equipes</li>
+                    <li><strong>materiais:</strong> Estoque e consumo de materiais</li>
+                    <li><strong>fotos:</strong> Galeria organizada por serviço</li>
+                    <li><strong>tarefas:</strong> Agendamento e controle de tarefas</li>
+                    <li><strong>notificacoes:</strong> Log de todas as notificações enviadas</li>
+                    <li><strong>relatorios:</strong> Cache de relatórios gerados</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">🌐</span>
+                <span>6. HOSPEDAGEM E INFRAESTRUTURA</span>
+            </div>
+
+            <div class="subsection">
+                <h4>Opções de Hosting</h4>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h5>🏢 Servidor Local</h5>
+                        <p><strong>Opção 1:</strong> Computador no escritório, controle total</p>
+                        <p><strong>Vantagens:</strong> Controle completo, privacidade de dados</p>
+                        <p><strong>Desvantagens:</strong> Dependente de energia/internet local</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5>☁️ VPS na Nuvem</h5>
+                        <p><strong>Opção 2:</strong> Servidor cloud profissional</p>
+                        <p><strong>Vantagens:</strong> Sempre online, backup automático, segurança</p>
+                        <p><strong>Desvantagens:</strong> Requer custo mensal de hospedagem</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📅</span>
+                <span>7. CRONOGRAMA DE IMPLEMENTAÇÃO</span>
+            </div>
+
+            <div class="subsection">
+                <h4>Timeline Estimado</h4>
+                <table>
+                    <tr>
+                        <th>Fase</th>
+                        <th>Atividades</th>
+                        <th>Prazo</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Semana 1-2</strong></td>
+                        <td>Configuração do banco de dados + Estrutura básica + Login de equipes</td>
+                        <td>2 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Semana 3-4</strong></td>
+                        <td>Interface de equipes + Registro de serviços + GPS</td>
+                        <td>2 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Semana 5-6</strong></td>
+                        <td>Dashboard do gerente + Mapas + Relatórios básicos</td>
+                        <td>2 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Semana 7-8</strong></td>
+                        <td>Notificações + Fotos + Materiais + Testes</td>
+                        <td>2 semanas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Semana 9-10</strong></td>
+                        <td>PWA + Offline + Ranking + Ajustes finais</td>
+                        <td>2 semanas</td>
+                    </tr>
+                </table>
+                <div class="highlight-box">
+                    <strong>Prazo Total Estimado:</strong> 8-10 semanas (2-3 meses) para sistema completo
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">✅</span>
+                <span>8. BENEFÍCIOS PARA LR SOLUÇÕES</span>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h5>📊 Controle Total</h5>
+                    <p>Visão completa de tudo que acontece em tempo real</p>
+                </div>
+                <div class="feature-card">
+                    <h5>⏱️ Redução de Tempo</h5>
+                    <p>Menos tempo em ligações e perguntas sobre status</p>
+                </div>
+                <div class="feature-card">
+                    <h5>📈 Aumento de Produtividade</h5>
+                    <p>Equipes mais organizadas e eficientes</p>
+                </div>
+                <div class="feature-card">
+                    <h5>💰 Redução de Custos</h5>
+                    <p>Menos desperdício de materiais e tempo</p>
+                </div>
+                <div class="feature-card">
+                    <h5>📱 Mobilidade Total</h5>
+                    <p>Acompanhe tudo do celular, de qualquer lugar</p>
+                </div>
+                <div class="feature-card">
+                    <h5>📊 Decisões Baseadas em Dados</h5>
+                    <p>Relatórios e estatísticas para decisões estratégicas</p>
+                </div>
+                <div class="feature-card">
+                    <h5>🏆 Competitividade</h5>
+                    <p>Tecnologia profissional que diferencia no mercado</p>
+                </div>
+                <div class="feature-card">
+                    <h5>🔒 Segurança</h5>
+                    <p>Histórico completo e rastreável de todas as operações</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Desenvolvido por RC Systems</strong></p>
+            <p>Sistema Multi-Tenant Profissional | Tecnologia de Ponta</p>
+            <p>© 2025 - Todos os direitos reservados</p>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
