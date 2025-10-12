@@ -4,11 +4,15 @@
 This project is a multi-tenant SaaS platform for managing professional referral systems, initially developed for LR Soluções Elétricas but designed to be scalable for multiple businesses. It allows for managing various clients with different subscription plans (Basic/PRO), offering a centralized control panel (Master Panel) and isolated systems for each tenant. The platform automates lead capture, referral submission via WhatsApp and email, and includes features like file uploads, geolocation, and UTM parameter tracking. The business vision is to provide a robust, scalable solution for companies to manage their referral programs efficiently, with future potential for advanced analytics and payment integrations.
 
 ## Recent Changes & Important Notes
-- **Custom Domain**: The domain is **indicaçõeslr.com** (international .com TLD, NOT .com.br)
+- **Custom Domain**: The domain is **indicaçõeslr.com** (international .com TLD, NOT .com.br) - ✅ VERIFIED
 - **Hosting**: System deployed on Replit Reserved VM - remains online 24/7 even when user's PC is off
-- **DNS Status**: Configured via Hostinger, currently in verification status (can take 15min-48h)
+- **DNS Status**: ✅ VERIFIED and working (propagated successfully)
 - **Custom Routes**: Root domain auto-opens LR form, /admlr opens admin panel directly
 - **Admin Credentials**: Username: equipedevendaslr | Password: admlrrc (must be displayed discreetly in corner popup)
+- **Multi-Environment Support**: ✅ NEW - System now configured for deployment across multiple platforms:
+  - Local development (XAMPP, Replit)
+  - Production (Hostinger, Ubuntu Server, Docker)
+  - Comprehensive deployment documentation created
 
 ## User Preferences
 - Interface em Português (PT-BR)
@@ -248,6 +252,53 @@ The platform is built on a multi-tenant architecture, allowing a single platform
 - Totalmente ilustrativo
 
 **Acesso:** https://lr-solucoes-rcsytems082.replit.app/guia-instalacao-servidor.html
+
+---
+
+### Multi-Environment Deployment Configuration (✅ NEW - October 2025)
+
+**Objetivo**: Permitir deployment flexível do sistema em diferentes ambientes sem modificar código
+
+**Arquivos Criados:**
+1. ✅ `.env.example` - Template de variáveis de ambiente
+2. ✅ `Dockerfile` - Containerização para Docker
+3. ✅ `docker-compose.yml` - Orquestração de containers
+4. ✅ `.dockerignore` - Otimização de build Docker
+5. ✅ `install.sh` - Script de instalação automatizada
+6. ✅ `DEPLOYMENT.md` - Guia completo de deployment (400+ linhas)
+7. ✅ `README.md` - Documentação profissional atualizada
+8. ✅ `package.json` - Scripts npm para diferentes ambientes
+
+**Ambientes Suportados:**
+- ☁️ **Replit** (Cloud) - Atual deployment
+- 🌐 **Hostinger** (cPanel/VPS) - Produção web hosting
+- 🐳 **Docker** (Container) - Deployment portável
+- 🖥️ **Ubuntu Server** (Dedicated/VPS) - Self-hosted
+- 💻 **XAMPP/Local** (Development) - Ambiente local
+
+**Scripts NPM Disponíveis:**
+```bash
+npm start              # Inicia servidor (modo padrão)
+npm run dev            # Modo desenvolvimento
+npm run prod           # Modo produção
+npm run docker:build   # Build Docker image
+npm run docker:compose # Inicia com Docker Compose
+npm run docker:stop    # Para containers Docker
+```
+
+**Configuração de Ambiente:**
+- Variáveis de ambiente centralizadas em `.env`
+- Detecção automática de ambiente (development/production)
+- Secrets gerenciados de forma segura
+- Documentação completa de cada método de deployment
+
+**Documentação:**
+- `DEPLOYMENT.md` - Guia detalhado com 9 seções principais
+- Scripts de instalação automática
+- Troubleshooting completo
+- Checklist de deployment
+
+**Status**: ✅ Sistema pronto para deployment em qualquer ambiente
 
 ---
 
