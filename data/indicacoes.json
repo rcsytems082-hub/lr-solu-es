@@ -35,6 +35,12 @@
         "fotoMedidor": null,
         "fotoArea": null,
         "fatura": "/uploads/lr-solucoes/oVvYTPU-cA/1760173821740-IMG_0920.jpeg"
+      },
+      "atendimento": {
+        "status": "atendido",
+        "responsavel": "rafael ",
+        "observacoes": "visita dia25/02",
+        "data": "2025-10-13T14:32:35.025Z"
       }
     },
     {
