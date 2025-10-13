@@ -736,13 +736,31 @@ app.post(
           const emailPassword = process.env[req.tenant.emailPassword] || process.env.EMAIL_PASSWORD;
           
           if (emailPassword) {
-            const transporter = nodemailer.createTransport({
-              service: "gmail",
-              auth: {
-                user: req.tenant.email,
-                pass: emailPassword,
-              },
-            });
+            // Configurar SMTP baseado no provedor
+            let smtpConfig;
+            if (req.tenant.emailProvider === "hostgator") {
+              const domain = req.tenant.email.split('@')[1];
+              smtpConfig = {
+                host: `mail.${domain}`,
+                port: 587,
+                secure: false,
+                auth: {
+                  user: req.tenant.email,
+                  pass: emailPassword,
+                },
+              };
+            } else {
+              // Gmail (padrão)
+              smtpConfig = {
+                service: "gmail",
+                auth: {
+                  user: req.tenant.email,
+                  pass: emailPassword,
+                },
+              };
+            }
+            
+            const transporter = nodemailer.createTransport(smtpConfig);
 
             const emailConfirmacao = {
               from: `"${req.tenant.nome}" <${req.tenant.email}>`,
@@ -840,13 +858,31 @@ app.post("/api/enviar-email", middlewareTenant, async (req, res) => {
       });
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: req.tenant.email,
-        pass: emailPassword,
-      },
-    });
+    // Configurar SMTP baseado no provedor
+    let smtpConfig;
+    if (req.tenant.emailProvider === "hostgator") {
+      const domain = req.tenant.email.split('@')[1];
+      smtpConfig = {
+        host: `mail.${domain}`,
+        port: 587,
+        secure: false,
+        auth: {
+          user: req.tenant.email,
+          pass: emailPassword,
+        },
+      };
+    } else {
+      // Gmail (padrão)
+      smtpConfig = {
+        service: "gmail",
+        auth: {
+          user: req.tenant.email,
+          pass: emailPassword,
+        },
+      };
+    }
+
+    const transporter = nodemailer.createTransport(smtpConfig);
 
     let htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto;">
@@ -1422,13 +1458,31 @@ app.post("/api/atendimento", async (req, res) => {
         const emailPassword = process.env[tenantData.emailPassword] || process.env.EMAIL_PASSWORD;
         
         if (emailPassword) {
-          const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: {
-              user: tenantData.email,
-              pass: emailPassword,
-            },
-          });
+          // Configurar SMTP baseado no provedor
+          let smtpConfig;
+          if (tenantData.emailProvider === "hostgator") {
+            const domain = tenantData.email.split('@')[1];
+            smtpConfig = {
+              host: `mail.${domain}`,
+              port: 587,
+              secure: false,
+              auth: {
+                user: tenantData.email,
+                pass: emailPassword,
+              },
+            };
+          } else {
+            // Gmail (padrão)
+            smtpConfig = {
+              service: "gmail",
+              auth: {
+                user: tenantData.email,
+                pass: emailPassword,
+              },
+            };
+          }
+          
+          const transporter = nodemailer.createTransport(smtpConfig);
 
           const statusLabels = {
             'atendido': '✅ Atendido',
