@@ -158,6 +158,12 @@
         "fotoMedidor": null,
         "fotoArea": null,
         "fatura": "/uploads/lr-solucoes/6ZWD-2I--b/1760385100553-Captura_de_tela_2025_10_13_164058.png"
+      },
+      "atendimento": {
+        "status": "atendido",
+        "responsavel": "rafael ",
+        "observacoes": "atendimemto as 12:30 dia 225/05/2025",
+        "data": "2025-10-13T22:23:33.326Z"
       }
     }
   ]
