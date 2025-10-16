@@ -165,6 +165,43 @@
         "observacoes": "atendimemto as 12:30 dia 225/05/2025",
         "data": "2025-10-13T22:23:33.326Z"
       }
+    },
+    {
+      "id": "JLJZfT5DzU",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-16T01:05:30.462Z",
+      "indicador": {
+        "nome": "Laerte",
+        "telefone": "(82) 99931-1830",
+        "email": "rrc4@aluno.ifal.edu.br"
+      },
+      "cliente": {
+        "nome": "Rafael campos",
+        "telefone": "(82) 99919-3777",
+        "email": "Não informado",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Cerâmico",
+        "observacoes": "Sem observações"
+      },
+      "localizacao": {
+        "latitude": "-9.646056167472953",
+        "longitude": "-36.683762310757324"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/JLJZfT5DzU/1760576729375-Logo_da_RC_Systems_removebg_preview.png",
+        "fotoPadrao": "/uploads/lr-solucoes/JLJZfT5DzU/1760576729793-Padrao_de_Entrada_de_Energia_1_1536x1152.jpg",
+        "fotoCasa": "/uploads/lr-solucoes/JLJZfT5DzU/1760576730208-Telhado_colonial_com_vidro.jpg",
+        "fotoQuadro": null,
+        "fotoMedidor": null,
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/JLJZfT5DzU/1760576730259-FOTO_FACHADA.jpg"
+      }
     }
   ]
 }
