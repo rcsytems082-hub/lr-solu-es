@@ -202,6 +202,43 @@
         "fotoArea": null,
         "fatura": "/uploads/lr-solucoes/JLJZfT5DzU/1760576730259-FOTO_FACHADA.jpg"
       }
+    },
+    {
+      "id": "kcyLpieQfd",
+      "tenantId": "lr-solucoes",
+      "tenantSlug": "lr-solucoes",
+      "timestamp": "2025-10-16T01:12:23.901Z",
+      "indicador": {
+        "nome": "Laerte",
+        "telefone": "(82) 99931-1830",
+        "email": "rrc4@aluno.ifal.edu.br"
+      },
+      "cliente": {
+        "nome": "Rafael campos",
+        "telefone": "(82) 99919-3777",
+        "email": "Não informado",
+        "cpfCnpj": "Não informado",
+        "tipoTelhado": "Metálico",
+        "observacoes": "Sem observações"
+      },
+      "localizacao": {
+        "latitude": "-9.646056167472953",
+        "longitude": "-36.683762310757324"
+      },
+      "utm": {
+        "source": "Não informado",
+        "medium": "Não informado",
+        "campaign": "Não informado"
+      },
+      "arquivos": {
+        "fotoTelhado": "/uploads/lr-solucoes/kcyLpieQfd/1760577142742-Telhado_colonial_com_vidro.jpg",
+        "fotoPadrao": "/uploads/lr-solucoes/kcyLpieQfd/1760577143191-FOTO_FACHADA.jpg",
+        "fotoCasa": "/uploads/lr-solucoes/kcyLpieQfd/1760577143399-logo_rc_system.png",
+        "fotoQuadro": null,
+        "fotoMedidor": null,
+        "fotoArea": null,
+        "fatura": "/uploads/lr-solucoes/kcyLpieQfd/1760577143885-Padrao_de_Entrada_de_Energia_1_1536x1152.jpg"
+      }
     }
   ]
 }
