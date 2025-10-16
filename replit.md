@@ -56,3 +56,39 @@ The platform utilizes a multi-tenant architecture to manage multiple clients wit
 - **Geolocation API**: For capturing user location.
 - **WhatsApp API**: For direct message integration.
 - **Mercado Pago**: Payment gateway for PIX processing.
+
+## Deployment Information
+### Current Environment
+- **Platform**: Replit Reserved VM
+- **Domain**: indicacoeslr.com
+- **Status**: Production-ready
+
+### VPS Migration (Hostinger Ubuntu 22.04)
+The system is prepared for deployment on VPS with:
+- **Automated Installation**: `install-vps.sh` script for one-command setup
+- **Complete Documentation**: Step-by-step guide in `DEPLOY-VPS-HOSTINGER.md`
+- **Process Manager**: PM2 for production server management
+- **Reverse Proxy**: Nginx configuration included
+- **SSL/HTTPS**: Certbot (Let's Encrypt) setup guide
+- **Environment Config**: `.env.example` template for all environments
+
+### Deployment Guides
+- **VPS Quick Start**: `README-VPS.md` - Fast installation guide
+- **VPS Complete Guide**: `DEPLOY-VPS-HOSTINGER.md` - Detailed Ubuntu deployment
+- **Multi-Environment**: `DEPLOYMENT.md` - Replit, Docker, Ubuntu, Hostinger cPanel
+- **Documentation Index**: `docs/INDICE-DOCUMENTACAO.md` - All docs organized
+
+### Production Requirements
+- Node.js 18+
+- PM2 (process manager)
+- Nginx (reverse proxy)
+- SSL certificate (Let's Encrypt)
+- Firewall configured (UFW)
+- Environment variables configured (.env)
+
+## Future Projects
+### Service Management System (Separate App)
+- **Budget**: R$ 21,000 development + R$ 350/month maintenance
+- **Documentation**: Complete proposals and presentations in `docs/cliente/`
+- **Status**: Planning complete, ready for development in separate repository
+- **Infrastructure**: Will be hosted on same Hostinger VPS (2 vCPU, 8GB RAM)
