@@ -17,6 +17,11 @@ docs/
 # Environment variables
 .env
 
+# Replit configuration
+.config/
+.replit
+.breakpoints
+
 # Sistema operacional
 .DS_Store
 Thumbs.db
